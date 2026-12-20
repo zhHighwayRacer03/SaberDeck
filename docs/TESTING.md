@@ -205,3 +205,10 @@ In game (needs Streamer.bot with WebSocket Server on):
    action first, a real stream only deliberately.**
 6. `privacy off` blocked until "also turn privacy mode off" is on.
 7. Reset position in Panel & HUD tab: menu panel + HUD jump back immediately.
+
+### Results – 0.5.0-beta Streamer.bot (2026-12-21)
+
+Tested in game by the author against the real Streamer.bot (without password): connection, Streamer.bot action step,
+choosing from the list (scrolling with arrows and controller), remote command `run` via C# sub-action, success text
+"accepted by Streamer.bot", menu panel/HUD reset position – all OK. Not yet tested: Streamer.bot with password,
+remote stream/recording actions, `privacy off` switch.
