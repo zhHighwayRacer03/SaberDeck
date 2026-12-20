@@ -2,19 +2,18 @@
 
 # SaberDeck
 
-> 🚧 **En construcción.** SaberDeck está en desarrollo activo. **Todavía no hay versión ni descarga**: la primera
-> versión pública llegará cuando el mod esté terminado. Para probarlo se puede compilar desde el código (ver abajo).
-
 **Controla OBS Studio desde Beat Saber con tus mandos de VR**: escenas, audio, fuentes, stream y grabación, acciones
 rápidas y modo privacidad, sin quitarte el visor.
 
-> ⚠️ **Beta: 0.5.0-beta.** Probado en Beat Saber 1.40.8 con OBS 33.0.3, en un PC y con OBS en un segundo PC de la red
-> local (ver [resultados de pruebas](docs/TESTING.md)). Aún no probado durante un directo público real.
+> ⚠️ **1.0.0** – probado en Beat Saber 1.40.8 con OBS 33.0.3 (un PC, y OBS en un segundo PC de la red local) y
+> Streamer.bot, ver [resultados de pruebas](docs/TESTING.md). Aún no probado durante un directo público real.
 > Úsalo bajo tu responsabilidad.
+
+**Descarga:** [última versión](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| Versión | 0.5.0-beta |
+| Versión | 1.0.0 |
 | Juego | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – otras versiones sin probar |
 | OBS | OBS Studio 28+ con el servidor integrado **obs-websocket 5.x** |
 | Requiere | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -66,8 +65,8 @@ del juego. Las traducciones fr/es/ja/ko se crearon con IA y aún no las han revi
 
 1. Instala las dependencias con tu gestor de mods (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Cierra Beat Saber.
-3. Copia `Plugins/SaberDeck.dll` en la carpeta `Plugins` de tu instalación de Beat Saber 1.40.8
-   (aún no hay ZIP de versión – ver «Compilar desde el código»).
+3. Descarga `SaberDeck-1.0.0-bs1.40.8.zip` desde las [versiones](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) y extráelo en tu carpeta de
+   Beat Saber 1.40.8 (`SaberDeck.dll` va en `Plugins`).
 4. Inicia el juego → menú principal → **Mods** (izquierda) → **SaberDeck**.
 
 ## Configurar OBS
@@ -172,12 +171,12 @@ cd SaberDeck
 
 ```
 src/SaberDeck/
-  Core/          código sin Unity (con pruebas): Obs/, Actions/, Automation/, Config/, Localization/, Logging/
+  Core/          código sin Unity (con pruebas): Obs/, Actions/, Automation/, StreamerBot/, Config/, Localization/, Logging/
   Platform/      registro BSIPA, DPAPI, idioma del juego, eventos del juego, paso al hilo principal
   Installers/    enlaces SiraUtil/Zenject (App, Menu, Player)
   UI/            pantalla del menú, panel de pausa, HUD, teclado, vistas BSML
   Resources/     tablas de idiomas (en, de, fr, es, ja, ko), iconos
-tests/SaberDeck.Tests/      ejecutor de pruebas + servidor obs-websocket simulado
+tests/SaberDeck.Tests/      ejecutor de pruebas + servidores obs-websocket y Streamer.bot simulados
 ```
 
 ## Solución de problemas
@@ -203,12 +202,8 @@ tests/SaberDeck.Tests/      ejecutor de pruebas + servidor obs-websocket simulad
 
 | Versión | Contenido |
 |---|---|
-| 0.1.0-alpha | Conexión, panel, escenas, ajustes, idiomas |
-| 0.2.0-alpha | Mezclador de audio, fuentes, salidas con confirmaciones, estadísticas |
-| 0.3.0-alpha | Acciones rápidas, favoritos, modo privacidad, modo estudio, panel de pausa |
-| 0.4.0-beta | Automatizaciones simples (evento del juego → acción rápida), modo de prueba |
-| 0.5.0-beta | Perfiles de OBS, HUD, pestaña Panel y HUD *(actual, en pruebas)*, Streamer.bot opcional |
-| 1.0.0 | Versión completamente probada |
+| 1.0.0 | Primera versión – todo lo listado en Funciones *(actual)* |
+| más adelante | Mejoras e ideas mediante issues |
 
 ## Apoyar
 
