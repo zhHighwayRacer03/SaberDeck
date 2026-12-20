@@ -144,6 +144,11 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket 서버
 | 0.5.0-beta | OBS 프로필, HUD, 패널 & HUD 탭 *(현재, 테스트 중)*, 선택적 Streamer.bot(다음) |
 | 1.0.0 | 완전히 테스트된 릴리스 |
 
+## 후원
+
+SaberDeck은 무료입니다. 개발을 응원하고 싶다면 Ko-fi에서 자유롭게 후원할 수 있습니다:
+[☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
+
 ## 라이선스
 
 SaberDeck License © 2026 zhHighwayRacer03 – [LICENSE](LICENSE) 참조. 요약:
