@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Never commit game files, user data, logs or secrets
+Refs/
+*.dll
+!tools/**/*.dll
+UserData/
+Logs/
+*.log
+*.secrets.json
+SaberDeck.json
+*.zip
