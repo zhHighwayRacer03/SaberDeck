@@ -1,0 +1,441 @@
+<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+    xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd'>
+  <!-- Fixed, centre-anchored layout (anchor 0.5/0.5, size-delta = absolute size, anchor-pos = offset from centre).
+       The main menu screen is roughly 150 x 80 units. -->
+
+  <!-- Connection status: always visible, separate from live/recording status -->
+  <horizontal anchor-min-x='0.12' anchor-max-x='0.88' anchor-min-y='1' anchor-max-y='1'
+              anchor-pos-y='-4' size-delta-x='0' size-delta-y='6' bg='panel-top-gradient' ignore-layout='true'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained'
+              pad-left='3' pad-right='3' child-control-width='true' child-expand-width='true'>
+    <text text='~StatusLine' font-size='3.6' rich-text='true' align='Center' word-wrapping='false' overflow-mode='Ellipsis' />
+  </horizontal>
+
+  <!-- Two rows of tabs (one long row did not fit: the last tab could not be clicked). -->
+  <text-segments id='tabRow1' contents='TabRow1Names' select-cell='TabRow1Selected' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+                 anchor-pos-y='28.5' size-delta-x='124' size-delta-y='5.5' />
+  <text-segments id='tabRow2' contents='TabRow2Names' select-cell='TabRow2Selected' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+                 anchor-pos-y='22.5' size-delta-x='124' size-delta-y='5.5' />
+
+  <!-- Dashboard: status + connection buttons -->
+  <bg id='tabDashboard' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+       anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='3' bg='round-rect-panel'>
+      <text text='~DashboardText' font-size='3.2' rich-text='true' align='TopLeft' word-wrapping='true' overflow-mode='Truncate' pref-height='34' />
+      <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <text text='~LblObsWebSocket' font-size='3.2' align='Right' pref-width='25' italics='true' />
+        <primary-button id='btnConnect1' text='~LblConnect' on-click='ConnectClicked' pref-width='28' pref-height='8' />
+        <button id='btnDisconnect1' text='~LblDisconnect' on-click='DisconnectClicked' pref-width='28' pref-height='8' />
+        <button id='btnTest1' text='~LblTest' on-click='TestClicked' pref-width='28' pref-height='8' />
+      </horizontal>
+      <text text='~SettingsMessage' font-size='3.2' rich-text='true' align='Center' pref-height='4' word-wrapping='true' />
+    </vertical>
+  </bg>
+
+
+  <!-- Quick actions: favourites as big buttons + privacy mode -->
+  <bg id='tabQuick' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5' anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1.2' pad='2' bg='round-rect-panel'>
+      <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~PrivacyStatus' font-size='3.4' rich-text='true' align='Left' pref-width='76' overflow-mode='Ellipsis' />
+        <button id='btnDashPrivacy' text='~LblPrivacyOn' on-click='PrivacyClicked' pref-width='36' pref-height='7' />
+      </horizontal>
+      <horizontal pref-height='9' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <button id='btnQ1' text='-' on-click='Q1' pref-width='37' pref-height='9' />
+        <button id='btnQ2' text='-' on-click='Q2' pref-width='37' pref-height='9' />
+        <button id='btnQ3' text='-' on-click='Q3' pref-width='37' pref-height='9' />
+      </horizontal>
+      <horizontal pref-height='9' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <button id='btnQ4' text='-' on-click='Q4' pref-width='37' pref-height='9' />
+        <button id='btnQ5' text='-' on-click='Q5' pref-width='37' pref-height='9' />
+        <button id='btnQ6' text='-' on-click='Q6' pref-width='37' pref-height='9' />
+      </horizontal>
+      <horizontal pref-height='9' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <button id='btnQ7' text='-' on-click='Q7' pref-width='37' pref-height='9' />
+        <button id='btnQ8' text='-' on-click='Q8' pref-width='37' pref-height='9' />
+        <button id='btnQ9' text='-' on-click='Q9' pref-width='37' pref-height='9' />
+      </horizontal>
+      <horizontal pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <button id='btnQPrev' text='&lt;' on-click='QuickPrev' pref-width='8' pref-height='6' />
+        <text text='~QuickPage' font-size='3' align='Center' pref-width='12' />
+        <button id='btnQNext' text='&gt;' on-click='QuickNext' pref-width='8' pref-height='6' />
+        <text text='~QuickMessage' font-size='2.9' rich-text='true' align='Left' pref-width='86' word-wrapping='true' />
+      </horizontal>
+    </vertical>
+  </bg>
+
+  <!-- Scenes -->
+  <bg id='tabScenes' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+       anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1.5' pad='3' bg='round-rect-panel'>
+      <text text='~ScenesHeader' font-size='3.6' rich-text='true' align='Left' pref-height='5' />
+      <list id='sceneList' select-cell='SceneSelected' visible-cells='5' list-width='110' cell-size='7' list-style='Simple' show-scrollbar='true' />
+      <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <button id='btnRefresh' text='~LblRefresh' on-click='RefreshClicked' pref-width='26' pref-height='8' />
+        <button id='btnStudio' text='~LblStudioOn' on-click='StudioClicked' pref-width='30' pref-height='8' />
+        <button id='btnTransition' text='~LblTransition' on-click='TransitionClicked' pref-width='26' pref-height='8' />
+        <text text='~ScenesMessage' font-size='3' rich-text='true' align='Left' pref-width='30' pref-height='8' word-wrapping='true' />
+      </horizontal>
+    </vertical>
+  </bg>
+
+  <!-- Audio: inputs list (left) + mute / volume of the selected input (right) -->
+  <bg id='tabAudio' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+       anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <horizontal anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+                horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-height='true' child-expand-height='true'
+                child-control-width='true' child-expand-width='false' spacing='2' pad='2' bg='round-rect-panel'>
+      <vertical pref-width='62' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperCenter'>
+        <horizontal pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+          <text text='~AudioHeader' font-size='3.2' rich-text='true' align='Left' pref-width='36' overflow-mode='Ellipsis' />
+          <button id='btnFilterAudio' text='~LblFilter' on-click='FilterClicked' pref-width='24' pref-height='6' hover-hint='~HintFilter' />
+        </horizontal>
+        <list id='audioList' select-cell='AudioSelected' visible-cells='6' list-width='60' cell-size='7' list-style='Simple' show-scrollbar='true' />
+      </vertical>
+      <vertical pref-width='54' child-control-height='true' child-expand-height='false' spacing='2' child-align='UpperCenter' pad-top='2'>
+        <text text='~AudioSelectedName' font-size='3.8' rich-text='true' align='Center' pref-height='6' overflow-mode='Ellipsis' />
+        <text text='~AudioSelectedState' font-size='3.4' rich-text='true' align='Center' pref-height='5' />
+        <button id='btnMute' text='~LblMute' on-click='MuteClicked' pref-width='44' pref-height='8' />
+        <text text='~LblVolume' font-size='3.4' align='Center' pref-height='4' />
+        <slider-setting id='sldVolume' text='' value='VolumeSlider' min='-60' max='6' increment='0.5' formatter='FormatDb'
+                        apply-on-change='true' bind-value='true' show-buttons='true' />
+        <text text='~AudioMessage' font-size='3' rich-text='true' align='Center' pref-height='8' word-wrapping='true' />
+      </vertical>
+    </horizontal>
+  </bg>
+
+  <!-- Sources: scene chooser, items of that scene (left) + visibility of the selected item (right) -->
+  <bg id='tabSources' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+       anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <button id='btnScenePrev' text='&lt;' on-click='SourcesScenePrev' pref-width='10' pref-height='7' />
+        <text text='~SourcesSceneLabel' font-size='3.4' rich-text='true' align='Center' pref-width='66' overflow-mode='Ellipsis' />
+        <button id='btnSceneNext' text='&gt;' on-click='SourcesSceneNext' pref-width='10' pref-height='7' />
+        <button id='btnFilterSources' text='~LblFilter' on-click='FilterClicked' pref-width='24' pref-height='7' hover-hint='~HintFilter' />
+      </horizontal>
+      <horizontal pref-height='40' spacing='2' child-control-width='true' child-expand-width='false' child-control-height='true'>
+        <list id='sourcesList' select-cell='SourceSelected' visible-cells='5' list-width='66' cell-size='7' list-style='Simple' show-scrollbar='true' />
+        <vertical pref-width='46' child-control-height='true' child-expand-height='false' spacing='2' child-align='UpperCenter' pad-top='2'>
+          <text text='~SourceSelectedName' font-size='3.6' rich-text='true' align='Center' pref-height='6' overflow-mode='Ellipsis' />
+          <text text='~SourceSelectedState' font-size='3.4' rich-text='true' align='Center' pref-height='5' />
+          <button id='btnToggleSource' text='~LblToggleSource' on-click='ToggleSourceClicked' pref-width='40' pref-height='8' />
+          <text text='~SourcesMessage' font-size='3' rich-text='true' align='Center' pref-height='10' word-wrapping='true' />
+        </vertical>
+      </horizontal>
+    </vertical>
+  </bg>
+
+  <!-- Outputs: stream, recording, replay buffer, virtual camera -->
+  <bg id='tabOutputs' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+       anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1.5' pad='3' bg='round-rect-panel'>
+      <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~LblOutStream' font-size='3.8' align='Left' pref-width='28' italics='true' />
+        <text text='~OutStreamState' font-size='3.4' rich-text='true' align='Left' flexible-width='1' />
+        <button id='btnStream' text='~LblStart' on-click='StreamClicked' pref-width='26' pref-height='7' />
+      </horizontal>
+      <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~LblOutRecord' font-size='3.8' align='Left' pref-width='28' italics='true' />
+        <text text='~OutRecordState' font-size='3.4' rich-text='true' align='Left' flexible-width='1' />
+        <button id='btnRecordPause' text='~LblPause' on-click='RecordPauseClicked' pref-width='26' pref-height='7' />
+        <button id='btnRecord' text='~LblStart' on-click='RecordClicked' pref-width='26' pref-height='7' />
+      </horizontal>
+      <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~LblOutReplay' font-size='3.8' align='Left' pref-width='28' italics='true' />
+        <text text='~OutReplayState' font-size='3.4' rich-text='true' align='Left' flexible-width='1' />
+        <button id='btnReplaySave' text='~LblSaveReplay' on-click='ReplaySaveClicked' pref-width='26' pref-height='7' />
+        <button id='btnReplay' text='~LblStart' on-click='ReplayClicked' pref-width='26' pref-height='7' />
+      </horizontal>
+      <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~LblOutVirtualCam' font-size='3.8' align='Left' pref-width='28' italics='true' />
+        <text text='~OutVirtualCamState' font-size='3.4' rich-text='true' align='Left' flexible-width='1' />
+        <button id='btnVirtualCam' text='~LblStart' on-click='VirtualCamClicked' pref-width='26' pref-height='7' />
+      </horizontal>
+      <text text='~OutputsMessage' font-size='3.2' rich-text='true' align='Center' pref-height='8' word-wrapping='true' />
+    </vertical>
+  </bg>
+
+
+  <!-- Quick actions + privacy mode. Three panels in one tab: list, action editor, privacy setup. -->
+  <bg id='tabActions' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5' anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical id='actionsListPanel' anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0' horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~PrivacyStatus' font-size='3.4' rich-text='true' align='Left' pref-width='62' overflow-mode='Ellipsis' />
+        <button id='btnPrivacy' text='~LblPrivacyOn' on-click='PrivacyClicked' pref-width='26' pref-height='7' />
+        <button id='btnPrivacySetup' text='~LblSetup' on-click='PrivacySetupClicked' pref-width='26' pref-height='7' />
+      </horizontal>
+      <horizontal pref-height='36' spacing='2' child-control-width='true' child-expand-width='false' child-control-height='true'>
+        <list id='actionList' select-cell='ActionSelected' visible-cells='5' list-width='62' cell-size='7' list-style='Simple' show-scrollbar='true' />
+        <vertical pref-width='54' child-control-height='true' child-expand-height='false' spacing='1.2' child-align='UpperCenter'>
+          <text text='~ActionSelectedName' font-size='3.6' rich-text='true' align='Center' pref-height='5' overflow-mode='Ellipsis' />
+          <primary-button id='btnRunAction' text='~LblRun' on-click='RunActionClicked' pref-width='50' pref-height='7' />
+          <horizontal pref-height='6.5' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+            <button id='btnFavorite' text='~LblFavorite' on-click='FavoriteClicked' pref-width='24' pref-height='6.5' />
+            <button id='btnActionUp' text='~LblUp' on-click='ActionUpClicked' pref-width='12.5' pref-height='6.5' />
+            <button id='btnActionDown' text='~LblDown' on-click='ActionDownClicked' pref-width='12.5' pref-height='6.5' />
+          </horizontal>
+          <horizontal pref-height='6.5' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+            <button id='btnEditAction' text='~LblEdit' on-click='EditActionClicked' pref-width='24.5' pref-height='6.5' />
+            <button id='btnDeleteAction' text='~LblDelete' on-click='DeleteActionClicked' pref-width='24.5' pref-height='6.5' />
+          </horizontal>
+          <button id='btnNewAction' text='~LblNewAction' on-click='NewActionClicked' pref-width='50' pref-height='6.5' />
+        </vertical>
+      </horizontal>
+      <text text='~ActionsMessage' font-size='3.1' rich-text='true' align='Center' pref-height='4' word-wrapping='true' />
+    </vertical>
+
+    <vertical id='actionEditorPanel' active='false' anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0' horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <horizontal pref-height='7' min-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~LblName' font-size='3.4' align='Left' pref-width='12' italics='true' />
+        <text text='~EditorName' font-size='3.4' rich-text='true' align='Left' pref-width='52' overflow-mode='Ellipsis' />
+        <button id='btnEditName' text='~LblEdit' on-click='EditNameClicked' pref-width='22' pref-height='7' />
+        <button id='btnFilterEditor' text='~LblFilter' on-click='FilterClicked' pref-width='26' pref-height='7' hover-hint='~HintFilter' />
+      </horizontal>
+      <horizontal pref-height='33' min-height='33' spacing='5' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='UpperLeft'>
+        <vertical pref-width='58' pref-height='33' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperLeft'>
+          <list id='stepList' select-cell='StepSelected' visible-cells='3' list-width='48' cell-size='8' list-style='List' show-scrollbar='true' />
+          <horizontal pref-height='6' min-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+            <button id='btnStepUp' text='~LblUp' on-click='StepUpClicked' pref-width='14' pref-height='6' />
+            <button id='btnStepDown' text='~LblDown' on-click='StepDownClicked' pref-width='14' pref-height='6' />
+            <button id='btnStepRemove' text='~LblRemove' on-click='StepRemoveClicked' pref-width='22' pref-height='6' />
+          </horizontal>
+        </vertical>
+        <!-- Rows that do not apply to the chosen step type are removed; the rest stack directly under each other. -->
+        <vertical pref-width='55' pref-height='33' child-control-height='true' child-expand-height='false' spacing='0.8' child-align='UpperCenter' pad-left='2'>
+          <horizontal id='rowStepType' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblStepType' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button id='rowStepTypePrev' text='&lt;' on-click='StepTypePrev' pref-width='7' pref-height='5.5' />
+            <text text='~StepTypeValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
+            <button id='rowStepTypeNext' text='&gt;' on-click='StepTypeNext' pref-width='7' pref-height='5.5' />
+          </horizontal>
+          <horizontal id='rowStepMode' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblStepMode' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button id='rowStepModePrev' text='&lt;' on-click='StepModePrev' pref-width='7' pref-height='5.5' />
+            <text text='~StepModeValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
+            <button id='rowStepModeNext' text='&gt;' on-click='StepModeNext' pref-width='7' pref-height='5.5' />
+          </horizontal>
+          <horizontal id='rowStepTarget' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblStepTarget' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button id='rowStepTargetPrev' text='&lt;' on-click='StepTargetPrev' pref-width='7' pref-height='5.5' />
+            <text text='~StepTargetValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
+            <button id='rowStepTargetNext' text='&gt;' on-click='StepTargetNext' pref-width='7' pref-height='5.5' />
+          </horizontal>
+          <horizontal id='rowStepItem' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblStepItem' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button id='rowStepItemPrev' text='&lt;' on-click='StepItemPrev' pref-width='7' pref-height='5.5' />
+            <text text='~StepItemValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
+            <button id='rowStepItemNext' text='&gt;' on-click='StepItemNext' pref-width='7' pref-height='5.5' />
+          </horizontal>
+          <horizontal id='rowStepDelay' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblStepDelay' font-size='3' align='Left' pref-width='13' italics='true' />
+            <text text='~StepDelayValue' font-size='3' rich-text='true' align='Center' pref-width='18' />
+            <button id='btnEditDelay' text='~LblEdit' on-click='EditDelayClicked' pref-width='20' pref-height='5.5' />
+          </horizontal>
+          <button id='btnAddStep' text='~LblAddStep' on-click='AddStepClicked' pref-width='42' pref-height='6' />
+        </vertical>
+      </horizontal>
+      <horizontal pref-height='7' min-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <button id='btnEditorCancel' text='~LblCancel' on-click='EditorCancelClicked' pref-width='24' pref-height='7' />
+        <primary-button id='btnEditorSave' text='~LblSave' on-click='EditorSaveClicked' pref-width='24' pref-height='7' />
+        <text text='~EditorMessage' font-size='2.8' rich-text='true' align='Left' pref-width='68' word-wrapping='true' />
+      </horizontal>
+    </vertical>
+
+    <vertical id='privacyPanel' active='false' anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0' horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <horizontal pref-height='7' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <text text='~LblPrivacyScene' font-size='3.2' align='Left' pref-width='18' italics='true' />
+        <button text='&lt;' on-click='PrivacyScenePrev' pref-width='7' pref-height='7' />
+        <text text='~PrivacySceneValue' font-size='3.2' rich-text='true' align='Center' pref-width='38' overflow-mode='Ellipsis' />
+        <button text='&gt;' on-click='PrivacySceneNext' pref-width='7' pref-height='7' />
+        <button id='btnPrivacyRestore' text='~LblPrivacyRestore' on-click='PrivacyRestoreClicked' pref-width='44' pref-height='7' />
+      </horizontal>
+      <horizontal pref-height='33' spacing='2' child-control-width='true' child-expand-width='false' child-control-height='true'>
+        <vertical pref-width='54' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperCenter'>
+          <list id='privacyList' select-cell='PrivacyEntrySelected' visible-cells='4' list-width='46' cell-size='6' list-style='Simple' show-scrollbar='true' />
+          <button id='btnPrivacyRemove' text='~LblRemove' on-click='PrivacyRemoveClicked' pref-width='30' pref-height='6' />
+        </vertical>
+        <vertical pref-width='62' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperCenter'>
+          <horizontal id='rowPrivInput' pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+            <text text='~LblPrivInput' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button text='&lt;' on-click='PrivInputPrev' pref-width='7' pref-height='6' />
+            <text text='~PrivInputValue' font-size='3' rich-text='true' align='Center' pref-width='32' overflow-mode='Ellipsis' />
+            <button text='&gt;' on-click='PrivInputNext' pref-width='7' pref-height='6' />
+          </horizontal>
+          <button id='btnPrivAddInput' text='~LblPrivAddInput' on-click='PrivAddInputClicked' pref-width='44' pref-height='6' />
+          <horizontal id='rowPrivScene' pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+            <text text='~LblPrivItemScene' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button text='&lt;' on-click='PrivItemScenePrev' pref-width='7' pref-height='6' />
+            <text text='~PrivItemSceneValue' font-size='3' rich-text='true' align='Center' pref-width='32' overflow-mode='Ellipsis' />
+            <button text='&gt;' on-click='PrivItemSceneNext' pref-width='7' pref-height='6' />
+          </horizontal>
+          <horizontal id='rowPrivItem' pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+            <text text='~LblStepItem' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button text='&lt;' on-click='PrivItemPrev' pref-width='7' pref-height='6' />
+            <text text='~PrivItemValue' font-size='3' rich-text='true' align='Center' pref-width='32' overflow-mode='Ellipsis' />
+            <button text='&gt;' on-click='PrivItemNext' pref-width='7' pref-height='6' />
+          </horizontal>
+          <button id='btnPrivAddItem' text='~LblPrivAddItem' on-click='PrivAddItemClicked' pref-width='44' pref-height='6' />
+        </vertical>
+      </horizontal>
+      <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <button id='btnPrivacyBack' text='~LblBack' on-click='PrivacyBackClicked' pref-width='24' pref-height='7' />
+        <button id='btnFilterPrivacy' text='~LblFilter' on-click='FilterClicked' pref-width='24' pref-height='7' hover-hint='~HintFilter' />
+        <text text='~PrivacySetupMessage' font-size='2.7' rich-text='true' align='Left' pref-width='64' word-wrapping='true' />
+      </horizontal>
+    </vertical>
+  </bg>
+
+
+  <!-- Automations: Beat Saber event -> quick action. Off by default. -->
+  <bg id='tabAutomation' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5' anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0' horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <horizontal pref-height='7' min-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
+        <button id='btnAutoEnabled' text='-' on-click='AutoEnabledClicked' pref-width='38' pref-height='7' hover-hint='~HintAutoEnabled' />
+        <button id='btnAutoTest' text='-' on-click='AutoTestClicked' pref-width='34' pref-height='7' hover-hint='~HintAutoTest' />
+        <text text='~AutoStatus' font-size='3' rich-text='true' align='Left' pref-width='42' word-wrapping='true' />
+      </horizontal>
+      <horizontal pref-height='28' min-height='28' spacing='5' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='UpperLeft'>
+        <vertical pref-width='58' pref-height='28' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperLeft'>
+          <list id='ruleList' select-cell='RuleSelected' visible-cells='3' list-width='48' cell-size='8' list-style='List' show-scrollbar='true' />
+        </vertical>
+        <vertical pref-width='55' pref-height='28' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperCenter' pad-left='2'>
+          <horizontal id='rowAutoTrigger' pref-height='6' min-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblTrigger' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button text='&lt;' on-click='AutoTriggerPrev' pref-width='7' pref-height='6' />
+            <text text='~AutoTriggerValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
+            <button text='&gt;' on-click='AutoTriggerNext' pref-width='7' pref-height='6' />
+          </horizontal>
+          <horizontal id='rowAutoAction' pref-height='6' min-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
+            <text text='~LblAutoAction' font-size='3' align='Left' pref-width='13' italics='true' />
+            <button text='&lt;' on-click='AutoActionPrev' pref-width='7' pref-height='6' />
+            <text text='~AutoActionValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
+            <button text='&gt;' on-click='AutoActionNext' pref-width='7' pref-height='6' />
+          </horizontal>
+          <button id='btnAddRule' text='~LblAddRule' on-click='AddRuleClicked' pref-width='42' pref-height='6' />
+          <horizontal pref-height='6' min-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+            <button id='btnRuleToggle' text='-' on-click='RuleToggleClicked' pref-width='24' pref-height='6' />
+            <button id='btnRuleRemove' text='~LblRemove' on-click='RuleRemoveClicked' pref-width='24' pref-height='6' />
+          </horizontal>
+        </vertical>
+      </horizontal>
+      <text text='~AutoLog' font-size='2.6' rich-text='true' align='TopLeft' pref-height='11' word-wrapping='false' overflow-mode='Truncate' />
+    </vertical>
+  </bg>
+
+
+  <!-- Pause panel + HUD: what is shown and who may see it (headset only or also desktop/Camera2/stream). -->
+  <bg id='tabDisplay' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5' anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0' horizontal-fit='Unconstrained' vertical-fit='Unconstrained'
+              child-control-width='true' child-expand-width='true' child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <scrollable-settings-container pref-height='42'>
+        <horizontal pref-height='6' child-control-width='true' child-expand-width='true' pad-left='1'>
+          <text text='~LblSectionPanel' font-size='3.8' rich-text='true' align='Left' pref-height='6' word-wrapping='false' />
+        </horizontal>
+        <toggle-setting id='tglPauseMenu' text='~LblPauseMenu' value='PauseMenuEnabled' apply-on-change='true' bind-value='true' hover-hint='~HintPauseMenu' />
+        <toggle-setting id='tglPanelMenu' text='~LblShowInMenu' value='PanelShowInMenu' apply-on-change='true' bind-value='true' hover-hint='~HintShowInMenu' />
+        <list-setting id='lstPanelWhen' text='~LblWhen' value='PanelWhen' options='WhenOptions' formatter='FormatWhen' apply-on-change='true' bind-value='true' />
+        <list-setting id='lstPanelVisibility' text='~LblVisibility' value='PanelVisibility' options='VisibilityOptions' formatter='FormatVisibility' apply-on-change='true' bind-value='true' hover-hint='~HintVisibility' />
+        <toggle-setting id='tglPanelStatus' text='~LblShowStatus' value='PanelShowStatus' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglPanelPrivacy' text='~LblShowPrivacy' value='PanelShowPrivacy' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglPanelFavorites' text='~LblShowFavorites' value='PanelShowFavorites' apply-on-change='true' bind-value='true' />
+        <horizontal pref-height='6' child-control-width='true' child-expand-width='true' pad-left='1'>
+          <text text='~LblSectionHud' font-size='3.8' rich-text='true' align='Left' pref-height='6' word-wrapping='false' />
+        </horizontal>
+        <toggle-setting id='tglHud' text='~LblHud' value='HudEnabled' apply-on-change='true' bind-value='true' hover-hint='~HintHud' />
+        <toggle-setting id='tglHudMenu' text='~LblShowInMenu' value='HudShowInMenu' apply-on-change='true' bind-value='true' hover-hint='~HintShowInMenu' />
+        <list-setting id='lstHudWhen' text='~LblWhen' value='HudWhen' options='WhenOptions' formatter='FormatWhen' apply-on-change='true' bind-value='true' />
+        <list-setting id='lstHudVisibility' text='~LblVisibility' value='HudVisibility' options='VisibilityOptions' formatter='FormatVisibility' apply-on-change='true' bind-value='true' hover-hint='~HintVisibility' />
+        <toggle-setting id='tglHudStream' text='~LblShowStream' value='HudShowStream' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglHudRecord' text='~LblShowRecord' value='HudShowRecord' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglHudPrivacy' text='~LblShowPrivacy' value='HudShowPrivacy' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglHudConnection' text='~LblShowConnection' value='HudShowConnection' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglHudFps' text='~LblShowFps' value='HudShowFps' apply-on-change='true' bind-value='true' hover-hint='~HintStats' />
+        <toggle-setting id='tglHudCpu' text='~LblShowCpu' value='HudShowCpu' apply-on-change='true' bind-value='true' hover-hint='~HintStats' />
+        <toggle-setting id='tglHudFrames' text='~LblShowFrames' value='HudShowFrames' apply-on-change='true' bind-value='true' hover-hint='~HintStats' />
+        <toggle-setting id='tglHudBitrate' text='~LblShowBitrate' value='HudShowBitrate' apply-on-change='true' bind-value='true' hover-hint='~HintStats' />
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblPausePosition' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <button id='btnPauseReset' text='~LblReset' on-click='PauseResetClicked' pref-width='26' pref-height='7' />
+        </horizontal>
+      </scrollable-settings-container>
+      <text text='~DisplayMessage' font-size='3' rich-text='true' align='Center' pref-height='5' word-wrapping='true' />
+    </vertical>
+  </bg>
+
+  <!-- Settings: one setting per row, label left, value/control right (like BeatSaberPlus) -->
+  <bg id='tabSettings' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
+       anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+      <scrollable-settings-container pref-height='37'>
+        <toggle-setting id='tglModEnabled' text='~LblModEnabled' value='ModEnabled' apply-on-change='true' bind-value='true' hover-hint='~HintModEnabled' />
+        <horizontal pref-height='8' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblProfile' font-size='3.6' align='Left' pref-width='13' italics='true' />
+          <button text='&lt;' on-click='ProfilePrev' pref-width='7' pref-height='7' />
+          <text text='~ProfileName' font-size='3.6' rich-text='true' align='Center' pref-width='28' overflow-mode='Ellipsis' />
+          <button text='&gt;' on-click='ProfileNext' pref-width='7' pref-height='7' />
+          <button id='btnProfileNew' text='~LblProfileNew' on-click='ProfileNewClicked' pref-width='17' pref-height='7' />
+          <button id='btnProfileRename' text='~LblProfileRename' on-click='ProfileRenameClicked' pref-width='19' pref-height='7' />
+          <button id='btnProfileDelete' text='~LblDelete' on-click='ProfileDeleteClicked' pref-width='19' pref-height='7' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblHost' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <text text='~HostDisplay' font-size='4' align='Right' pref-width='36' rich-text='true' />
+          <button id='btnEditHost' text='~LblEdit' on-click='EditHostClicked' pref-width='22' pref-height='7' hover-hint='~HintHost' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblPort' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <text text='~PortDisplay' font-size='4' align='Right' pref-width='36' rich-text='true' />
+          <button id='btnEditPort' text='~LblEdit' on-click='EditPortClicked' pref-width='22' pref-height='7' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblPassword' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <text text='~PasswordDisplay' font-size='3.2' align='Right' pref-width='36' rich-text='true' />
+          <button id='btnEditPassword' text='~LblEdit' on-click='EditPasswordClicked' pref-width='22' pref-height='7' hover-hint='~HintPassword' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleRight' pad-left='1' pad-right='1'>
+          <button id='btnClearPassword' text='~LblClearPassword' on-click='ClearPasswordClicked' pref-width='40' pref-height='7' />
+        </horizontal>
+        <toggle-setting id='tglUseAuth' text='~LblUseAuth' value='UseAuth' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglAutoConnect' text='~LblAutoConnect' value='AutoConnect' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglAutoReconnect' text='~LblAutoReconnect' value='AutoReconnect' apply-on-change='true' bind-value='true' />
+        <list-setting id='lstLanguage' text='~LblLanguage' value='LanguageChoice' options='LanguageOptions' formatter='FormatLanguage' apply-on-change='true' bind-value='true' />
+      </scrollable-settings-container>
+      <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <primary-button id='btnConnect2' text='~LblConnect' on-click='ConnectClicked' pref-width='30' pref-height='8' />
+        <button id='btnDisconnect2' text='~LblDisconnect' on-click='DisconnectClicked' pref-width='30' pref-height='8' />
+        <button id='btnTest2' text='~LblTest' on-click='TestClicked' pref-width='30' pref-height='8' />
+      </horizontal>
+      <text text='~SettingsMessage' font-size='3.2' rich-text='true' align='Center' pref-height='4' word-wrapping='true' />
+    </vertical>
+  </bg>
+  <!-- Confirmation for risky actions (stream start/stop, recording stop) -->
+  <modal id='confirmModal' show-event='confirm-show' hide-event='confirm-hide' size-delta-x='90' size-delta-y='32' move-to-center='true' click-off-closes='true'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='3' spacing='2'
+              child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='MiddleCenter'>
+      <text text='~ConfirmTitle' font-size='4.4' align='Center' rich-text='true' pref-height='7' />
+      <text text='~ConfirmText' font-size='3.4' align='Center' rich-text='true' word-wrapping='true' pref-height='9' />
+      <horizontal pref-height='8' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <button id='btnConfirmNo' text='~LblCancel' on-click='ConfirmNo' pref-width='30' pref-height='7' />
+        <primary-button id='btnConfirmYes' text='~LblConfirmYes' on-click='ConfirmYes' pref-width='34' pref-height='7' />
+      </horizontal>
+    </vertical>
+  </modal>
+</bg>

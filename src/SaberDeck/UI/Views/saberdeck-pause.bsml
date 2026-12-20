@@ -1,0 +1,33 @@
+<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+    xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd'>
+  <!-- Small panel next to the pause menu: OBS status (read-only), privacy mode and favorite quick actions.
+       Only visible while the game is paused. -->
+  <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+            horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+            child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
+    <horizontal pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+      <text text='SaberDeck' font-size='4.4' align='Center' pref-width='40' />
+      <clickable-image id='lockIcon' on-click='LockClicked' preserve-aspect='true' pref-width='5' pref-height='5' hover-hint='~HintLock' />
+    </horizontal>
+    <text id='pauseStatus' text='~StatusText' font-size='3' rich-text='true' align='Center' pref-height='8' word-wrapping='true' />
+    <button id='btnPausePrivacy' text='~LblPrivacy' on-click='PrivacyClicked' pref-width='46' pref-height='7' />
+    <horizontal pref-height='8' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+      <button id='btnP1' text='-' on-click='P1' pref-width='25' pref-height='8' />
+      <button id='btnP2' text='-' on-click='P2' pref-width='25' pref-height='8' />
+    </horizontal>
+    <horizontal pref-height='8' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+      <button id='btnP3' text='-' on-click='P3' pref-width='25' pref-height='8' />
+      <button id='btnP4' text='-' on-click='P4' pref-width='25' pref-height='8' />
+    </horizontal>
+    <horizontal pref-height='8' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+      <button id='btnP5' text='-' on-click='P5' pref-width='25' pref-height='8' />
+      <button id='btnP6' text='-' on-click='P6' pref-width='25' pref-height='8' />
+    </horizontal>
+    <horizontal id='pageRow' pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+      <button text='&lt;' on-click='PagePrev' pref-width='8' pref-height='6' />
+      <text text='~PageText' font-size='3' align='Center' pref-width='12' />
+      <button text='&gt;' on-click='PageNext' pref-width='8' pref-height='6' />
+    </horizontal>
+    <text text='~MessageText' font-size='2.8' rich-text='true' align='Center' pref-height='7' word-wrapping='true' />
+  </vertical>
+</bg>

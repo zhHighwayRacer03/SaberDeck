@@ -1,0 +1,30 @@
+<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+    xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd'>
+  <!-- Keyboard. Keys are created from code (VrKeyboard.cs) using Beat Saber's own keyboard key prefab, so they look
+       exactly like the game's keyboard. Layout: title + text tools on top, input field, keys, then Cancel / OK. -->
+  <modal id='kbModal' show-event='kb-show' hide-event='kb-hide' size-delta-x='150' size-delta-y='80' move-to-center='true' click-off-closes='false'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='3' spacing='1'
+              child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
+      <!-- Header: what is being edited + all text tools grouped on the right -->
+      <horizontal pref-height='7' spacing='1.5' child-control-width='true' child-expand-width='false' child-align='MiddleCenter' bg='panel-top-gradient' pad-left='3' pad-right='2'>
+        <text text='~Title' font-size='4' align='Left' flexible-width='1' />
+        <button id='clearButton' text='~LblClear' on-click='ClearClicked' pref-width='20' pref-height='6' />
+        <button id='copyButton' text='~LblCopy' on-click='CopyClicked' pref-width='20' pref-height='6' />
+        <button text='~LblPaste' on-click='PasteClicked' pref-width='20' pref-height='6' />
+      </horizontal>
+      <horizontal pref-height='8' bg='round-rect-panel' pad-left='3' pad-right='3' child-control-width='true' child-expand-width='true'>
+        <text text='~Display' font-size='4.4' align='Center' rich-text='true' word-wrapping='false' overflow-mode='Ellipsis' />
+      </horizontal>
+      <horizontal id='row0' pref-height='7' spacing='0.8' child-control-width='true' child-expand-width='false' child-control-height='true' child-align='MiddleCenter' />
+      <horizontal id='row1' pref-height='7' spacing='0.8' child-control-width='true' child-expand-width='false' child-control-height='true' child-align='MiddleCenter' />
+      <horizontal id='row2' pref-height='7' spacing='0.8' child-control-width='true' child-expand-width='false' child-control-height='true' child-align='MiddleCenter' />
+      <horizontal id='row3' pref-height='7' spacing='0.8' child-control-width='true' child-expand-width='false' child-control-height='true' child-align='MiddleCenter' />
+      <horizontal id='row4' pref-height='7' spacing='0.8' child-control-width='true' child-expand-width='false' child-control-height='true' child-align='MiddleCenter' />
+      <horizontal id='actionRow' pref-height='8' spacing='6' child-control-width='true' child-expand-width='false' child-control-height='true' child-align='MiddleCenter' pad-top='1'>
+        <button text='~LblCancel' on-click='CancelClicked' pref-width='34' pref-height='7' />
+      </horizontal>
+      <text text='~Hint' font-size='2.8' align='Center' rich-text='true' pref-height='4' />
+    </vertical>
+  </modal>
+</bg>

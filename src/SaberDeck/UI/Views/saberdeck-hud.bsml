@@ -1,0 +1,9 @@
+<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+    xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd'>
+  <!-- In-game status line. Read-only, no buttons: nothing to press during a song. -->
+  <horizontal anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' child-control-width='true' child-expand-width='true'
+              pad-left='2' pad-right='2' bg='round-rect-panel' bg-color='#00000088'>
+    <text text='~HudText' font-size='3.6' rich-text='true' align='Center' word-wrapping='false' overflow-mode='Ellipsis' />
+  </horizontal>
+</bg>

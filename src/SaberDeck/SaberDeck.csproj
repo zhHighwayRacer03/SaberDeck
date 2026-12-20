@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    SaberDeck – BSIPA plugin for Beat Saber 1.40.8.
+    All references come from YOUR local Beat Saber installation. Nothing proprietary is committed.
+    Set BeatSaberDir (MSBuild property) or the BEAT_SABER_DIR environment variable.
+    No NuGet packages are used, so the build works offline.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>SaberDeck</AssemblyName>
+    <RootNamespace>SaberDeck</RootNamespace>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <DebugType>portable</DebugType>
+    <WarningsAsErrors>nullable</WarningsAsErrors>
+    <!-- Mono's mscorlib lacks some reference-assembly metadata; this keeps resolution quiet. -->
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3270;MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <BeatSaberDir Condition="'$(BeatSaberDir)' == ''">$(BEAT_SABER_DIR)</BeatSaberDir>
+    <BeatSaberManaged>$(BeatSaberDir)\Beat Saber_Data\Managed</BeatSaberManaged>
+    <BeatSaberManaged Condition="!$([MSBuild]::IsOSPlatform('Windows'))">$(BeatSaberDir)/Beat Saber_Data/Managed</BeatSaberManaged>
+  </PropertyGroup>
+
+  <!-- Compile against the game's own Mono class libraries instead of a .NET Framework targeting pack. -->
+  <PropertyGroup>
+    <FrameworkPathOverride>$(BeatSaberManaged)</FrameworkPathOverride>
+    <TargetFrameworkDirectory>$(BeatSaberManaged)</TargetFrameworkDirectory>
+  </PropertyGroup>
+  <Target Name="SkipTargetingPackCheck" BeforeTargets="GetReferenceAssemblyPaths">
+    <PropertyGroup><_TargetFrameworkDirectories>$(BeatSaberManaged)</_TargetFrameworkDirectories><_FullFrameworkReferenceAssemblyPaths>$(BeatSaberManaged)</_FullFrameworkReferenceAssemblyPaths></PropertyGroup>
+  </Target>
+
+  <Target Name="CheckBeatSaberDir" BeforeTargets="ResolveAssemblyReferences;BeforeBuild">
+    <Error Condition="'$(BeatSaberDir)' == ''" Text="BeatSaberDir is not set. Pass -p:BeatSaberDir=... or set the BEAT_SABER_DIR environment variable to your Beat Saber 1.40.8 folder." />
+    <Error Condition="!Exists('$(BeatSaberManaged)/Main.dll')" Text="Beat Saber not found: '$(BeatSaberManaged)/Main.dll' does not exist. Check BeatSaberDir='$(BeatSaberDir)'." />
+    <Error Condition="!Exists('$(BeatSaberDir)/Plugins/BSML.dll')" Text="BeatSaberMarkupLanguage (Plugins/BSML.dll) is missing. Install BSML 1.12.x via your mod manager." />
+    <Error Condition="!Exists('$(BeatSaberDir)/Plugins/SiraUtil.dll')" Text="SiraUtil (Plugins/SiraUtil.dll) is missing. Install SiraUtil 3.x via your mod manager." />
+  </Target>
+
+  <ItemGroup>
+    <!-- Mono runtime of the game -->
+    <Reference Include="mscorlib"><HintPath>$(BeatSaberManaged)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(BeatSaberManaged)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(BeatSaberManaged)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml"><HintPath>$(BeatSaberManaged)/System.Xml.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml.Linq"><HintPath>$(BeatSaberManaged)/System.Xml.Linq.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(BeatSaberManaged)/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <!-- Unity -->
+    <Reference Include="UnityEngine"><HintPath>$(BeatSaberManaged)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(BeatSaberManaged)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(BeatSaberManaged)/UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(BeatSaberManaged)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(BeatSaberManaged)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(BeatSaberManaged)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <!-- Beat Saber -->
+    <Reference Include="Main"><HintPath>$(BeatSaberManaged)/Main.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HMUI"><HintPath>$(BeatSaberManaged)/HMUI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SegmentedControl"><HintPath>$(BeatSaberManaged)/SegmentedControl.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Interactable"><HintPath>$(BeatSaberManaged)/Interactable.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HMLib"><HintPath>$(BeatSaberManaged)/HMLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BeatSaber.ViewSystem"><HintPath>$(BeatSaberManaged)/BeatSaber.ViewSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BGLib.Polyglot"><HintPath>$(BeatSaberManaged)/BGLib.Polyglot.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Zenject"><HintPath>$(BeatSaberManaged)/Zenject.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Zenject-usage"><HintPath>$(BeatSaberManaged)/Zenject-usage.dll</HintPath><Private>false</Private></Reference>
+    <!-- Mod loader and dependencies (installed by the user's mod manager) -->
+    <Reference Include="IPA.Loader"><HintPath>$(BeatSaberManaged)/IPA.Loader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(BeatSaberDir)/Libs/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Hive.Versioning"><HintPath>$(BeatSaberDir)/Libs/Hive.Versioning.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BSML"><HintPath>$(BeatSaberDir)/Plugins/BSML.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SiraUtil"><HintPath>$(BeatSaberDir)/Plugins/SiraUtil.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="manifest.json" LogicalName="SaberDeck.manifest.json" />
+    <EmbeddedResource Include="Resources/Localization/*.json" LogicalName="SaberDeck.Localization.%(Filename).json" />
+    <EmbeddedResource Include="UI/Views/*.bsml" LogicalName="SaberDeck.UI.Views.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/Icons/*.rgba" LogicalName="SaberDeck.Icons.%(Filename).rgba" />
+  </ItemGroup>
+</Project>
