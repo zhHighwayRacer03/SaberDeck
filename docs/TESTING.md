@@ -212,4 +212,4 @@ Tested in game against the real Streamer.bot (without password): connection, Str
 choosing from the list (scrolling with arrows and controller), remote command `run` via C# sub-action, success text
 "accepted by Streamer.bot", menu panel/HUD reset position – all OK. With password: connects; a wrong password first
 showed an endless "connecting..." – fixed, now "wrong or missing password" and no retry; correct password reconnects – OK.
-Not yet tested: remote stream/recording actions, `privacy off` switch.
+Remote recording action and `privacy off`: blocked with the extra switch off, run with it on – OK.
