@@ -194,7 +194,7 @@ SaberDeck License © 2026 zhHighwayRacer03 – siehe [LICENSE](LICENSE). Kurz ge
 - ✅ Den Code ändern und die geänderte Version selbst lokal nutzen.
 - ❌ SaberDeck oder eine geänderte Version nicht veröffentlichen, neu hochladen oder weitergeben – verbreitet wird nur
   über das offizielle Repository.
-- 💡 Ideen und Verbesserungen gerne als Issue oder Pull Request; der Autor entscheidet, was in ein Update kommt.
+- 💡 Ideen und Verbesserungen gerne als Issue oder Pull Request; was in ein Update kommt, wird im offiziellen Projekt entschieden.
 - ❌ Kein Verkauf und keine kommerzielle Nutzung der Mod selbst.
 
 Diese Zusammenfassung ist nicht die Lizenz; es gilt die Datei [LICENSE](LICENSE) (englisch). Beat Saber, BSIPA, BSML,
