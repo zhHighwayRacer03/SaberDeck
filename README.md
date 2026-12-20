@@ -150,6 +150,11 @@ tests/SaberDeck.Tests/      test runner + simulated obs-websocket server
 | 0.5.0-beta | OBS profiles, HUD, Panel & HUD tab *(current, in test)*, optional Streamer.bot (next) |
 | 1.0.0 | Fully tested release |
 
+## Support
+
+SaberDeck is free. If you would like to support its development, you can do so voluntarily on Ko-fi:
+[☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
+
 ## License
 
 SaberDeck License © 2026 zhHighwayRacer03 – see [LICENSE](LICENSE). In short:
