@@ -48,7 +48,7 @@ Please send `Logs\SaberDeck\_latest.log` (and `Logs\_latest.log` on errors). Log
 
 ## Results – 0.1.0-alpha (2026-12-19)
 
-Tested by the author on Windows, Beat Saber 1.40.8_7379 (BSManager), OBS Studio 33.0.3 / obs-websocket 5.7.6, same PC.
+Tested on Windows, Beat Saber 1.40.8_7379 (BSManager), OBS Studio 33.0.3 / obs-websocket 5.7.6, same PC.
 
 | Area | Result |
 |------|--------|
@@ -94,7 +94,7 @@ Do **not** go live for these tests; use a test recording. The stream test (step 
 | Audio mute/unmute, volume list | ✅ (label layout fixed afterwards) |
 | Sources show/hide | ✅ |
 | Recording start/stop | ✅ |
-| Recording pause | ❌ no effect in OBS – author's OBS uses "Use stream encoder" for recording, so OBS cannot pause; now detected and explained |
+| Recording pause | ❌ no effect in OBS – the test setup's OBS uses "Use stream encoder" for recording, so OBS cannot pause; now detected and explained |
 | Stream start/stop (Twitch bandwidth test mode) | ✅ |
 | Virtual camera | ✅ |
 | Dashboard statistics (FPS, CPU, bitrate, skipped frames) | ✅ |
@@ -109,7 +109,7 @@ Do **not** go live for these tests; use a test recording. The stream test (step 
 | "Starting..." / "Stopping..." feedback and button lock until OBS confirms | ✅ |
 | Audio, sources, stream, recording, virtual camera, statistics | ✅ (see first test above) |
 
-Not yet tested: replay buffer (disabled in the author's OBS – shown as "Not enabled in OBS" ✅).
+Not yet tested: replay buffer (disabled in the OBS of the test setup – shown as "Not enabled in OBS" ✅).
 
 
 ## Checklist – 0.3.0-alpha (Phase 3)
@@ -208,7 +208,7 @@ In game (needs Streamer.bot with WebSocket Server on):
 
 ### Results – 0.5.0-beta Streamer.bot (2026-12-21)
 
-Tested in game by the author against the real Streamer.bot (without password): connection, Streamer.bot action step,
+Tested in game against the real Streamer.bot (without password): connection, Streamer.bot action step,
 choosing from the list (scrolling with arrows and controller), remote command `run` via C# sub-action, success text
 "accepted by Streamer.bot", menu panel/HUD reset position – all OK. Not yet tested: Streamer.bot with password,
 remote stream/recording actions, `privacy off` switch.
