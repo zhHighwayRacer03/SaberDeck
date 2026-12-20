@@ -241,6 +241,10 @@ namespace SaberDeck.Core.Config
             if (config.Privacy == null) config.Privacy = new PrivacyConfig();
             if (config.PauseMenu == null) config.PauseMenu = new PauseMenuConfig();
             if (config.Ui == null) config.Ui = new UiConfig();
+            if (config.StreamerBot == null) config.StreamerBot = new StreamerBotConfig();
+            if (config.StreamerBot.Port < 1 || config.StreamerBot.Port > 65535) config.StreamerBot.Port = 8080;
+            if (string.IsNullOrWhiteSpace(config.StreamerBot.Host)) config.StreamerBot.Host = "127.0.0.1";
+            if (string.IsNullOrWhiteSpace(config.StreamerBot.Endpoint)) config.StreamerBot.Endpoint = "/";
             if (config.Hud == null) config.Hud = new HudConfig();
             if (config.Hud.Content == null) config.Hud.Content = new HudContentConfig();
             if (!ValidPose(config.Hud.MenuPosition, 3, 10f) || !ValidPose(config.Hud.MenuRotation, 4, 1.01f)) { config.Hud.MenuPosition = null; config.Hud.MenuRotation = null; }

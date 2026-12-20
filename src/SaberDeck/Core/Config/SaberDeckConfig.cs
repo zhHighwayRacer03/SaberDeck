@@ -20,6 +20,7 @@ namespace SaberDeck.Core.Config
         [JsonProperty("privacy")] public PrivacyConfig Privacy { get; set; } = new PrivacyConfig();
         [JsonProperty("automation")] public AutomationConfig Automation { get; set; } = new AutomationConfig();
         [JsonProperty("ui")] public UiConfig Ui { get; set; } = new UiConfig();
+        [JsonProperty("streamerBot")] public StreamerBotConfig StreamerBot { get; set; } = new StreamerBotConfig();
         [JsonProperty("hud")] public HudConfig Hud { get; set; } = new HudConfig();
         [JsonProperty("pauseMenu")] public PauseMenuConfig PauseMenu { get; set; } = new PauseMenuConfig();
 

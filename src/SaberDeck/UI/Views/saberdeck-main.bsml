@@ -416,6 +416,43 @@
         <toggle-setting id='tglAutoConnect' text='~LblAutoConnect' value='AutoConnect' apply-on-change='true' bind-value='true' />
         <toggle-setting id='tglAutoReconnect' text='~LblAutoReconnect' value='AutoReconnect' apply-on-change='true' bind-value='true' />
         <list-setting id='lstLanguage' text='~LblLanguage' value='LanguageChoice' options='LanguageOptions' formatter='FormatLanguage' apply-on-change='true' bind-value='true' />
+        <horizontal pref-height='8' child-control-width='true' child-expand-width='true' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblSbHeader' font-size='4.4' align='Left' rich-text='true' pref-height='7' />
+        </horizontal>
+        <toggle-setting id='tglSbEnabled' text='~LblSbEnabled' value='SbEnabled' apply-on-change='true' bind-value='true' hover-hint='~HintSbEnabled' />
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblSbHost' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <text text='~SbHostDisplay' font-size='4' align='Right' pref-width='36' rich-text='true' />
+          <button id='btnSbEditHost' text='~LblEdit' on-click='SbEditHostClicked' pref-width='22' pref-height='7' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblSbPort' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <text text='~SbPortDisplay' font-size='4' align='Right' pref-width='36' rich-text='true' />
+          <button id='btnSbEditPort' text='~LblEdit' on-click='SbEditPortClicked' pref-width='22' pref-height='7' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblPassword' font-size='4' align='Left' flexible-width='1' italics='true' />
+          <text text='~SbPasswordDisplay' font-size='3.2' align='Right' pref-width='36' rich-text='true' />
+          <button id='btnSbEditPassword' text='~LblEdit' on-click='SbEditPasswordClicked' pref-width='22' pref-height='7' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleRight' pad-left='1' pad-right='1'>
+          <button id='btnSbClearPassword' text='~LblClearPassword' on-click='SbClearPasswordClicked' pref-width='40' pref-height='7' />
+        </horizontal>
+        <toggle-setting id='tglSbUseAuth' text='~LblUseAuth' value='SbUseAuth' apply-on-change='true' bind-value='true' />
+        <toggle-setting id='tglSbAllowRemote' text='~LblSbAllowRemote' value='SbAllowRemote' apply-on-change='true' bind-value='true' hover-hint='~HintSbAllowRemote' />
+        <toggle-setting id='tglSbAllowOutputs' text='~LblSbAllowOutputs' value='SbAllowOutputs' apply-on-change='true' bind-value='true' hover-hint='~HintSbAllowOutputs' />
+        <toggle-setting id='tglSbAllowPrivacyOff' text='~LblSbAllowPrivacyOff' value='SbAllowPrivacyOff' apply-on-change='true' bind-value='true' hover-hint='~HintSbAllowPrivacyOff' />
+        <horizontal pref-height='7' child-control-width='true' child-expand-width='true' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~SbStatus' font-size='3.4' align='Left' rich-text='true' pref-height='6' overflow-mode='Ellipsis' />
+        </horizontal>
+        <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+          <button id='btnSbReconnect' text='~LblSbReconnect' on-click='SbReconnectClicked' pref-width='38' pref-height='7' />
+          <button id='btnSbRefresh' text='~LblSbRefresh' on-click='SbRefreshClicked' pref-width='38' pref-height='7' />
+        </horizontal>
+        <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
+          <text text='~LblSbLast' font-size='3.4' align='Left' pref-width='26' italics='true' />
+          <text text='~SbLastCommand' font-size='3.2' align='Left' rich-text='true' pref-width='80' overflow-mode='Ellipsis' />
+        </horizontal>
       </scrollable-settings-container>
       <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
         <primary-button id='btnConnect2' text='~LblConnect' on-click='ConnectClicked' pref-width='30' pref-height='8' />

@@ -46,7 +46,7 @@ namespace SaberDeck.Core.Actions
 
         public async Task<QuickActionResult> RunAsync(QuickActionConfig action)
         {
-            if (!CanRun) return new QuickActionResult(false, 0, action.Steps.Count, -1, "error.not_connected");
+            if (NeedsObs(action) && !CanRun) return new QuickActionResult(false, 0, action.Steps.Count, -1, "error.not_connected");
             var result = await Runner.RunAsync(action).ConfigureAwait(false);
             ActionFinished?.Invoke(action, result);
             return result;
@@ -59,6 +59,10 @@ namespace SaberDeck.Core.Actions
         }
 
         public void Save() => _config.Save();
+
+        /// <summary>Actions made only of Streamer.bot steps and pauses also run while OBS is not connected.</summary>
+        public static bool NeedsObs(QuickActionConfig action) =>
+            action.Steps.Count == 0 || action.Steps.Any(s => s.Type != QuickStepTypes.StreamerBot && s.Type != QuickStepTypes.Delay);
 
         public static bool NeedsConfirmation(QuickActionConfig action) => action.Steps.Any(QuickStepTypes.NeedsConfirmation);
 

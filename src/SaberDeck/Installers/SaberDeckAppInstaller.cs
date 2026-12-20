@@ -38,6 +38,7 @@ namespace SaberDeck.Installers
             Container.BindInterfacesTo<AutoConnectStarter>().AsSingle();
             Container.Bind<ActionsService>().AsSingle();
             Container.Bind<AutomationEngine>().AsSingle();
+            Container.BindInterfacesAndSelfTo<SaberDeck.Core.StreamerBot.StreamerBotBridge>().AsSingle().NonLazy();
         }
     }
 }

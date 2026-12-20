@@ -43,6 +43,9 @@ namespace SaberDeck.Core.Actions
         }
 
         private readonly ObsPrimitives _p;
+
+        /// <summary>Set by the Streamer.bot bridge: runs a Streamer.bot action, returns null or an error key.</summary>
+        public Func<string?, string?, Task<string?>>? StreamerBotAction { get; set; }
         private readonly ILog _log;
         // Several different actions may run at the same time (e.g. one with a long wait); the same action only once.
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> _running =
@@ -184,6 +187,13 @@ namespace SaberDeck.Core.Actions
                     if (start == vcam.Active) return null;
                     return await OutputAndWait(start ? ObsOutputAction.StartVirtualCam : ObsOutputAction.StopVirtualCam,
                         s => s.VirtualCam.Active == start).ConfigureAwait(false);
+                }
+                case QuickStepTypes.StreamerBot:
+                {
+                    var run = StreamerBotAction;
+                    if (run == null) return "sb.error_not_connected";
+                    if (string.IsNullOrEmpty(step.SbActionId) && string.IsNullOrEmpty(step.SbActionName)) return "error.not_found";
+                    return await run(step.SbActionId, step.SbActionName).ConfigureAwait(false);
                 }
                 case QuickStepTypes.Delay:
                 {

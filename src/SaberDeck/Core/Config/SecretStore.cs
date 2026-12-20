@@ -126,6 +126,30 @@ namespace SaberDeck.Core.Config
             }
         }
 
+        /// <summary>Key under which the Streamer.bot password is stored (same encrypted map as the OBS profiles).</summary>
+        public const string StreamerBotKey = "streamerbot";
+
+        public string? GetSecret(string key)
+        {
+            lock (_gate) return _passwords.TryGetValue(key, out var p) ? p : null;
+        }
+
+        public bool HasSecret(string key)
+        {
+            lock (_gate) return _passwords.ContainsKey(key);
+        }
+
+        public void SetSecret(string key, string? value)
+        {
+            lock (_gate)
+            {
+                if (string.IsNullOrEmpty(value)) _passwords.Remove(key);
+                else _passwords[key] = value!;
+                _undecryptable.Remove(key);
+                SaveLocked();
+            }
+        }
+
         /// <summary>Removes a deleted profile's password.</summary>
         public void RemoveProfile(string profileId)
         {

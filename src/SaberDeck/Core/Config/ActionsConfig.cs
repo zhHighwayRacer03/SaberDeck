@@ -15,9 +15,10 @@ namespace SaberDeck.Core.Config
         public const string Stream = "stream";           // modes: start | stop | toggle
         public const string SaveReplay = "replay_save";  // id kept from 0.3.0 configs; replay buffer: save | start | stop | toggle
         public const string VirtualCam = "vcam";         // modes: toggle | start | stop
+        public const string StreamerBot = "sbaction";     // run a Streamer.bot action (mode "run")
         public const string Delay = "delay";             // mode = seconds to wait (typed by the user, 0.1-60)
 
-        public static readonly IReadOnlyList<string> All = new[] { Scene, Mute, Source, Record, Stream, SaveReplay, VirtualCam, Delay };
+        public static readonly IReadOnlyList<string> All = new[] { Scene, Mute, Source, Record, Stream, SaveReplay, VirtualCam, StreamerBot, Delay };
 
         public const double MinDelaySeconds = 0.1;
         public const double MaxDelaySeconds = 60;
@@ -64,6 +65,9 @@ namespace SaberDeck.Core.Config
         [JsonProperty("inputUuid", NullValueHandling = NullValueHandling.Ignore)] public string? InputUuid { get; set; }
         [JsonProperty("itemId", NullValueHandling = NullValueHandling.Ignore)] public int? ItemId { get; set; }
         [JsonProperty("source", NullValueHandling = NullValueHandling.Ignore)] public string? Source { get; set; }
+        /// <summary>Streamer.bot action (sbaction step).</summary>
+        [JsonProperty("sbActionId", NullValueHandling = NullValueHandling.Ignore)] public string? SbActionId { get; set; }
+        [JsonProperty("sbActionName", NullValueHandling = NullValueHandling.Ignore)] public string? SbActionName { get; set; }
 
         public QuickStep Clone() => (QuickStep)MemberwiseClone();
     }
@@ -244,5 +248,24 @@ namespace SaberDeck.Core.Config
         [JsonProperty("showBitrate")] public bool ShowBitrate { get; set; }
 
         [JsonIgnore] public bool AnyStats => ShowFps || ShowCpu || ShowFrames || ShowBitrate;
+    }
+}
+
+namespace SaberDeck.Core.Config
+{
+    public sealed class StreamerBotConfig
+    {
+        /// <summary>Connect to Streamer.bot at all. Off by default.</summary>
+        [JsonProperty("enabled")] public bool Enabled { get; set; }
+        [JsonProperty("host")] public string Host { get; set; } = "127.0.0.1";
+        [JsonProperty("port")] public int Port { get; set; } = 8080;
+        [JsonProperty("endpoint")] public string Endpoint { get; set; } = "/";
+        [JsonProperty("useAuthentication")] public bool UseAuthentication { get; set; }
+        /// <summary>Streamer.bot may control SaberDeck via custom events. Off by default.</summary>
+        [JsonProperty("allowRemote")] public bool AllowRemote { get; set; }
+        /// <summary>Remote commands may run quick actions that start/stop the stream or a recording. Off by default.</summary>
+        [JsonProperty("allowRemoteOutputs")] public bool AllowRemoteOutputs { get; set; }
+        /// <summary>Remote commands may turn privacy mode OFF (makes mics/sources live again). Off by default.</summary>
+        [JsonProperty("allowRemotePrivacyOff")] public bool AllowRemotePrivacyOff { get; set; }
     }
 }

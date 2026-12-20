@@ -217,7 +217,7 @@ namespace SaberDeck.UI
             var type = CurrentStepType;
             // Only rows that matter for the chosen type are shown; they stack directly under each other.
             SetRowShown(_rowStepMode, QuickStepTypes.ModesFor(type).Count > 1);
-            SetRowShown(_rowStepTarget, type == QuickStepTypes.Scene || type == QuickStepTypes.Mute || type == QuickStepTypes.Source);
+            SetRowShown(_rowStepTarget, type == QuickStepTypes.Scene || type == QuickStepTypes.Mute || type == QuickStepTypes.Source || type == QuickStepTypes.StreamerBot);
             SetRowShown(_rowStepItem, type == QuickStepTypes.Source);
             SetRowShown(_rowStepDelay, type == QuickStepTypes.Delay);
 
@@ -522,6 +522,7 @@ namespace SaberDeck.UI
                 case QuickStepTypes.Scene: target = step.Scene ?? "?"; break;
                 case QuickStepTypes.Mute: target = step.Input ?? "?"; break;
                 case QuickStepTypes.Source: target = (step.Scene ?? "?") + " / " + (step.Source ?? "?"); break;
+                case QuickStepTypes.StreamerBot: target = step.SbActionName ?? "?"; break;
                 default: target = string.Empty; break;
             }
             return (title, target); // subtext is shown without rich text, so names appear literally
@@ -679,7 +680,8 @@ namespace SaberDeck.UI
         private string StepModeValue => QuickStepTypes.ModesFor(CurrentStepType).Count > 1 ? ModeLabel(CurrentStepMode) : "-";
 
         [UIValue("LblStepTarget")]
-        private string LblStepTarget => _loc.Get(CurrentStepType == QuickStepTypes.Mute ? "actions.field_input" : "actions.field_scene");
+        private string LblStepTarget => _loc.Get(CurrentStepType == QuickStepTypes.Mute ? "actions.field_input"
+            : CurrentStepType == QuickStepTypes.StreamerBot ? "sb.field_action" : "actions.field_scene");
 
         [UIValue("StepTargetValue")]
         private string StepTargetValue
@@ -687,6 +689,7 @@ namespace SaberDeck.UI
             get
             {
                 var t = CurrentStepType;
+                if (t == QuickStepTypes.StreamerBot) return SbStepTargetText();
                 if (t != QuickStepTypes.Scene && t != QuickStepTypes.Mute && t != QuickStepTypes.Source) return "-";
                 if (t == QuickStepTypes.Mute)
                     return StepInput is ObsAudioInput i ? Escape(i.Name) : Color(Grey, _loc.Get("dash.none"));
@@ -763,6 +766,12 @@ namespace SaberDeck.UI
                     step.ItemId = item.Id;
                     step.Source = item.SourceName;
                     break;
+                case QuickStepTypes.StreamerBot:
+                    var sbAction = _sb.Client.State == Core.StreamerBot.StreamerBotState.Connected ? SbStepAction : null;
+                    if (sbAction == null) return null;
+                    step.SbActionId = sbAction.Id;
+                    step.SbActionName = sbAction.Name;
+                    break;
             }
             return step;
         }
@@ -792,6 +801,11 @@ namespace SaberDeck.UI
                 }
             }
             var step = BuildStep();
+            if (step == null && CurrentStepType == QuickStepTypes.StreamerBot)
+            {
+                SetEditorMessage(Error(_loc.Get(_sb.Client.State == Core.StreamerBot.StreamerBotState.Connected ? "sb.no_actions" : "sb.error_not_connected")));
+                return;
+            }
             if (step == null)
             {
                 SetEditorMessage(Error(_loc.Get(CanAct ? "actions.target_missing" : "error.not_connected")));
@@ -1207,12 +1221,14 @@ namespace SaberDeck.UI
                 {
                     // Only the connection is closed; nothing is changed in OBS (stream/recording keep running).
                     _ = _connection.DisconnectAsync();
+                    _ = _sb.ApplyEnabledAsync();
                     SetSettingsMessage(Warn(_loc.Get("settings.mod_off")));
                 }
                 else
                 {
                     SetSettingsMessage(Color(Green, _loc.Get("settings.mod_on")));
                     if (_config.Current.Obs.AutoConnect) _connection.Connect();
+                    _ = _sb.ApplyEnabledAsync();
                 }
                 RefreshAll();
             }
@@ -1231,6 +1247,8 @@ namespace SaberDeck.UI
             _config.Current.PauseMenu.MenuRotation = null;
             _config.Current.Hud.MenuPosition = null;
             _config.Current.Hud.MenuRotation = null;
+            _config.Save();
+            MenuOverlays.ResetPositions();
             _config.Save();
             _displayMessage = Color(Green, _loc.Get("settings.pause_position_reset"));
             NotifyPropertyChanged(nameof(DisplayMessage));

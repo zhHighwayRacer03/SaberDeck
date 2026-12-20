@@ -69,6 +69,7 @@ namespace SaberDeck.Tests
             Phase3Tests.Register();
             Phase4Tests.Register();
             Phase5Tests.Register();
+            StreamerBotTests.Register();
 
             var filter = args.Length > 0 ? args[0] : null;
             int passed = 0, failed = 0;

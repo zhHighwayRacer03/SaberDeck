@@ -109,6 +109,7 @@ namespace SaberDeck.UI
             _obs.ReplaySaved += OnReplaySaved;
             _connection.StateChanged += OnBackgroundChange;
             OnActivatePhase3();
+            OnActivateStreamerBot();
             if (_secrets.DecryptionFailed) _settingsMessage = Warn(_loc.Get("settings.password_decrypt_failed"));
             ShowTab(_currentTab); // also refreshes everything
             StartCoroutine(TickWhileActive());
@@ -122,6 +123,7 @@ namespace SaberDeck.UI
             _obs.SetStatisticsWanted(false);
             _connection.StateChanged -= OnBackgroundChange;
             OnDeactivatePhase3();
+            OnDeactivateStreamerBot();
             _testCts?.Cancel();
             base.DidDeactivate(removedFromHierarchy, screenSystemDisabling);
         }
@@ -153,6 +155,7 @@ namespace SaberDeck.UI
                 SetSettingLabel(_tglAutoReconnect, LblAutoReconnect);
                 ApplyLanguagePhase2();
                 ApplyLanguagePhase3();
+                ApplyLanguageStreamerBot();
                 if (_lstLanguage != null)
                 {
                     SetSettingLabel(_lstLanguage.gameObject, LblLanguage);
@@ -246,6 +249,7 @@ namespace SaberDeck.UI
             RefreshPhase2Texts();
             RefreshPhase3Buttons();
             RefreshPhase3Texts();
+            RefreshStreamerBot();
         }
 
         // ---------- tabs (BSML tab-selector handles visibility) ----------

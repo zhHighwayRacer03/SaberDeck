@@ -89,7 +89,7 @@ namespace SaberDeck.Core.Automation
                     Add(trigger, action.Name, "automation.result_test", true);
                     continue;
                 }
-                if (!_actions.CanRun)
+                if (ActionsService.NeedsObs(action) && !_actions.CanRun)
                 {
                     Add(trigger, action.Name, "error.not_connected", false); // skipped, never queued for later
                     continue;
