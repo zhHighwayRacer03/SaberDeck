@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test-only shim. The game ships the .NET Framework build of Newtonsoft.Json, which on .NET 8 probes
+       System.Security.Permissions (not part of the .NET 8 shared framework, and NuGet is not used here).
+       Demand() always throws, so Newtonsoft simply disables dynamic code generation. Never shipped. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>System.Security.Permissions</AssemblyName>
+    <RootNamespace>System.Security.Permissions</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);SYSLIB0003</NoWarn>
+  </PropertyGroup>
+</Project>

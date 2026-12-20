@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Self-contained test runner (no NuGet test framework, so it builds offline).
+       Compiles the Unity-free core of SaberDeck and tests it, including against a local mock
+       obs-websocket 5 server. Run: dotnet run -c Release -p:BeatSaberDir=... -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>SaberDeck.Tests</RootNamespace>
+    <BeatSaberDir Condition="'$(BeatSaberDir)' == ''">$(BEAT_SABER_DIR)</BeatSaberDir>
+  </PropertyGroup>
+  <Target Name="CheckBeatSaberDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BeatSaberDir)/Libs/Newtonsoft.Json.dll')" Text="Set BeatSaberDir / BEAT_SABER_DIR (needed for Libs/Newtonsoft.Json.dll, the exact version the game uses)." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="../../src/SaberDeck/Core/**/*.cs" Link="Core/%(RecursiveDir)%(Filename)%(Extension)" />
+    <ProjectReference Include="../PermissionsShim/System.Security.Permissions.csproj" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(BeatSaberDir)/Libs/Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
