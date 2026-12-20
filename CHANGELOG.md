@@ -9,9 +9,15 @@ Phase 5, part 1.
 ### Changed
 - **License:** from MIT to the **SaberDeck License** (source-available, non-commercial): free use, local changes
   allowed, no publishing/re-uploading of SaberDeck or changed versions, contributions via issue/pull request, no sale.
- **Not yet tested in game.** Streamer.bot integration follows.
+ **Not yet tested in game.**
 
 ### Added
+- **Streamer.bot** (optional, off by default; Settings → Streamer.bot): connects to the Streamer.bot WebSocket server
+  (host/port, optional password stored encrypted). New quick action step **Streamer.bot action** (picked from the
+  actions Streamer.bot reports; runs by id). Streamer.bot can run quick actions by name and switch privacy mode via
+  `CPH.WebsocketBroadcastJson` – only with "Streamer.bot may control SaberDeck"; stream/recording actions and turning
+  privacy off need extra switches. Commands are never queued; last command + result shown. Actions that consist only of
+  Streamer.bot steps and waits also run while OBS is not connected. Tested only against a simulated server so far.
 - **OBS profiles** (Settings → Profile): several saved connections, e.g. "PC" and "Laptop". `<` `>` switches,
   New / Rename / Delete (with confirmation). Each profile has its own encrypted password. Switching closes the current
   connection (nothing changes in OBS); press Connect afterwards. The existing connection becomes the first profile.
@@ -21,6 +27,7 @@ Phase 5, part 1.
 - New tab **Panel & HUD**: choose what the pause panel (status, privacy, favourites) and the HUD (LIVE, REC, privacy,
   OBS connection) show, and who may see them: **headset only** (default – not in the desktop window, Camera2 or the
   stream; Beat Saber's HmdOnly layer) or **headset + stream** (Camera2 shows it when its UI layer is enabled).
+- "Reset position" now moves the menu panel and menu HUD immediately (before: only after a game restart).
 - HUD: wider (no more cut-off text); shows "OBS" (green) when connected; optional second line with OBS FPS, CPU,
   dropped frames and stream bitrate (off by default; statistics are only polled while one of them is on).
 - HUD default position: same orientation as the panel, directly above it – in the song and in the menu.

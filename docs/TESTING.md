@@ -188,3 +188,20 @@ song end triggers, two tab rows with 5 + 4 tabs).
 | 7 | Panel & HUD tab: HUD "headset only" | HUD visible in VR, not in the desktop window / Camera2 |
 | 8 | Switch to "headset + stream" (Camera2 UI layer on) | HUD visible in Camera2 too |
 | 9 | Turn off single HUD/panel items | They disappear from the next song on |
+
+## Checklist – 0.5.0-beta Streamer.bot
+
+Automated: command parsing, config defaults/validation, encrypted password, connect + authenticate + subscribe +
+GetActions, wrong password (no retry), DoAction step without OBS, remote commands off/allowed/blocked – all against a
+**simulated** Streamer.bot server, not the real program.
+
+In game (needs Streamer.bot with WebSocket Server on):
+1. Settings → Streamer.bot on → status "connected (N actions)". Wrong port → "not reachable", retries.
+2. Password: Streamer.bot authentication on, SaberDeck without password → "wrong or missing password", no retry loop.
+3. Actions → new action → step "Streamer.bot action" → pick an action → Save → run it from Quick: the action runs in
+   Streamer.bot (check its action history).
+4. C# sub-action from the README with your action name: first ignored ("control is off"), after enabling it runs.
+5. Quick action with "Stream start": blocked until "also stream/recording actions" is on. **Test with a recording
+   action first, a real stream only deliberately.**
+6. `privacy off` blocked until "also turn privacy mode off" is on.
+7. Reset position in Panel & HUD tab: menu panel + HUD jump back immediately.
