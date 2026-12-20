@@ -2,18 +2,17 @@
 
 # SaberDeck
 
-> 🚧 **개발 중.** SaberDeck은 현재 개발 중입니다. **아직 릴리스나 다운로드가 없습니다** – 첫 공개 릴리스는 모드가
-> 완성되면 나옵니다. 테스트용으로 소스에서 빌드할 수 있습니다(아래 참조).
-
 **VR 컨트롤러로 Beat Saber 안에서 OBS Studio를 제어** – 장면, 오디오, 소스, 방송과 녹화, 빠른 액션, 개인정보 모드를
 헤드셋을 벗지 않고 사용합니다.
 
-> ⚠️ **베타: 0.5.0-beta.** Beat Saber 1.40.8과 OBS 33.0.3으로, PC 한 대와 LAN의 다른 PC에 있는 OBS로 테스트했습니다
+> ⚠️ **1.0.0** – Beat Saber 1.40.8과 OBS 33.0.3(PC 한 대, 그리고 LAN의 다른 PC에 있는 OBS), Streamer.bot으로 테스트했습니다
 > ([테스트 결과](docs/TESTING.md)). 실제 공개 생방송 중에는 아직 테스트하지 않았습니다. 사용에 따른 책임은 본인에게 있습니다.
+
+**다운로드:** [최신 릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| 버전 | 0.5.0-beta |
+| 버전 | 1.0.0 |
 | 게임 | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – 다른 버전은 미검증 |
 | OBS | 내장 **obs-websocket 5.x** 서버가 있는 OBS Studio 28+ |
 | 필요 | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -55,8 +54,8 @@ fr/es/ja/ko 번역은 AI로 만들었으며 아직 원어민 검토를 받지 �
 
 1. 모드 관리자(BSManager / ModAssistant)로 필수 모드 설치: **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Beat Saber를 닫습니다.
-3. `Plugins/SaberDeck.dll`을 Beat Saber 1.40.8의 `Plugins` 폴더에 복사합니다
-   (릴리스 ZIP은 아직 없음 – "소스에서 빌드" 참조).
+3. [릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)에서 `SaberDeck-1.0.0-bs1.40.8.zip`을 내려받아 Beat Saber 1.40.8 폴더에 압축을
+   풉니다(`SaberDeck.dll`은 `Plugins`에 들어갑니다).
 4. 게임 시작 → 메인 메뉴 → **Mods**(왼쪽) → **SaberDeck**.
 
 ## OBS 설정
@@ -156,12 +155,12 @@ cd SaberDeck
 
 ```
 src/SaberDeck/
-  Core/          Unity와 무관한 코드(테스트됨): Obs/, Actions/, Automation/, Config/, Localization/, Logging/
+  Core/          Unity와 무관한 코드(테스트됨): Obs/, Actions/, Automation/, StreamerBot/, Config/, Localization/, Logging/
   Platform/      BSIPA 로그, DPAPI, 게임 언어, 게임 이벤트, 메인 스레드 전달
   Installers/    SiraUtil/Zenject 바인딩(App, Menu, Player)
   UI/            메뉴 화면, 일시정지 패널, HUD, 키보드, BSML 뷰
   Resources/     언어 테이블(en, de, fr, es, ja, ko), 아이콘
-tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket 서버
+tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket·Streamer.bot 서버
 ```
 
 ## 문제 해결
@@ -187,12 +186,8 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket 서버
 
 | 버전 | 내용 |
 |---|---|
-| 0.1.0-alpha | 연결, 대시보드, 장면, 설정, 다국어 |
-| 0.2.0-alpha | 오디오 믹서, 소스, 확인이 있는 출력, 통계 |
-| 0.3.0-alpha | 빠른 액션, 즐겨찾기, 개인정보 모드, 스튜디오 모드, 일시정지 패널 |
-| 0.4.0-beta | 간단한 자동화(게임 이벤트 → 빠른 액션), 테스트 모드 |
-| 0.5.0-beta | OBS 프로필, HUD, 패널 & HUD 탭 *(현재, 테스트 중)*, 선택적 Streamer.bot |
-| 1.0.0 | 완전히 테스트된 릴리스 |
+| 1.0.0 | 첫 릴리스 – 기능에 나온 모든 것 *(현재)* |
+| 이후 | 이슈를 통한 개선과 아이디어 |
 
 ## 후원
 
