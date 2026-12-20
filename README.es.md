@@ -1,0 +1,172 @@
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+# SaberDeck
+
+> 🚧 **En construcción.** SaberDeck está en desarrollo activo. **Todavía no hay versión ni descarga**: la primera
+> versión pública llegará cuando el mod esté terminado. Para probarlo se puede compilar desde el código (ver abajo).
+
+**Controla OBS Studio desde Beat Saber con tus mandos de VR**: escenas, audio, fuentes, stream y grabación, acciones
+rápidas y modo privacidad, sin quitarte el visor.
+
+> ⚠️ **Beta: 0.5.0-beta.** Probado en Beat Saber 1.40.8 con OBS 33.0.3, en un PC y con OBS en un segundo PC de la red
+> local (ver [resultados de pruebas](docs/TESTING.md)). Aún no probado durante un directo público real.
+> Úsalo bajo tu responsabilidad.
+
+| | |
+|---|---|
+| Versión | 0.5.0-beta |
+| Juego | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – otras versiones sin probar |
+| OBS | OBS Studio 28+ con el servidor integrado **obs-websocket 5.x** |
+| Requiere | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
+| Licencia | SaberDeck License (código visible, no comercial) |
+
+## Funciones
+
+**Menú principal → Mods → SaberDeck**, pestañas en dos filas:
+
+- **Panel** – conexión, versión de OBS, escena actual, stream (LIVE + duración), grabación, estadísticas
+  (FPS, CPU, bitrate, fotogramas omitidos – solo se piden mientras está visible).
+- **Rápidas** – tus acciones rápidas favoritas como botones grandes con su estado (p. ej. «silenciado», «REC») y el
+  modo privacidad.
+- **Escenas** – todas las escenas de OBS, cambio con el mando (éxito solo tras la confirmación de OBS).
+  **Modo estudio**: escena de vista previa y transición.
+- **Audio** – silenciar y volumen (dB) de cada entrada; **Fuentes** – mostrar/ocultar, también dentro de grupos.
+  Filtro «Ver: escena / todo»: solo lo que usa la escena actual (más los dispositivos de audio globales) o todo.
+- **Salidas** – stream, grabación (pausa/reanudar), búfer de repetición (guardar), cámara virtual. Iniciar/detener el
+  stream y detener una grabación siempre piden confirmación.
+- **Acciones** – acciones rápidas de hasta 10 pasos: cambiar escena, silenciar, visibilidad de fuente, grabación, stream,
+  búfer de repetición, cámara virtual, esperar (0,1–60 s). Cada paso se comprueba con OBS; la acción se detiene en el
+  primer paso que falla. Las acciones que inician/detienen el stream o una grabación siempre piden confirmación.
+  Sin scripts ni comandos de shell.
+  **Modo privacidad**: cambia a la escena elegida, silencia/oculta lo que hayas indicado y restaura exactamente eso
+  después (no garantiza ocultar todo el contenido privado, solo lo que configures).
+- **Automatización** (desactivada por defecto) – «cuando empieza la canción / pausa / continúa / superada / fallada /
+  abandonada → ejecutar una acción rápida», con modo de prueba. Para lógica de chat o más compleja, BeatSaberPlus Chat
+  Integrations es la mejor herramienta.
+- **Panel y HUD** – panel del menú de pausa (estado, privacidad, favoritos) y HUD de estado opcional en las canciones
+  (LIVE/REC/privacidad/OBS, opcional FPS/CPU/fotogramas omitidos/bitrate). Se pueden mover (icono de candado),
+  opcionalmente también en el menú principal; se muestran solo en pausa o durante toda la canción; visibles **solo en el
+  visor** (no en la ventana de escritorio, Camera2 ni el stream), solo en el stream, o en ambos.
+- **Ajustes** – perfiles de OBS (p. ej. «PC» y «Portátil», cada uno con su contraseña cifrada), host, puerto, contraseña,
+  probar/conectar/desconectar, conexión automática (desactivada por defecto), reconexión automática, idioma,
+  interruptor general para desactivar SaberDeck.
+
+Además: conexión robusta (tiempos de espera, reconexión 1–30 s, sin reintentos tras una contraseña incorrecta, datos
+desactualizados marcados, acciones bloqueadas mientras OBS no responde). SaberDeck nunca inicia ni detiene tu stream o
+grabación por su cuenta.
+
+**Idiomas:** exactamente los de Beat Saber 1.40.8 – English, Deutsch, Français, Español, 日本語, 한국어 – siguiendo el idioma
+del juego. Las traducciones fr/es/ja/ko se crearon con IA y aún no las han revisado hablantes nativos
+([detalles](docs/LANGUAGES.md)).
+
+## Instalación
+
+1. Instala las dependencias con tu gestor de mods (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
+2. Cierra Beat Saber.
+3. Copia `Plugins/SaberDeck.dll` en la carpeta `Plugins` de tu instalación de Beat Saber 1.40.8
+   (aún no hay ZIP de versión – ver «Compilar desde el código»).
+4. Inicia el juego → menú principal → **Mods** (izquierda) → **SaberDeck**.
+
+## Configurar OBS
+
+1. OBS → *Herramientas → Configuración del servidor WebSocket* → **Habilitar servidor WebSocket**, puerto **4455**,
+   **Habilitar autenticación**.
+2. En SaberDeck → *Ajustes*: host `127.0.0.1` (mismo PC) y puerto `4455`, activar *Usar contraseña*.
+3. Contraseña: en OBS *Mostrar información de conexión → Copiar* junto a la contraseña, luego en VR **Cambiar** junto a
+   *Contraseña* → **Pegar** → **Aplicar**. Solo se muestra como `***` y no se puede copiar de vuelta.
+4. **Probar** y después **Conectar**.
+
+OBS en otro PC de la red local: introduce su IP local (p. ej. `192.168.1.20`) y permite el puerto TCP 4455 en su firewall
+de Windows solo para redes privadas. **No hace falta ni se recomienda redirigir puertos ni exponerlo públicamente.**
+
+### Alternativa: contraseña en un archivo
+
+Con el juego cerrado, crea `<Beat Saber>\UserData\SaberDeck\SaberDeck.secrets.json` con:
+
+```json
+{ "obsPasswordPlain": "tu-contraseña-de-obs" }
+```
+
+En el siguiente inicio SaberDeck la cifra (para el perfil activo) para tu usuario de Windows (DPAPI) y elimina el texto
+sin cifrar.
+
+## Configuración
+
+| Archivo | Contenido |
+|---|---|
+| `UserData\SaberDeck\SaberDeck.json` | ajustes, perfiles (host/puerto), acciones, automatizaciones – sin secretos, se puede compartir |
+| `UserData\SaberDeck\SaberDeck.secrets.json` | contraseñas de OBS cifradas, una por perfil (solo válidas para tu usuario de Windows en este PC) |
+
+Los archivos de configuración no válidos se guardan como `SaberDeck.json.invalid-<fecha>` y se sustituyen por valores
+predeterminados; las versiones antiguas se migran automáticamente. Registros: `Logs\SaberDeck\` – contraseñas, datos de
+autenticación y tu nombre de usuario de Windows se ocultan.
+
+## Compilar desde el código
+
+Requisitos: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.8`),
+Git y un Beat Saber 1.40.8 con mods. No se usan paquetes NuGet; las referencias vienen de tu carpeta del juego y nunca
+se suben al repositorio.
+
+```powershell
+git clone https://github.com/zhHighwayRacer03/SaberDeck.git
+cd SaberDeck
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\ruta\a\Beat Saber" -Install    # compilar, probar, instalar (juego cerrado)
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\ruta\a\Beat Saber" -Package    # artifacts\SaberDeck-<versión>-bs1.40.8.zip
+```
+
+`-BeatSaberDir` puede sustituirse por la variable de entorno `BEAT_SABER_DIR`. `-Install` guarda una copia de un
+`SaberDeck.dll` existente en `UserData\SaberDeck\Backups` y no toca ningún otro archivo. Ver [docs/TESTING.md](docs/TESTING.md).
+
+### Estructura del proyecto
+
+```
+src/SaberDeck/
+  Core/          código sin Unity (con pruebas): Obs/, Actions/, Automation/, Config/, Localization/, Logging/
+  Platform/      registro BSIPA, DPAPI, idioma del juego, eventos del juego, paso al hilo principal
+  Installers/    enlaces SiraUtil/Zenject (App, Menu, Player)
+  UI/            pantalla del menú, panel de pausa, HUD, teclado, vistas BSML
+  Resources/     tablas de idiomas (en, de, fr, es, ja, ko), iconos
+tests/SaberDeck.Tests/      ejecutor de pruebas + servidor obs-websocket simulado
+```
+
+## Solución de problemas
+
+| Problema | Qué revisar |
+|---|---|
+| No aparece el botón de SaberDeck | `Logs\_latest.log`: ¿se cargan BSML y SiraUtil? ¿El juego es la 1.40.8? |
+| «OBS no está disponible» | ¿OBS abierto? ¿Servidor WebSocket activado? ¿Host/puerto/perfil correctos? ¿Firewall (solo LAN)? |
+| «Autenticación fallida» | Contraseña de *Mostrar información de conexión*; SaberDeck no reintenta una contraseña incorrecta. |
+| «El servidor no responde como obs-websocket 5» | Puerto incorrecto o un plugin obs-websocket 4.x antiguo. |
+| La pausa no funciona | Una grabación de OBS configurada como «Igual que el stream» ignora la pausa – usa un codificador propio. |
+| Contraseña perdida tras cambiar de PC/usuario | Los datos DPAPI solo valen para el mismo usuario de Windows – vuelve a introducirla. |
+
+## Privacidad y seguridad
+
+- Sin telemetría ni servicios en la nube; nada sale de tu PC/red local salvo la conexión al OBS que configures.
+- SaberDeck no modifica el juego, las notas, la puntuación ni los modificadores; solo habla con OBS.
+- El menú de SaberDeck puede verse en la vista de escritorio/stream; la contraseña nunca se muestra. El panel de pausa y
+  el HUD son visibles solo en el visor por defecto.
+
+## Hoja de ruta
+
+| Versión | Contenido |
+|---|---|
+| 0.1.0-alpha | Conexión, panel, escenas, ajustes, idiomas |
+| 0.2.0-alpha | Mezclador de audio, fuentes, salidas con confirmaciones, estadísticas |
+| 0.3.0-alpha | Acciones rápidas, favoritos, modo privacidad, modo estudio, panel de pausa |
+| 0.4.0-beta | Automatizaciones simples (evento del juego → acción rápida), modo de prueba |
+| 0.5.0-beta | Perfiles de OBS, HUD, pestaña Panel y HUD *(actual, en pruebas)*, Streamer.bot opcional (siguiente) |
+| 1.0.0 | Versión completamente probada |
+
+## Licencia
+
+SaberDeck License © 2026 zhHighwayRacer03 – ver [LICENSE](LICENSE). En resumen:
+
+- ✅ Usar SaberDeck gratis (también al hacer stream o grabar, monetizado o no).
+- ✅ Cambiar el código y usar tú mismo tu versión modificada, en local.
+- ❌ No publicar, volver a subir ni compartir SaberDeck ni una versión modificada – solo el repositorio oficial lo distribuye.
+- 💡 Ideas y mejoras bienvenidas como issue o pull request; el autor decide qué entra en una actualización.
+- ❌ Sin venta ni uso comercial del mod en sí.
+
+Este resumen no es la licencia; vale el archivo [LICENSE](LICENSE) (en inglés). Beat Saber, BSIPA, BSML, SiraUtil y OBS
+pertenecen a sus respectivos propietarios; ninguno de sus archivos está incluido en este repositorio.
