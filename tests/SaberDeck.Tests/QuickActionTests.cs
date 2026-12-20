@@ -9,8 +9,8 @@ using SaberDeck.Core.Obs;
 
 namespace SaberDeck.Tests
 {
-    /// <summary>Phase 3: config v2, quick actions, privacy mode, studio mode (against the simulated server, not real OBS).</summary>
-    internal static class Phase3Tests
+    /// <summary>Config migration, quick actions, privacy mode, studio mode (against the simulated server, not real OBS).</summary>
+    internal static class QuickActionTests
     {
         private static async Task<(ObsConnectionManager Conn, ObsController Ctl, ObsPrimitives P)> ConnectedAsync(MockObsServer server)
         {

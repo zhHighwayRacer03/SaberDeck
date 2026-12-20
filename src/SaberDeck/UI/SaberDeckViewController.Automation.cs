@@ -13,7 +13,7 @@ using Zenject;
 
 namespace SaberDeck.UI
 {
-    /// <summary>Phase 4 (slim): automations "Beat Saber event → quick action". Off by default, with test mode.</summary>
+    /// <summary>Automations "Beat Saber event → quick action". Off by default, with test mode.</summary>
     internal sealed partial class SaberDeckViewController
     {
         private AutomationEngine _automation = null!;

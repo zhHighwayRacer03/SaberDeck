@@ -81,7 +81,9 @@ namespace SaberDeck.Tests
                     Assert.True(text.Contains(version), f + " mentions " + version);
                     var firstLine = text.Split('\n')[0];
                     foreach (var other in files.Where(o => o != f)) Assert.True(firstLine.Contains("(" + other + ")"), f + " links " + other);
-                    Assert.True(text.Contains("🚧"), f + " has the under-construction notice");
+                    Assert.True(!text.Contains("🚧"), f + " has no under-construction notice any more");
+                    Assert.True(text.Contains("releases/latest"), f + " links the latest release");
+                    Assert.True(text.Contains("SaberDeck-" + version + "-bs1.40.8.zip"), f + " names the release ZIP");
                     var sections = Regex.Matches(text, "^## ", RegexOptions.Multiline).Count;
                     var english = Regex.Matches(File.ReadAllText(Path.Combine(root, "README.md")), "^## ", RegexOptions.Multiline).Count;
                     Assert.Equal(english, sections, f + " has the same sections as the English README");

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace SaberDeck.UI
 {
-    /// <summary>Phase 5: several saved OBS connections (e.g. gaming PC and laptop). Switching closes the current
+    /// <summary>Several saved OBS connections (e.g. gaming PC and laptop). Switching closes the current
     /// connection; the user presses Connect afterwards. Each profile has its own encrypted password.</summary>
     internal sealed partial class SaberDeckViewController
     {

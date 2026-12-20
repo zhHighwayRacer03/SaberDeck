@@ -8,8 +8,8 @@ using SaberDeck.Core.Obs;
 
 namespace SaberDeck.Tests
 {
-    /// <summary>Phase 2: audio, sources, outputs, statistics. Integration tests use the simulated server, not real OBS.</summary>
-    internal static class Phase2Tests
+    /// <summary>Audio, sources, outputs, statistics. Integration tests use the simulated server, not real OBS.</summary>
+    internal static class ObsControlTests
     {
         private static (ObsConnectionManager Conn, ObsController Ctl) Create(MockObsServer server)
         {

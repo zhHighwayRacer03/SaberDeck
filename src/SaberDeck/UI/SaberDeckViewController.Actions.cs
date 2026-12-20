@@ -15,13 +15,13 @@ using Zenject;
 
 namespace SaberDeck.UI
 {
-    /// <summary>Phase 3: quick actions (list + editor), favorites on the dashboard, privacy mode and studio mode.</summary>
+    /// <summary>Quick actions (list + editor), favorites on the dashboard, privacy mode and studio mode.</summary>
     internal sealed partial class SaberDeckViewController
     {
         private ActionsService _actions = null!;
 
         [Inject]
-        public void ConstructPhase3(ActionsService actions)
+        public void ConstructActions(ActionsService actions)
         {
             _actions = actions;
         }
@@ -109,7 +109,7 @@ namespace SaberDeck.UI
         private readonly Dictionary<string, IReadOnlyList<ObsSceneItem>> _itemCache = new Dictionary<string, IReadOnlyList<ObsSceneItem>>();
         private readonly HashSet<string> _itemLoading = new HashSet<string>();
 
-        private void OnActivatePhase3()
+        private void OnActivateActions()
         {
             _actions.Privacy.Changed += OnBackgroundChange;
             _actions.StatesChanged += OnBackgroundChange;
@@ -118,24 +118,24 @@ namespace SaberDeck.UI
             _ = _actions.RefreshItemStatesAsync();
         }
 
-        private void OnDeactivatePhase3()
+        private void OnDeactivateActions()
         {
             _actions.Privacy.Changed -= OnBackgroundChange;
             _actions.StatesChanged -= OnBackgroundChange;
             OnDeactivateAutomation();
         }
 
-        private void RefreshPhase3()
+        private void RefreshActions()
         {
             RefreshAutomation();
             RefreshActionList();
             RefreshStepList();
             RefreshPrivacyList();
-            RefreshPhase3Buttons();
-            RefreshPhase3Texts();
+            RefreshActionButtons();
+            RefreshActionTexts();
         }
 
-        private void RefreshPhase3Texts()
+        private void RefreshActionTexts()
         {
             foreach (var name in new[]
                      {
@@ -147,7 +147,7 @@ namespace SaberDeck.UI
                 NotifyPropertyChanged(name);
         }
 
-        private void ApplyLanguagePhase3()
+        private void ApplyLanguageActions()
         {
             SetButtonLabel(_btnPrivacySetup, LblSetup);
             SetButtonLabel(_btnRunAction, LblRun);
@@ -186,7 +186,7 @@ namespace SaberDeck.UI
             _actionsMessage = _editorMessage = _privacySetupMessage = string.Empty;
         }
 
-        private void RefreshPhase3Buttons()
+        private void RefreshActionButtons()
         {
             var can = CanAct;
             if (!can && _itemCache.Count > 0) _itemCache.Clear(); // may be another OBS after reconnecting
@@ -314,7 +314,7 @@ namespace SaberDeck.UI
         {
             _selectedAction = row;
             SetActionsMessage(string.Empty);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("RunActionClicked")]
@@ -353,7 +353,7 @@ namespace SaberDeck.UI
                 return;
             }
             setMessage(Color(Yellow, _loc.Format("actions.running", Escape(action.Name))));
-            RefreshPhase3Buttons();
+            RefreshActionButtons();
             _ = RunQuickActionAsync(action, setMessage);
         }
 
@@ -378,7 +378,7 @@ namespace SaberDeck.UI
             a.Favorite = !a.Favorite;
             _actions.Save();
             SetActionsMessage(a.Favorite ? Color(Green, _loc.Get("actions.favorite_added")) : string.Empty);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("ActionUpClicked")] private void ActionUpClicked() => MoveAction(-1);
@@ -392,7 +392,7 @@ namespace SaberDeck.UI
             (list[_selectedAction], list[target]) = (list[target], list[_selectedAction]);
             _selectedAction = target;
             _actions.Save();
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("DeleteActionClicked")]
@@ -406,7 +406,7 @@ namespace SaberDeck.UI
                 _selectedAction = -1;
                 _actions.Save();
                 SetActionsMessage(Color(Green, _loc.Get("actions.deleted")));
-                RefreshPhase3();
+                RefreshActions();
             });
         }
 
@@ -447,7 +447,7 @@ namespace SaberDeck.UI
             _editorMessage = string.Empty;
             _stepTypeIndex = _stepModeIndex = _stepTargetIndex = _stepItemIndex = 0;
             ShowActionsPanel(1);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         private void CloseEditor()
@@ -455,7 +455,7 @@ namespace SaberDeck.UI
             _editing = null;
             _editingIndex = -1;
             ShowActionsPanel(0);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIValue("EditorName")] private string EditorName => _editing != null ? "<b>" + Escape(_editing.Name) + "</b>" : string.Empty;
@@ -536,7 +536,7 @@ namespace SaberDeck.UI
         private void StepSelected(TableView tableView, int row)
         {
             _selectedStep = row;
-            RefreshPhase3Buttons();
+            RefreshActionButtons();
         }
 
         [UIAction("StepUpClicked")] private void StepUpClicked() => MoveStep(-1);
@@ -550,7 +550,7 @@ namespace SaberDeck.UI
             if (_selectedStep < 0 || target < 0 || target >= steps.Count) return;
             (steps[_selectedStep], steps[target]) = (steps[target], steps[_selectedStep]);
             _selectedStep = target;
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("StepRemoveClicked")]
@@ -559,7 +559,7 @@ namespace SaberDeck.UI
             if (_editing == null || _selectedStep < 0 || _selectedStep >= _editing.Steps.Count) return;
             _editing.Steps.RemoveAt(_selectedStep);
             _selectedStep = Math.Min(_selectedStep, _editing.Steps.Count - 1);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         // ---- step builder (cyclers) ----
@@ -738,8 +738,8 @@ namespace SaberDeck.UI
         private void RefreshBuilder()
         {
             SetEditorMessage(string.Empty);
-            RefreshPhase3Buttons();
-            RefreshPhase3Texts();
+            RefreshActionButtons();
+            RefreshActionTexts();
         }
 
         /// <summary>The step currently described by the builder, or null when its target is missing.</summary>
@@ -815,7 +815,7 @@ namespace SaberDeck.UI
             _editing.Steps.Add(step);
             _selectedStep = _editing.Steps.Count - 1;
             SetEditorMessage(string.Empty);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("EditorCancelClicked")]
@@ -878,8 +878,8 @@ namespace SaberDeck.UI
                 _itemLoading.Remove(key);
                 _itemCache[key] = items;
                 if (!_active) return;
-                RefreshPhase3Buttons();
-                RefreshPhase3Texts();
+                RefreshActionButtons();
+                RefreshActionTexts();
             }).ConfigureAwait(false);
         }
 
@@ -947,14 +947,14 @@ namespace SaberDeck.UI
             _privEntrySelected = -1;
             _privacySetupMessage = string.Empty;
             ShowActionsPanel(2);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("PrivacyBackClicked")]
         private void PrivacyBackClicked()
         {
             ShowActionsPanel(0);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIValue("PrivacySetupMessage")]
@@ -995,7 +995,7 @@ namespace SaberDeck.UI
             cfg.SceneUuid = next?.Uuid;
             _actions.Save();
             SetPrivacySetupMessage(string.Empty);
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("PrivacyRestoreClicked")]
@@ -1004,7 +1004,7 @@ namespace SaberDeck.UI
             var cfg = _config.Current.Privacy;
             cfg.RestoreOnExit = !cfg.RestoreOnExit;
             _actions.Save();
-            RefreshPhase3Buttons();
+            RefreshActionButtons();
         }
 
         private ObsAudioInput? PrivInput => Inputs.Count == 0 ? null : Inputs[Mod(_privInputIndex, Inputs.Count)];
@@ -1038,8 +1038,8 @@ namespace SaberDeck.UI
         private void RefreshPrivacyPickers()
         {
             SetPrivacySetupMessage(string.Empty);
-            RefreshPhase3Buttons();
-            RefreshPhase3Texts();
+            RefreshActionButtons();
+            RefreshActionTexts();
         }
 
         [UIAction("PrivAddInputClicked")]
@@ -1055,7 +1055,7 @@ namespace SaberDeck.UI
             }
             cfg.MuteInputs.Add(new InputRef { Name = input.Name, Uuid = input.Uuid });
             _actions.Save();
-            RefreshPhase3();
+            RefreshActions();
         }
 
         [UIAction("PrivAddItemClicked")]
@@ -1071,7 +1071,7 @@ namespace SaberDeck.UI
             }
             cfg.HideItems.Add(new ItemRef { Scene = item.ContainerName, SceneUuid = item.ContainerUuid, ItemId = item.Id, Source = item.SourceName });
             _actions.Save();
-            RefreshPhase3();
+            RefreshActions();
         }
 
         private void RefreshPrivacyList()
@@ -1096,7 +1096,7 @@ namespace SaberDeck.UI
         private void PrivacyEntrySelected(TableView tableView, int row)
         {
             _privEntrySelected = row;
-            RefreshPhase3Buttons();
+            RefreshActionButtons();
         }
 
         [UIAction("PrivacyRemoveClicked")]
@@ -1110,7 +1110,7 @@ namespace SaberDeck.UI
             else return;
             _privEntrySelected = -1;
             _actions.Save();
-            RefreshPhase3();
+            RefreshActions();
         }
 
         // ================= quick actions tab =================
@@ -1137,8 +1137,8 @@ namespace SaberDeck.UI
             NotifyPropertyChanged(nameof(QuickMessage));
         }
 
-        [UIAction("QuickPrev")] private void QuickPrev() { _quickPage = Math.Max(0, _quickPage - 1); RefreshPhase3(); }
-        [UIAction("QuickNext")] private void QuickNext() { _quickPage++; RefreshPhase3(); }
+        [UIAction("QuickPrev")] private void QuickPrev() { _quickPage = Math.Max(0, _quickPage - 1); RefreshActions(); }
+        [UIAction("QuickNext")] private void QuickNext() { _quickPage++; RefreshActions(); }
 
         [UIAction("Q1")] private void Q1() => RunFavorite(0);
         [UIAction("Q2")] private void Q2() => RunFavorite(1);

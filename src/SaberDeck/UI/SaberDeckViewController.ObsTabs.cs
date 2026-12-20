@@ -16,7 +16,7 @@ using UnityEngine.UI;
 
 namespace SaberDeck.UI
 {
-    /// <summary>Phase 2 screens: Audio, Sources, Outputs, dashboard statistics and confirmations.</summary>
+    /// <summary>Screens Audio, Sources, Outputs, dashboard statistics and confirmations.</summary>
     internal sealed partial class SaberDeckViewController
     {
         [UIParams] private BSMLParserParams? _parserParams = null;
@@ -66,15 +66,15 @@ namespace SaberDeck.UI
 
         // ---------------- shared ----------------
 
-        private void RefreshPhase2()
+        private void RefreshObsTabs()
         {
             RefreshAudioList();
             RefreshSourcesList();
             RefreshOutputButtons();
-            RefreshPhase2Texts();
+            RefreshObsTabTexts();
         }
 
-        private void RefreshPhase2Texts()
+        private void RefreshObsTabTexts()
         {
             RefreshOutputButtons();
             foreach (var name in new[]
@@ -86,7 +86,7 @@ namespace SaberDeck.UI
                 NotifyPropertyChanged(name);
         }
 
-        private void ApplyLanguagePhase2()
+        private void ApplyLanguageObsTabs()
         {
             SetButtonLabel(_btnConfirmNo, LblCancel);
             SetButtonLabel(_btnConfirmYes, LblConfirmYes);
@@ -211,7 +211,7 @@ namespace SaberDeck.UI
             _selectedAudioName = _shownAudio[row].Name;
             _selectedAudioUuid = _shownAudio[row].Uuid;
             _audioMessage = string.Empty;
-            RefreshPhase2();
+            RefreshObsTabs();
         }
 
         [UIValue("AudioSelectedName")]
@@ -304,7 +304,7 @@ namespace SaberDeck.UI
             _selectedSourceKey = null;
             _sourcesMessage = string.Empty;
             _obs.SelectSourcesScene(SourcesChosenScene);
-            RefreshPhase2();
+            RefreshObsTabs();
         }
 
         [UIValue("SourcesSceneLabel")]
@@ -360,7 +360,7 @@ namespace SaberDeck.UI
             if (row < 0 || row >= _shownSources.Count) return;
             _selectedSourceKey = _shownSources[row].Key;
             _sourcesMessage = string.Empty;
-            RefreshPhase2();
+            RefreshObsTabs();
         }
 
         [UIValue("SourceSelectedName")]
@@ -557,7 +557,7 @@ namespace SaberDeck.UI
             _pending[key] = (target, DateTime.UtcNow);
             if (!keepMessageOnSuccess) SetOutputsMessage(string.Empty);
             RefreshOutputButtons();
-            RefreshPhase2Texts();
+            RefreshObsTabTexts();
             NotifyPropertyChanged(nameof(StatusLine));
             _ = RunOutputAsync(action, key, keepMessageOnSuccess);
         }
@@ -576,7 +576,7 @@ namespace SaberDeck.UI
                 {
                     SetOutputsMessage(string.Empty);
                 }
-                RefreshPhase2();
+                RefreshObsTabs();
             }).ConfigureAwait(false);
         }
 
@@ -655,7 +655,7 @@ namespace SaberDeck.UI
             await MainThread.Run(() =>
             {
                 setMessage(result.Success ? string.Empty : Error(_loc.Get(result.ErrorKey ?? "error.request_failed")));
-                RefreshPhase2();
+                RefreshObsTabs();
             }).ConfigureAwait(false);
         }
     }

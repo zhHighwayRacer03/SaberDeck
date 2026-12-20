@@ -7,8 +7,8 @@ using SaberDeck.Core.Logging;
 
 namespace SaberDeck.Tests
 {
-    /// <summary>Phase 5: OBS profiles with one password each, HUD settings.</summary>
-    internal static class Phase5Tests
+    /// <summary>OBS profiles with one password each, HUD settings.</summary>
+    internal static class ProfileAndHudTests
     {
         private static string TempDir()
         {

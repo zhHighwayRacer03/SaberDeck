@@ -64,11 +64,11 @@ namespace SaberDeck.Tests
             UnitTests.Register();
             ConfigAndSecretTests.Register();
             LocalizationTests.Register();
-            MockObsTests.Register();
-            Phase2Tests.Register();
-            Phase3Tests.Register();
-            Phase4Tests.Register();
-            Phase5Tests.Register();
+            ConnectionTests.Register();
+            ObsControlTests.Register();
+            QuickActionTests.Register();
+            AutomationTests.Register();
+            ProfileAndHudTests.Register();
             StreamerBotTests.Register();
 
             var filter = args.Length > 0 ? args[0] : null;

@@ -9,7 +9,7 @@ using SaberDeck.Core.Obs;
 namespace SaberDeck.Tests
 {
     /// <summary>Integration tests against <see cref="MockObsServer"/> (simulated, not real OBS).</summary>
-    internal static class MockObsTests
+    internal static class ConnectionTests
     {
         private static (ObsConnectionManager Conn, ObsController Ctl) Create(MockObsServer server, string? password, bool autoReconnect = true, int? port = null)
         {

@@ -108,7 +108,7 @@ namespace SaberDeck.UI
             _obs.SnapshotChanged += OnBackgroundChange;
             _obs.ReplaySaved += OnReplaySaved;
             _connection.StateChanged += OnBackgroundChange;
-            OnActivatePhase3();
+            OnActivateActions();
             OnActivateStreamerBot();
             if (_secrets.DecryptionFailed) _settingsMessage = Warn(_loc.Get("settings.password_decrypt_failed"));
             ShowTab(_currentTab); // also refreshes everything
@@ -122,7 +122,7 @@ namespace SaberDeck.UI
             _obs.ReplaySaved -= OnReplaySaved;
             _obs.SetStatisticsWanted(false);
             _connection.StateChanged -= OnBackgroundChange;
-            OnDeactivatePhase3();
+            OnDeactivateActions();
             OnDeactivateStreamerBot();
             _testCts?.Cancel();
             base.DidDeactivate(removedFromHierarchy, screenSystemDisabling);
@@ -153,8 +153,8 @@ namespace SaberDeck.UI
                 SetSettingLabel(_tglUseAuth, LblUseAuth);
                 SetSettingLabel(_tglAutoConnect, LblAutoConnect);
                 SetSettingLabel(_tglAutoReconnect, LblAutoReconnect);
-                ApplyLanguagePhase2();
-                ApplyLanguagePhase3();
+                ApplyLanguageObsTabs();
+                ApplyLanguageActions();
                 ApplyLanguageStreamerBot();
                 if (_lstLanguage != null)
                 {
@@ -235,8 +235,8 @@ namespace SaberDeck.UI
             if (!_active) return;
             RefreshTexts();
             RefreshSceneList();
-            RefreshPhase2();
-            RefreshPhase3();
+            RefreshObsTabs();
+            RefreshActions();
         }
 
         private void RefreshTexts()
@@ -246,9 +246,9 @@ namespace SaberDeck.UI
             NotifyPropertyChanged(nameof(ScenesHeader));
             NotifyPropertyChanged(nameof(ScenesMessage));
             NotifyPropertyChanged(nameof(SettingsMessage));
-            RefreshPhase2Texts();
-            RefreshPhase3Buttons();
-            RefreshPhase3Texts();
+            RefreshObsTabTexts();
+            RefreshActionButtons();
+            RefreshActionTexts();
             RefreshStreamerBot();
         }
 

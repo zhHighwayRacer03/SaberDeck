@@ -10,8 +10,8 @@ using SaberDeck.Core.Obs;
 
 namespace SaberDeck.Tests
 {
-    /// <summary>Phase 4 (slim automations) against the simulated server.</summary>
-    internal static class Phase4Tests
+    /// <summary>Automations against the simulated server.</summary>
+    internal static class AutomationTests
     {
         private static string TempDir()
         {
