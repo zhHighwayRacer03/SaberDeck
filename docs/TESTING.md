@@ -210,5 +210,6 @@ In game (needs Streamer.bot with WebSocket Server on):
 
 Tested in game against the real Streamer.bot (without password): connection, Streamer.bot action step,
 choosing from the list (scrolling with arrows and controller), remote command `run` via C# sub-action, success text
-"accepted by Streamer.bot", menu panel/HUD reset position – all OK. Not yet tested: Streamer.bot with password,
-remote stream/recording actions, `privacy off` switch.
+"accepted by Streamer.bot", menu panel/HUD reset position – all OK. With password: connects; a wrong password first
+showed an endless "connecting..." – fixed, now "wrong or missing password" and no retry; correct password reconnects – OK.
+Not yet tested: remote stream/recording actions, `privacy off` switch.
