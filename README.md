@@ -106,6 +106,8 @@ In SaberDeck: **Settings → Streamer.bot**: switch on, host/port, password if S
 - **Streamer.bot → SaberDeck** (switch "Streamer.bot may control SaberDeck", off by default): add a sub-action
   *Core → C# → Execute C# Code* with e.g.
 
+  Run a quick action:
+
   ```csharp
   using System;
 
@@ -113,8 +115,24 @@ In SaberDeck: **Settings → Streamer.bot**: switch on, host/port, password if S
   {
       public bool Execute()
       {
-          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
-          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          // replace QUICK_ACTION_NAME with the name of your quick action (upper/lower case does not matter)
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"QUICK_ACTION_NAME\"}");
+          return true;
+      }
+  }
+  ```
+
+  Switch privacy mode:
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          // on = switch on, off = switch off, toggle = switch over
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
           return true;
       }
   }
