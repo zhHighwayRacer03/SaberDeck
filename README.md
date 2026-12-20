@@ -1,0 +1,164 @@
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+# SaberDeck
+
+> 🚧 **Under construction.** SaberDeck is in active development. There is **no release/download yet** – the first
+> public release will follow when the mod is complete. Building from source is possible for testing (see below).
+
+**Control OBS Studio from inside Beat Saber with your VR controllers** – scenes, audio, sources, stream and recording,
+quick actions and a privacy mode, without taking off the headset.
+
+> ⚠️ **Beta: 0.5.0-beta.** Tested in Beat Saber 1.40.8 with OBS 33.0.3, on one PC and with OBS on a second PC in the
+> LAN (see [test results](docs/TESTING.md)). Not yet tested during a real public live stream. Use at your own risk.
+
+| | |
+|---|---|
+| Version | 0.5.0-beta |
+| Game | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – other versions untested |
+| OBS | OBS Studio 28+ with the built-in **obs-websocket 5.x** server |
+| Requires | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
+| License | SaberDeck License (source-available, non-commercial) |
+
+## Features
+
+**Main menu → Mods → SaberDeck**, tabs in two rows:
+
+- **Dashboard** – connection, OBS version, current scene, stream (LIVE + duration), recording, statistics
+  (FPS, CPU, bitrate, skipped frames – only requested while visible).
+- **Quick** – your favourite quick actions as big buttons with their live state (e.g. "muted", "REC"), plus privacy mode.
+- **Scenes** – all OBS scenes, switch with the controller (success only after OBS confirms). **Studio Mode**: preview
+  scene and transition.
+- **Audio** – mute/unmute and volume (dB) of every input; **Sources** – show/hide sources incl. groups.
+  Filter "Show: scene / all": only what the current scene uses (plus global audio devices) or everything.
+- **Outputs** – stream, recording (pause/resume), replay buffer (save), virtual camera. Starting/stopping the stream
+  and stopping a recording always ask first.
+- **Actions** – quick actions with up to 10 steps: switch scene, mute, source visibility, recording, stream, replay buffer,
+  virtual camera, wait (0.1–60 s). Each step is checked against OBS; the action stops at the first failing step.
+  Actions that start/stop the stream or a recording always ask for confirmation. No scripts or shell commands.
+  **Privacy mode**: switches to your chosen scene, mutes/hides what you listed and restores exactly that afterwards
+  (no guarantee that all private content is hidden – only what you configure).
+- **Automation** (off by default) – "when the song starts / you pause / continue / clear / fail / leave → run a quick
+  action", with test mode. For chat-driven or complex logic, BeatSaberPlus Chat Integrations is the better tool.
+- **Panel & HUD** – pause-menu panel (status, privacy, favourites) and an optional status HUD during songs
+  (LIVE/REC/PRIVACY/OBS, optional FPS/CPU/skipped frames/bitrate). Both movable (lock icon), optionally also in the
+  main menu; shown only when paused or the whole song; visible in the **headset only** (not in the desktop window,
+  Camera2 or the stream), in the stream only, or both.
+- **Settings** – OBS profiles (e.g. "PC" and "Laptop", each with its own encrypted password), host, port, password,
+  test/connect/disconnect, auto connect (off by default), auto reconnect, language, master switch to turn SaberDeck off.
+
+Also: robust connection (timeouts, reconnect 1–30 s, no retry after a wrong password, outdated data marked, actions
+locked while OBS is unreachable). SaberDeck never starts or stops your stream or recording on its own.
+
+**Languages:** exactly those Beat Saber 1.40.8 offers – English, Deutsch, Français, Español, 日本語, 한국어 – following the
+game language. The fr/es/ja/ko translations were created with AI and have not yet been reviewed by native speakers
+([details](docs/LANGUAGES.md)).
+
+## Installation
+
+1. Install the dependencies with your mod manager (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
+2. Close Beat Saber.
+3. Copy `Plugins/SaberDeck.dll` into the `Plugins` folder of your Beat Saber 1.40.8 installation
+   (there is no release ZIP yet – see "Building from source").
+4. Start the game → main menu → **Mods** (left) → **SaberDeck**.
+
+## OBS setup
+
+1. OBS → *Tools → WebSocket Server Settings* → **Enable WebSocket server**, port **4455**, **Enable authentication**.
+2. In SaberDeck → *Settings*: host `127.0.0.1` (same PC) and port `4455`, enable *Use password*.
+3. Password: in OBS click *Show Connect Info → Copy* next to the password, then in VR press **Edit** next to
+   *Password* → **Paste** → **Apply**. The password is only shown as `***` and cannot be copied back out.
+4. Press **Test**, then **Connect**.
+
+OBS on another PC in your LAN: enter that PC's LAN IP (e.g. `192.168.1.20`) and allow TCP port 4455 in its Windows
+firewall for private networks only. **No port forwarding or public exposure is needed or recommended.**
+
+### Alternative: set the password in a file
+
+With the game closed, create `<Beat Saber>\UserData\SaberDeck\SaberDeck.secrets.json` with:
+
+```json
+{ "obsPasswordPlain": "your-obs-password" }
+```
+
+On the next start SaberDeck encrypts it (for the active profile) for your Windows user (DPAPI) and removes the plain text.
+
+## Configuration
+
+| File | Content |
+|---|---|
+| `UserData\SaberDeck\SaberDeck.json` | settings, profiles (host/port), actions, automations – no secrets, safe to share |
+| `UserData\SaberDeck\SaberDeck.secrets.json` | encrypted OBS passwords, one per profile (only valid for your Windows user on this PC) |
+
+Invalid config files are backed up as `SaberDeck.json.invalid-<timestamp>` and replaced with defaults; older config
+versions are migrated automatically. Logs: `Logs\SaberDeck\` – passwords, authentication data and your Windows user
+name are redacted.
+
+## Building from source
+
+Requirements: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.8`),
+Git, and a modded Beat Saber 1.40.8. No NuGet packages are used; references come from your game folder and are never
+committed.
+
+```powershell
+git clone https://github.com/zhHighwayRacer03/SaberDeck.git
+cd SaberDeck
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Install    # build, test, install (game must be closed)
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs1.40.8.zip
+```
+
+`-BeatSaberDir` can be replaced by the environment variable `BEAT_SABER_DIR`. `-Install` backs up an existing
+`SaberDeck.dll` to `UserData\SaberDeck\Backups` and touches no other files. See [docs/TESTING.md](docs/TESTING.md).
+
+### Project layout
+
+```
+src/SaberDeck/
+  Core/          Unity-free code (unit tested): Obs/, Actions/, Automation/, Config/, Localization/, Logging/
+  Platform/      BSIPA logger, DPAPI, game language, game event hooks, main-thread hand-off
+  Installers/    SiraUtil/Zenject bindings (App, Menu, Player)
+  UI/            Menu screen, pause panel, HUD, keyboard, BSML views
+  Resources/     Localization tables (en, de, fr, es, ja, ko), icons
+tests/SaberDeck.Tests/      test runner + simulated obs-websocket server
+```
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| No SaberDeck button | `Logs\_latest.log`: are BSML and SiraUtil loaded? Is the game 1.40.8? |
+| "OBS is not reachable" | OBS running? WebSocket server enabled? Correct host/port/profile? Firewall (LAN only)? |
+| "Authentication failed" | Password from *Show Connect Info*; SaberDeck does not retry a wrong password automatically. |
+| "Server did not answer like obs-websocket 5" | Wrong port, or an old obs-websocket 4.x plugin. |
+| Pause has no effect | OBS recording set to "Same as stream" (*Streamkodierer verwenden*) ignores pause – use a separate encoder. |
+| Password lost after moving PC/user | DPAPI data only works for the same Windows user – enter it again. |
+
+## Privacy & safety
+
+- No telemetry, no cloud services; nothing leaves your PC/LAN except the connection to the OBS you configure.
+- SaberDeck does not modify gameplay, notes, scores or modifiers; it only talks to OBS.
+- The main SaberDeck menu may be visible in your desktop/stream view; the password is never displayed. Pause panel
+  and HUD are headset-only by default.
+
+## Roadmap
+
+| Version | Content |
+|---|---|
+| 0.1.0-alpha | Connection, dashboard, scenes, settings, localization |
+| 0.2.0-alpha | Audio mixer, sources, outputs with confirmations, statistics |
+| 0.3.0-alpha | Quick actions, favourites, privacy mode, studio mode, pause-menu panel |
+| 0.4.0-beta | Simple automations (game event → quick action), test mode |
+| 0.5.0-beta | OBS profiles, HUD, Panel & HUD tab *(current, in test)*, optional Streamer.bot (next) |
+| 1.0.0 | Fully tested release |
+
+## License
+
+SaberDeck License © 2026 zhHighwayRacer03 – see [LICENSE](LICENSE). In short:
+
+- ✅ Use SaberDeck for free (also while streaming or recording, monetized or not).
+- ✅ Change the code and use your changed version yourself, locally.
+- ❌ Do not publish, re-upload or share SaberDeck or a changed version – only the official repository distributes it.
+- 💡 Ideas and improvements are welcome as an issue or pull request; the author decides what goes into an update.
+- ❌ No selling and no commercial use of the mod itself.
+
+This summary is not the license; the [LICENSE](LICENSE) file applies. Beat Saber, BSIPA, BSML, SiraUtil and OBS are the
+property of their respective owners; none of their files are included in this repository.
