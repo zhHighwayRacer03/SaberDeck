@@ -40,6 +40,8 @@
 - **패널 & HUD** – 일시정지 메뉴 패널(상태, 개인정보, 즐겨찾기)과 곡 중 선택적 상태 HUD(LIVE/REC/개인정보/OBS,
   선택적으로 FPS/CPU/건너뛴 프레임/비트레이트). 이동 가능(잠금 아이콘), 메인 메뉴에도 표시 가능. 일시정지 중만/곡 내내
   표시 선택 가능. 표시 대상: **헤드셋만**(데스크톱 창, Camera2, 방송에 안 보임), 방송만, 또는 둘 다.
+- **Streamer.bot**(선택, 기본값 꺼짐) – 빠른 액션의 단계로 Streamer.bot 액션을 실행할 수 있고, Streamer.bot에서
+  빠른 액션을 실행하거나 프라이버시 모드를 전환할 수 있습니다(허용한 경우에만). [Streamer.bot](#streamerbot) 참고.
 - **설정** – OBS 프로필(예: "PC", "노트북", 각각 암호화된 비밀번호), 호스트, 포트, 비밀번호, 테스트/연결/해제,
   자동 연결(기본값 꺼짐), 자동 재연결, 언어, SaberDeck 전체 켜기/끄기.
 
@@ -88,6 +90,35 @@ TCP 4455를 허용하세요. **포트 포워딩이나 외부 공개는 필요 �
 잘못된 구성 파일은 `SaberDeck.json.invalid-<시각>`으로 백업되고 기본값으로 대체됩니다. 이전 버전은 자동으로
 변환됩니다. 로그: `Logs\SaberDeck\` – 비밀번호, 인증 데이터, Windows 사용자 이름은 가려집니다.
 
+### Streamer.bot
+
+선택 기능이며 기본값은 꺼짐입니다. Streamer.bot에서 **Servers/Clients → WebSocket Server**를 켭니다(기본 127.0.0.1:8080).
+SaberDeck에서 **설정 → Streamer.bot**: 켜고, 호스트/포트, Streamer.bot이 인증을 사용하면 비밀번호를 입력합니다
+(OBS 비밀번호처럼 암호화되어 저장).
+
+- **SaberDeck → Streamer.bot:** 빠른 액션에 **Streamer.bot 액션** 단계를 추가하고 액션을 고릅니다. Streamer.bot이
+  요청을 받아들이면 성공으로 처리되며, 액션이 하는 일은 Streamer.bot에서 정해집니다.
+- **Streamer.bot → SaberDeck**(스위치 "Streamer.bot이 SaberDeck 제어 가능", 기본값 꺼짐): 서브 액션
+  *Core → C# → Execute C# Code*를 추가합니다. 예:
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
+          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          return true;
+      }
+  }
+  ```
+
+  `run`은 해당 이름의 빠른 액션을 실행하고, `privacy`는 `on`, `off`, `toggle`을 받습니다. 방송이나 녹화를
+  시작/중지하는 빠른 액션과 프라이버시 모드 **끄기**에는 각각 별도의 추가 스위치가 필요합니다. 명령은 대기열에
+  쌓이지 않으며, OBS가 연결되어 있지 않으면 버려집니다. 마지막 명령과 결과는 설정에 표시됩니다.
+
 ## 소스에서 빌드
 
 필요: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download)(`winget install Microsoft.DotNet.SDK.8`), Git,
@@ -132,6 +163,7 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket 서버
 - SaberDeck은 게임플레이, 노트, 점수, 모디파이어를 변경하지 않으며 OBS와만 통신합니다.
 - SaberDeck 메뉴는 데스크톱/방송 화면에 보일 수 있으며 비밀번호는 표시되지 않습니다. 일시정지 패널과 HUD는 기본적으로
   헤드셋에서만 보입니다.
+- Streamer.bot은 켰을 때만, 입력한 호스트(기본: 이 PC)로 연결합니다.
 
 ## 로드맵
 
@@ -141,7 +173,7 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket 서버
 | 0.2.0-alpha | 오디오 믹서, 소스, 확인이 있는 출력, 통계 |
 | 0.3.0-alpha | 빠른 액션, 즐겨찾기, 개인정보 모드, 스튜디오 모드, 일시정지 패널 |
 | 0.4.0-beta | 간단한 자동화(게임 이벤트 → 빠른 액션), 테스트 모드 |
-| 0.5.0-beta | OBS 프로필, HUD, 패널 & HUD 탭 *(현재, 테스트 중)*, 선택적 Streamer.bot(다음) |
+| 0.5.0-beta | OBS 프로필, HUD, 패널 & HUD 탭 *(현재, 테스트 중)*, 선택적 Streamer.bot |
 | 1.0.0 | 완전히 테스트된 릴리스 |
 
 ## 후원
