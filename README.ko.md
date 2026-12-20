@@ -1,0 +1,158 @@
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md) · **한국어**
+
+# SaberDeck
+
+> 🚧 **개발 중.** SaberDeck은 현재 개발 중입니다. **아직 릴리스나 다운로드가 없습니다** – 첫 공개 릴리스는 모드가
+> 완성되면 나옵니다. 테스트용으로 소스에서 빌드할 수 있습니다(아래 참조).
+
+**VR 컨트롤러로 Beat Saber 안에서 OBS Studio를 제어** – 장면, 오디오, 소스, 방송과 녹화, 빠른 액션, 개인정보 모드를
+헤드셋을 벗지 않고 사용합니다.
+
+> ⚠️ **베타: 0.5.0-beta.** Beat Saber 1.40.8과 OBS 33.0.3으로, PC 한 대와 LAN의 다른 PC에 있는 OBS로 테스트했습니다
+> ([테스트 결과](docs/TESTING.md)). 실제 공개 생방송 중에는 아직 테스트하지 않았습니다. 사용에 따른 책임은 본인에게 있습니다.
+
+| | |
+|---|---|
+| 버전 | 0.5.0-beta |
+| 게임 | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – 다른 버전은 미검증 |
+| OBS | 내장 **obs-websocket 5.x** 서버가 있는 OBS Studio 28+ |
+| 필요 | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
+| 라이선스 | SaberDeck License (소스 공개, 비상업적) |
+
+## 기능
+
+**메인 메뉴 → Mods → SaberDeck** (탭 두 줄):
+
+- **대시보드** – 연결, OBS 버전, 현재 장면, 방송(LIVE + 시간), 녹화, 통계(FPS, CPU, 비트레이트, 건너뛴 프레임 –
+  표시 중일 때만 요청).
+- **빠른 실행** – 즐겨찾기 빠른 액션을 상태와 함께 큰 버튼으로 표시(예: "음소거", "REC"), 개인정보 모드.
+- **장면** – 모든 OBS 장면, 컨트롤러로 전환(OBS 확인 후 성공 표시). **스튜디오 모드**: 미리보기 장면과 전환.
+- **오디오** – 각 입력의 음소거와 볼륨(dB). **소스** – 표시/숨기기(그룹 포함). 필터 "표시: 장면 / 전체": 현재 장면에서
+  사용하는 것(+ 전역 오디오 장치)만 또는 전체.
+- **출력** – 방송, 녹화(일시정지/재개), 리플레이 버퍼(저장), 가상 카메라. 방송 시작/중지와 녹화 중지는 항상 확인합니다.
+- **액션** – 최대 10단계의 빠른 액션: 장면 전환, 음소거, 소스 표시, 녹화, 방송, 리플레이 버퍼, 가상 카메라,
+  대기(0.1~60초). 각 단계는 OBS에서 확인되며 처음 실패한 단계에서 멈춥니다. 방송이나 녹화를 시작/중지하는 액션은
+  항상 확인합니다. 스크립트나 셸 명령은 실행하지 않습니다.
+  **개인정보 모드**: 선택한 장면으로 전환하고 등록한 것을 음소거/숨기며, 끝날 때 정확히 그것만 되돌립니다(설정한 것
+  외의 개인 콘텐츠가 숨겨진다는 보장은 없습니다).
+- **자동화**(기본값 꺼짐) – "곡 시작 / 일시정지 / 계속 / 클리어 / 실패 / 나가기 → 빠른 액션 실행", 테스트 모드 포함.
+  채팅 연동이나 복잡한 로직에는 BeatSaberPlus Chat Integrations가 더 적합합니다.
+- **패널 & HUD** – 일시정지 메뉴 패널(상태, 개인정보, 즐겨찾기)과 곡 중 선택적 상태 HUD(LIVE/REC/개인정보/OBS,
+  선택적으로 FPS/CPU/건너뛴 프레임/비트레이트). 이동 가능(잠금 아이콘), 메인 메뉴에도 표시 가능. 일시정지 중만/곡 내내
+  표시 선택 가능. 표시 대상: **헤드셋만**(데스크톱 창, Camera2, 방송에 안 보임), 방송만, 또는 둘 다.
+- **설정** – OBS 프로필(예: "PC", "노트북", 각각 암호화된 비밀번호), 호스트, 포트, 비밀번호, 테스트/연결/해제,
+  자동 연결(기본값 꺼짐), 자동 재연결, 언어, SaberDeck 전체 켜기/끄기.
+
+또한: 안정적인 연결(타임아웃, 1~30초 재연결, 잘못된 비밀번호는 재시도 안 함, 오래된 데이터 표시, OBS에 연결할 수
+없는 동안 동작 잠금). SaberDeck은 방송이나 녹화를 스스로 시작하거나 중지하지 않습니다.
+
+**언어:** Beat Saber 1.40.8과 동일 – English, Deutsch, Français, Español, 日本語, 한국어 – 게임 언어를 따릅니다.
+fr/es/ja/ko 번역은 AI로 만들었으며 아직 원어민 검토를 받지 않았습니다([자세히](docs/LANGUAGES.md)).
+
+## 설치
+
+1. 모드 관리자(BSManager / ModAssistant)로 필수 모드 설치: **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
+2. Beat Saber를 닫습니다.
+3. `Plugins/SaberDeck.dll`을 Beat Saber 1.40.8의 `Plugins` 폴더에 복사합니다
+   (릴리스 ZIP은 아직 없음 – "소스에서 빌드" 참조).
+4. 게임 시작 → 메인 메뉴 → **Mods**(왼쪽) → **SaberDeck**.
+
+## OBS 설정
+
+1. OBS → *도구 → WebSocket 서버 설정* → **WebSocket 서버 사용**, 포트 **4455**, **인증 사용**.
+2. SaberDeck → *설정*: 호스트 `127.0.0.1`(같은 PC), 포트 `4455`, *비밀번호 사용* 켜기.
+3. 비밀번호: OBS에서 비밀번호 옆 *연결 정보 표시 → 복사*, VR에서 *비밀번호* 옆 **변경** → **붙여넣기** → **적용**.
+   비밀번호는 `***`로만 표시되며 다시 복사할 수 없습니다.
+4. **테스트** 후 **연결**.
+
+LAN의 다른 PC에 있는 OBS: 그 PC의 LAN IP(예: `192.168.1.20`)를 입력하고, 그 PC의 Windows 방화벽에서 개인 네트워크에만
+TCP 4455를 허용하세요. **포트 포워딩이나 외부 공개는 필요 없으며 권장하지 않습니다.**
+
+### 대안: 파일로 비밀번호 설정
+
+게임을 닫은 상태에서 `<Beat Saber>\UserData\SaberDeck\SaberDeck.secrets.json` 파일을 다음 내용으로 만듭니다:
+
+```json
+{ "obsPasswordPlain": "your-obs-password" }
+```
+
+다음 실행 시 SaberDeck이 (활성 프로필용으로) Windows 사용자에 맞게 암호화(DPAPI)하고 평문을 삭제합니다.
+
+## 구성 파일
+
+| 파일 | 내용 |
+|---|---|
+| `UserData\SaberDeck\SaberDeck.json` | 설정, 프로필(호스트/포트), 액션, 자동화 – 비밀 정보 없음, 공유 가능 |
+| `UserData\SaberDeck\SaberDeck.secrets.json` | 암호화된 OBS 비밀번호, 프로필마다 하나(이 PC의 본인 Windows 사용자에서만 유효) |
+
+잘못된 구성 파일은 `SaberDeck.json.invalid-<시각>`으로 백업되고 기본값으로 대체됩니다. 이전 버전은 자동으로
+변환됩니다. 로그: `Logs\SaberDeck\` – 비밀번호, 인증 데이터, Windows 사용자 이름은 가려집니다.
+
+## 소스에서 빌드
+
+필요: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download)(`winget install Microsoft.DotNet.SDK.8`), Git,
+모드가 설치된 Beat Saber 1.40.8. NuGet 패키지는 사용하지 않으며, 참조는 게임 폴더에서 가져오고 저장소에 포함되지 않습니다.
+
+```powershell
+git clone https://github.com/zhHighwayRacer03/SaberDeck.git
+cd SaberDeck
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Install    # 빌드, 테스트, 설치(게임 종료 상태)
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs1.40.8.zip
+```
+
+`-BeatSaberDir` 대신 환경 변수 `BEAT_SABER_DIR`를 사용할 수 있습니다. `-Install`은 기존 `SaberDeck.dll`을
+`UserData\SaberDeck\Backups`에 백업하며 다른 파일은 건드리지 않습니다. [docs/TESTING.md](docs/TESTING.md) 참조.
+
+### 프로젝트 구조
+
+```
+src/SaberDeck/
+  Core/          Unity와 무관한 코드(테스트됨): Obs/, Actions/, Automation/, Config/, Localization/, Logging/
+  Platform/      BSIPA 로그, DPAPI, 게임 언어, 게임 이벤트, 메인 스레드 전달
+  Installers/    SiraUtil/Zenject 바인딩(App, Menu, Player)
+  UI/            메뉴 화면, 일시정지 패널, HUD, 키보드, BSML 뷰
+  Resources/     언어 테이블(en, de, fr, es, ja, ko), 아이콘
+tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket 서버
+```
+
+## 문제 해결
+
+| 문제 | 확인할 것 |
+|---|---|
+| SaberDeck 버튼이 없음 | `Logs\_latest.log`: BSML과 SiraUtil이 로드되었나요? 게임이 1.40.8인가요? |
+| "OBS에 연결할 수 없음" | OBS 실행 중? WebSocket 서버 사용? 호스트/포트/프로필이 맞나요? 방화벽(LAN만)? |
+| "인증 실패" | *연결 정보 표시*의 비밀번호 사용. SaberDeck은 잘못된 비밀번호를 자동으로 재시도하지 않습니다. |
+| "서버가 obs-websocket 5처럼 응답하지 않음" | 잘못된 포트 또는 오래된 obs-websocket 4.x 플러그인. |
+| 일시정지가 작동하지 않음 | 녹화를 "방송과 동일"로 설정한 OBS는 일시정지를 무시합니다 – 별도 인코더를 사용하세요. |
+| PC/사용자 변경 후 비밀번호가 사라짐 | DPAPI 데이터는 같은 Windows 사용자에서만 유효합니다 – 다시 입력하세요. |
+
+## 개인정보 및 안전
+
+- 텔레메트리나 클라우드 서비스가 없습니다. PC/LAN 밖으로 나가는 것은 설정한 OBS로의 연결뿐입니다.
+- SaberDeck은 게임플레이, 노트, 점수, 모디파이어를 변경하지 않으며 OBS와만 통신합니다.
+- SaberDeck 메뉴는 데스크톱/방송 화면에 보일 수 있으며 비밀번호는 표시되지 않습니다. 일시정지 패널과 HUD는 기본적으로
+  헤드셋에서만 보입니다.
+
+## 로드맵
+
+| 버전 | 내용 |
+|---|---|
+| 0.1.0-alpha | 연결, 대시보드, 장면, 설정, 다국어 |
+| 0.2.0-alpha | 오디오 믹서, 소스, 확인이 있는 출력, 통계 |
+| 0.3.0-alpha | 빠른 액션, 즐겨찾기, 개인정보 모드, 스튜디오 모드, 일시정지 패널 |
+| 0.4.0-beta | 간단한 자동화(게임 이벤트 → 빠른 액션), 테스트 모드 |
+| 0.5.0-beta | OBS 프로필, HUD, 패널 & HUD 탭 *(현재, 테스트 중)*, 선택적 Streamer.bot(다음) |
+| 1.0.0 | 완전히 테스트된 릴리스 |
+
+## 라이선스
+
+SaberDeck License © 2026 zhHighwayRacer03 – [LICENSE](LICENSE) 참조. 요약:
+
+- ✅ SaberDeck을 무료로 사용할 수 있습니다(방송·녹화 중에도, 수익화 여부와 무관).
+- ✅ 코드를 변경하고 변경한 버전을 본인 로컬 환경에서 사용할 수 있습니다.
+- ❌ SaberDeck이나 변경된 버전을 공개, 재업로드, 공유하지 마세요 – 배포는 공식 저장소에서만 합니다.
+- 💡 아이디어와 개선은 이슈나 풀 리퀘스트로 환영합니다. 업데이트 포함 여부는 제작자가 결정합니다.
+- ❌ 모드 자체의 판매 및 상업적 이용은 금지됩니다.
+
+이 요약은 라이선스 자체가 아니며 [LICENSE](LICENSE)(영어) 파일이 적용됩니다. Beat Saber, BSIPA, BSML, SiraUtil, OBS는
+각 소유자의 자산이며, 이 저장소에는 그 파일이 포함되어 있지 않습니다.
