@@ -374,5 +374,7 @@
   "sb.pick_list": "一覧から選択",
   "sb.pick_hint": "Streamer.bot のアクションを一覧で表示",
   "sb.pick_title": "Streamer.bot アクションを選択",
-  "sb.action_disabled": "無効"
+  "sb.action_disabled": "無効",
+  "actions.done_sb": "「{0}」完了 - Streamer.bot が受け付けました。",
+  "actions.done_mixed": "「{0}」完了 - OBSで確認済み、Streamer.bot が受け付けました。"
 }

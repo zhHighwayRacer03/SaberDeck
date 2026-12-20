@@ -300,11 +300,19 @@ namespace SaberDeck.UI
                 data.Add(new CustomListTableData.CustomCellInfo(text, null, null));
             }
             _sbPickList.Data = data;
+            _parserParams?.EmitEvent("sbpick-show");
+            // Load the rows only once the modal is visible: otherwise the scroll arrows keep the state of the
+            // hidden (empty) list and stay disabled.
+            StartCoroutine(FillPickListNextFrame(Mod(_stepTargetIndex, actions.Count)));
+        }
+
+        private System.Collections.IEnumerator FillPickListNextFrame(int current)
+        {
+            yield return null;
+            if (_sbPickList == null) yield break;
             _sbPickList.TableView.ReloadData();
-            var current = Mod(_stepTargetIndex, actions.Count);
             _sbPickList.TableView.ScrollToCellWithIdx(current, TableView.ScrollPositionType.Center, false);
             _sbPickList.TableView.SelectCellWithIdx(current);
-            _parserParams?.EmitEvent("sbpick-show");
         }
 
         [UIAction("SbPickSelected")]

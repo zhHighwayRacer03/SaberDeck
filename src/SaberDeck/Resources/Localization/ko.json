@@ -374,5 +374,7 @@
   "sb.pick_list": "목록에서 선택",
   "sb.pick_hint": "Streamer.bot 액션을 목록으로 표시",
   "sb.pick_title": "Streamer.bot 액션 선택",
-  "sb.action_disabled": "비활성"
+  "sb.action_disabled": "비활성",
+  "actions.done_sb": "\"{0}\" 실행됨 - Streamer.bot이 수락했습니다.",
+  "actions.done_mixed": "\"{0}\" 실행됨 - OBS가 확인하고 Streamer.bot이 수락했습니다."
 }

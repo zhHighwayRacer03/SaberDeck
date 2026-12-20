@@ -374,5 +374,7 @@
   "sb.pick_list": "Choose from list",
   "sb.pick_hint": "Show all Streamer.bot actions as a list",
   "sb.pick_title": "Choose a Streamer.bot action",
-  "sb.action_disabled": "disabled"
+  "sb.action_disabled": "disabled",
+  "actions.done_sb": "\"{0}\" done - accepted by Streamer.bot.",
+  "actions.done_mixed": "\"{0}\" done - confirmed by OBS, accepted by Streamer.bot."
 }

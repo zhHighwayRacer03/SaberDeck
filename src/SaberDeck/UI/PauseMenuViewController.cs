@@ -288,7 +288,7 @@ namespace SaberDeck.UI
             var r = await _actions.RunAsync(action).ConfigureAwait(false);
             await MainThread.Run(() =>
             {
-                if (r.Success) SetMessage(Color("#5BE37D", _loc.Format("actions.done", "<noparse>" + action.Name + "</noparse>")));
+                if (r.Success) SetMessage(Color("#5BE37D", _loc.Format(ActionsService.DoneKey(action), "<noparse>" + action.Name + "</noparse>")));
                 else if (r.FailedStep >= 0) SetMessage(Color("#FF6B6B", _loc.Format("actions.failed_step", r.FailedStep + 1, r.StepCount, _loc.Get(r.ErrorKey ?? "error.request_failed"))));
                 else SetMessage(Color("#FF6B6B", _loc.Get(r.ErrorKey ?? "error.request_failed")));
                 Refresh();

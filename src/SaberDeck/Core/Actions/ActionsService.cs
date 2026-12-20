@@ -60,6 +60,14 @@ namespace SaberDeck.Core.Actions
 
         public void Save() => _config.Save();
 
+        /// <summary>Success text key: only claims "confirmed by OBS" for steps that went to OBS.</summary>
+        public static string DoneKey(QuickActionConfig action)
+        {
+            var sb = action.Steps.Any(s => s.Type == QuickStepTypes.StreamerBot);
+            if (!sb) return "actions.done";
+            return NeedsObs(action) ? "actions.done_mixed" : "actions.done_sb";
+        }
+
         /// <summary>Actions made only of Streamer.bot steps and pauses also run while OBS is not connected.</summary>
         public static bool NeedsObs(QuickActionConfig action) =>
             action.Steps.Count == 0 || action.Steps.Any(s => s.Type != QuickStepTypes.StreamerBot && s.Type != QuickStepTypes.Delay);

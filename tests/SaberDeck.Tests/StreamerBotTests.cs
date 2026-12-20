@@ -203,6 +203,19 @@ namespace SaberDeck.Tests
                 Assert.True(StreamerBotCommand.Parse(null) == null, "null");
             });
 
+            Program.Add("Streamer.bot: success text only claims OBS confirmation for OBS steps", () =>
+            {
+                Assert.Equal("actions.done_sb", ActionsService.DoneKey(SbAction("a")), "only Streamer.bot");
+                var withDelay = SbAction("b");
+                withDelay.Steps.Add(new QuickStep { Type = QuickStepTypes.Delay, Mode = "1" });
+                Assert.Equal("actions.done_sb", ActionsService.DoneKey(withDelay), "Streamer.bot + wait");
+                var mixed = SbAction("c");
+                mixed.Steps.Add(new QuickStep { Type = QuickStepTypes.Scene, Scene = "Gameplay" });
+                Assert.Equal("actions.done_mixed", ActionsService.DoneKey(mixed), "mixed");
+                var obs = new QuickActionConfig { Name = "d", Steps = { new QuickStep { Type = QuickStepTypes.Scene, Scene = "Gameplay" } } };
+                Assert.Equal("actions.done", ActionsService.DoneKey(obs), "only OBS");
+            });
+
             Program.Add("Streamer.bot: off by default, config is validated", () =>
             {
                 var dir = TempDir();
