@@ -2,18 +2,17 @@
 
 # SaberDeck
 
-> 🚧 **開発中。** SaberDeck は現在開発中です。**リリースやダウンロードはまだありません**。最初の公開リリースは
-> Mod の完成後になります。テスト用にソースからビルドできます（下記参照）。
-
 **VR コントローラーで Beat Saber の中から OBS Studio を操作** – シーン、音声、ソース、配信と録画、クイックアクション、
 プライバシーモードを、ヘッドセットを外さずに。
 
-> ⚠️ **ベータ版: 0.5.0-beta。** Beat Saber 1.40.8 と OBS 33.0.3 で、1 台の PC と LAN 上の別 PC の OBS でテスト済み
+> ⚠️ **1.0.0** – Beat Saber 1.40.8 と OBS 33.0.3（1 台の PC、および LAN 上の別 PC の OBS）、Streamer.bot でテスト済み
 > （[テスト結果](docs/TESTING.md)）。実際の公開配信中のテストはまだです。自己責任でご利用ください。
+
+**ダウンロード:** [最新リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| バージョン | 0.5.0-beta |
+| バージョン | 1.0.0 |
 | ゲーム | Beat Saber **1.40.8**（PC VR、Steam/BSManager）– 他バージョンは未テスト |
 | OBS | 内蔵 **obs-websocket 5.x** サーバー付きの OBS Studio 28+ |
 | 必要な Mod | BSIPA 4.3+、BeatSaberMarkupLanguage 1.12+、SiraUtil 3.2+ |
@@ -58,8 +57,8 @@ fr/es/ja/ko の翻訳は AI で作成されており、まだネイティブス�
 
 1. Mod マネージャー（BSManager / ModAssistant）で依存 Mod をインストール: **BSIPA、BeatSaberMarkupLanguage、SiraUtil**。
 2. Beat Saber を閉じます。
-3. `Plugins/SaberDeck.dll` を Beat Saber 1.40.8 の `Plugins` フォルダーにコピー
-   （リリース ZIP はまだありません – 「ソースからビルド」を参照）。
+3. [リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) から `SaberDeck-1.0.0-bs1.40.8.zip` をダウンロードし、Beat Saber 1.40.8 のフォルダーに
+   展開します（`SaberDeck.dll` は `Plugins` に入ります）。
 4. ゲームを起動 → メインメニュー → **Mods**（左側）→ **SaberDeck**。
 
 ## OBS の設定
@@ -160,12 +159,12 @@ cd SaberDeck
 
 ```
 src/SaberDeck/
-  Core/          Unity 非依存のコード（テスト済み）: Obs/、Actions/、Automation/、Config/、Localization/、Logging/
+  Core/          Unity 非依存のコード（テスト済み）: Obs/、Actions/、Automation/、StreamerBot/、Config/、Localization/、Logging/
   Platform/      BSIPA ログ、DPAPI、ゲーム言語、ゲームイベント、メインスレッドへの受け渡し
   Installers/    SiraUtil/Zenject のバインド（App、Menu、Player）
   UI/            メニュー画面、ポーズパネル、HUD、キーボード、BSML ビュー
   Resources/     言語テーブル（en、de、fr、es、ja、ko）、アイコン
-tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket サーバー
+tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket / Streamer.bot サーバー
 ```
 
 ## トラブルシューティング
@@ -191,12 +190,8 @@ tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket サー�
 
 | バージョン | 内容 |
 |---|---|
-| 0.1.0-alpha | 接続、ダッシュボード、シーン、設定、多言語 |
-| 0.2.0-alpha | 音声ミキサー、ソース、確認付き出力、統計 |
-| 0.3.0-alpha | クイックアクション、お気に入り、プライバシーモード、スタジオモード、ポーズパネル |
-| 0.4.0-beta | シンプルな自動化（ゲームイベント → クイックアクション）、テストモード |
-| 0.5.0-beta | OBS プロファイル、HUD、パネル & HUD タブ *（現行、テスト中）*、任意の Streamer.bot |
-| 1.0.0 | 完全にテストされたリリース |
+| 1.0.0 | 最初のリリース – 機能に記載のすべて *（現行）* |
+| 今後 | Issue による改善とアイデア |
 
 ## サポート
 
