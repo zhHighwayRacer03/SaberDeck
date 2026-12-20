@@ -1,0 +1,52 @@
+SaberDeck License
+Version 1.0, 2026
+
+Copyright (c) 2026 zhHighwayRacer03. All rights reserved except as expressly granted below.
+
+"Software" means SaberDeck, including its source code, compiled files (such as SaberDeck.dll), documentation,
+translations and any other files in the official repository at https://github.com/zhHighwayRacer03/SaberDeck .
+"Official channels" means that repository and release pages published by the copyright holder.
+
+1. USE
+   You may download, install and use the Software free of charge for personal, non-commercial purposes
+   (for example playing Beat Saber and streaming or recording yourself while doing so).
+
+2. LOCAL CHANGES
+   You may study the source code and modify it, and you may build and use your modified version yourself,
+   on your own computers. You may not publish, upload, share, distribute or otherwise make available a modified
+   version, in source or compiled form, to anyone else.
+
+3. DISTRIBUTION
+   The Software, modified or unmodified, may only be distributed through the official channels. You may not
+   re-upload it, offer it for download elsewhere, bundle it with other software or mod packs, or publish it as
+   your own or as part of another mod. Linking to the official repository is allowed and welcome.
+
+4. CONTRIBUTIONS
+   If you would like a change to become part of the Software, submit it to the copyright holder, for example as an
+   issue or pull request in the official repository. Forking the repository on GitHub is allowed only for the
+   purpose of preparing such a contribution. The copyright holder decides whether and how a change is included in
+   an update. By submitting a contribution you grant the copyright holder a perpetual, worldwide, royalty-free,
+   irrevocable right to use, modify, distribute and relicense it as part of the Software.
+
+5. NO COMMERCIAL USE
+   You may not sell the Software, charge for access to it, or use it, in whole or in part, in any commercial
+   product or service. Using the Software while streaming or creating content (including monetized streams or
+   videos) is not considered selling the Software and is allowed.
+
+6. NOTICES
+   You may not remove or alter this license or the copyright notice in the Software or in any copy of it.
+
+7. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+   COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8. TERMINATION
+   If you break these terms, your rights under this license end automatically.
+
+Beat Saber, BSIPA, BeatSaberMarkupLanguage, SiraUtil and OBS Studio are the property of their respective owners and
+are not covered by this license; none of their files are included in the Software.
+
+Versions of the Software published before this license took effect (December 20, 2026) were briefly available
+under the MIT License; this license applies to all later versions.
