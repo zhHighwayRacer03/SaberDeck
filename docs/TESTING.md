@@ -267,3 +267,8 @@ deliberately at the end (section J). Mark each line ✅ / ❌ + note.
 **J. Live test (only with explicit go-ahead)**
 28. Short real stream (e.g. unlisted/test): start via SaberDeck with confirmation, privacy on/off, HUD visibility in the
     stream as chosen, stop via SaberDeck.
+
+### Results – 1.0.0 full pass (2026-12-21)
+
+Sections A–I: all ✅ in game (Windows, Beat Saber 1.40.8, OBS, Streamer.bot), offline with a test recording.
+Section J (live stream): not done yet – deliberately postponed.
