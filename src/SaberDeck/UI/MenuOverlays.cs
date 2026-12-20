@@ -32,6 +32,18 @@ namespace SaberDeck.UI
         private static bool _inGame;
         private static event Action? InGameChanged;
 
+        private static event Action? RepositionRequested;
+
+        /// <summary>After "reset position": rebuild the menu screens so they jump to the default places right away.</summary>
+        internal static void ResetPositions() => RepositionRequested?.Invoke();
+
+        private void OnRepositionRequested() => MainThread.Run(() =>
+        {
+            DestroyPanel();
+            DestroyHud();
+            Apply();
+        });
+
         internal static void SetInGame(bool inGame)
         {
             _inGame = inGame;
@@ -50,6 +62,7 @@ namespace SaberDeck.UI
         {
             _config.Changed += OnConfigChanged;
             InGameChanged += OnConfigChanged;
+            RepositionRequested += OnRepositionRequested;
             _panelView.MoveModeChanged += OnMoveModeChanged;
             Apply();
         }
@@ -58,6 +71,7 @@ namespace SaberDeck.UI
         {
             _config.Changed -= OnConfigChanged;
             InGameChanged -= OnConfigChanged;
+            RepositionRequested -= OnRepositionRequested;
             _panelView.MoveModeChanged -= OnMoveModeChanged;
             DestroyPanel();
             DestroyHud();
