@@ -101,6 +101,8 @@ SaberDeck에서 **설정 → Streamer.bot**: 켜고, 호스트/포트, Streamer.
 - **Streamer.bot → SaberDeck**(스위치 "Streamer.bot이 SaberDeck 제어 가능", 기본값 꺼짐): 서브 액션
   *Core → C# → Execute C# Code*를 추가합니다. 예:
 
+  빠른 액션 실행:
+
   ```csharp
   using System;
 
@@ -108,8 +110,24 @@ SaberDeck에서 **설정 → Streamer.bot**: 켜고, 호스트/포트, Streamer.
   {
       public bool Execute()
       {
-          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
-          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          // QUICK_ACTION_NAME을 빠른 액션 이름으로 바꾸세요(대소문자 구분 없음)
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"QUICK_ACTION_NAME\"}");
+          return true;
+      }
+  }
+  ```
+
+  프라이버시 모드 전환:
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          // on = 켜기, off = 끄기, toggle = 전환
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
           return true;
       }
   }
