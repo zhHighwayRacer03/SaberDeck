@@ -25,7 +25,7 @@ if the game is set to one of them, SaberDeck uses English.
 - Optional manual choice of one of the six languages in *Settings → Language*.
 - Unknown / undetectable language → English.
 
-## Translation status (0.1.0-alpha)
+## Translation status (1.0.0)
 
 | Code | Status |
 | --- | --- |
