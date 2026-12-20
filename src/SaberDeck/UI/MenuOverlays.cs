@@ -34,14 +34,38 @@ namespace SaberDeck.UI
 
         private static event Action? RepositionRequested;
 
-        /// <summary>After "reset position": rebuild the menu screens so they jump to the default places right away.</summary>
+        /// <summary>After "reset position": move the menu screens to the default places right away.
+        /// They are moved, not rebuilt: destroying a screen would also destroy the shared view inside it.</summary>
         internal static void ResetPositions() => RepositionRequested?.Invoke();
 
         private void OnRepositionRequested() => MainThread.Run(() =>
         {
-            DestroyPanel();
-            DestroyHud();
-            Apply();
+            try
+            {
+                var cfg = _config.Current;
+                var (panelPos, panelRot) = Pose(cfg.PauseMenu.MenuPosition, cfg.PauseMenu.MenuRotation, PanelDefaultPosition, PanelDefaultRotation);
+                if (_panel != null)
+                {
+                    _panel.transform.position = panelPos;
+                    _panel.transform.rotation = panelRot;
+                }
+                if (_hud != null)
+                {
+                    var size = cfg.Hud.Content.AnyStats ? HudTwoLines : HudOneLine;
+                    if (cfg.Hud.MenuPosition != null && cfg.Hud.MenuRotation != null)
+                    {
+                        var (pos, rot) = Pose(cfg.Hud.MenuPosition, cfg.Hud.MenuRotation, panelPos, panelRot);
+                        _hud.transform.position = pos;
+                        _hud.transform.rotation = rot;
+                    }
+                    else ScreenUtil.PlaceAbove(_hud, size, panelPos, panelRot, PauseMenuPanel.PanelSize);
+                }
+                Apply();
+            }
+            catch (Exception ex)
+            {
+                _log.Error("Could not reset the SaberDeck menu overlay positions.", ex);
+            }
         });
 
         internal static void SetInGame(bool inGame)
