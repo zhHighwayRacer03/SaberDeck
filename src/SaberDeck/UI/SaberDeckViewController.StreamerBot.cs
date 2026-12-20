@@ -2,7 +2,10 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 using BeatSaberMarkupLanguage.Attributes;
+using BeatSaberMarkupLanguage.Components;
+using HMUI;
 using SaberDeck.Core.Config;
 using SaberDeck.Core.Obs;
 using SaberDeck.Core.StreamerBot;
@@ -58,6 +61,9 @@ namespace SaberDeck.UI
             SetButtonLabel(_btnSbClearPassword, LblClearPassword);
             SetButtonLabel(_btnSbReconnect, LblSbReconnect);
             SetButtonLabel(_btnSbRefresh, LblSbRefresh);
+            SetButtonLabel(_btnStepPick, LblPickList);
+            SetButtonLabel(_btnSbPickClose, LblCancel);
+            NotifyPropertyChanged(nameof(LblSbPickTitle));
             foreach (var name in new[] { nameof(LblSbHeader), nameof(LblSbHost), nameof(LblSbPort), nameof(LblPassword), nameof(LblSbLast) })
                 NotifyPropertyChanged(name);
         }
@@ -258,6 +264,63 @@ namespace SaberDeck.UI
             return action.Enabled ? Escape(name) : Color(Grey, Escape(name));
         }
 
+        // ---------- picker (list of all Streamer.bot actions) ----------
+
+        [UIComponent("sbPickList")] private CustomListTableData? _sbPickList = null;
+        [UIObject("btnStepPick")] private GameObject? _btnStepPick = null;
+        [UIObject("rowStepPick")] private GameObject? _rowStepPick = null;
+        [UIObject("btnSbPickClose")] private GameObject? _btnSbPickClose = null;
+
+        /// <summary>The list button is only shown for the Streamer.bot step.</summary>
+        private void RefreshStepPickButton()
+        {
+            SetRowShown(_rowStepPick, CurrentStepType == QuickStepTypes.StreamerBot);
+        }
+
+        [UIAction("StepPickClicked")]
+        private void StepPickClicked()
+        {
+            if (_sb.Client.State != StreamerBotState.Connected)
+            {
+                SetEditorMessage(Error(_loc.Get("sb.error_not_connected")));
+                return;
+            }
+            var actions = _sb.Client.Actions;
+            if (actions.Count == 0 || _sbPickList == null)
+            {
+                SetEditorMessage(Error(_loc.Get("sb.no_actions")));
+                return;
+            }
+            var data = new List<CustomListTableData.CustomCellInfo>(actions.Count);
+            foreach (var a in actions)
+            {
+                var group = string.IsNullOrEmpty(a.Group) || a.Group == "None" ? string.Empty : Color(Grey, Escape(a.Group) + " / ");
+                var text = group + Escape(a.Name);
+                if (!a.Enabled) text = Color(Grey, Escape(a.Name) + " (" + _loc.Get("sb.action_disabled") + ")");
+                data.Add(new CustomListTableData.CustomCellInfo(text, null, null));
+            }
+            _sbPickList.Data = data;
+            _sbPickList.TableView.ReloadData();
+            var current = Mod(_stepTargetIndex, actions.Count);
+            _sbPickList.TableView.ScrollToCellWithIdx(current, TableView.ScrollPositionType.Center, false);
+            _sbPickList.TableView.SelectCellWithIdx(current);
+            _parserParams?.EmitEvent("sbpick-show");
+        }
+
+        [UIAction("SbPickSelected")]
+        private void SbPickSelected(TableView tableView, int row)
+        {
+            _stepTargetIndex = row;
+            _parserParams?.EmitEvent("sbpick-hide");
+            RefreshBuilder();
+            // The row is narrow: show the full name below as well.
+            if (SbStepAction is StreamerBotAction picked)
+                SetEditorMessage(Color(Green, _loc.Get("sb.field_action") + ": " + Escape(picked.Name)));
+        }
+
+        [UIAction("SbPickClose")]
+        private void SbPickClose() => _parserParams?.EmitEvent("sbpick-hide");
+
         // ---------- labels ----------
 
         [UIValue("LblSbHeader")] private string LblSbHeader => "<b>Streamer.bot</b>";
@@ -273,6 +336,9 @@ namespace SaberDeck.UI
         [UIValue("HintSbAllowPrivacyOff")] private string HintSbAllowPrivacyOff => _loc.Get("sb.allow_privacy_off_hint");
         [UIValue("LblSbReconnect")] private string LblSbReconnect => _loc.Get("sb.reconnect");
         [UIValue("LblSbRefresh")] private string LblSbRefresh => _loc.Get("sb.refresh_actions");
+        [UIValue("LblPickList")] private string LblPickList => _loc.Get("sb.pick_list");
+        [UIValue("HintPickList")] private string HintPickList => _loc.Get("sb.pick_hint");
+        [UIValue("LblSbPickTitle")] private string LblSbPickTitle => _loc.Get("sb.pick_title");
         [UIValue("LblSbLast")] private string LblSbLast => _loc.Get("sb.last_command");
     }
 }

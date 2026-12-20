@@ -220,6 +220,7 @@ namespace SaberDeck.UI
             SetRowShown(_rowStepTarget, type == QuickStepTypes.Scene || type == QuickStepTypes.Mute || type == QuickStepTypes.Source || type == QuickStepTypes.StreamerBot);
             SetRowShown(_rowStepItem, type == QuickStepTypes.Source);
             SetRowShown(_rowStepDelay, type == QuickStepTypes.Delay);
+            RefreshStepPickButton();
 
             // privacy setup
             var cfg = _config.Current.Privacy;

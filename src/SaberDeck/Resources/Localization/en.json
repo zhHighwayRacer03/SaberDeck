@@ -370,5 +370,9 @@
   "sb.remote_unknown_action": "no quick action with this name",
   "sb.remote_blocked_output": "blocked (stream/recording not allowed)",
   "sb.remote_busy": "already running",
-  "sb.remote_blocked_privacy": "blocked (turning privacy off not allowed)"
+  "sb.remote_blocked_privacy": "blocked (turning privacy off not allowed)",
+  "sb.pick_list": "Choose from list",
+  "sb.pick_hint": "Show all Streamer.bot actions as a list",
+  "sb.pick_title": "Choose a Streamer.bot action",
+  "sb.action_disabled": "disabled"
 }

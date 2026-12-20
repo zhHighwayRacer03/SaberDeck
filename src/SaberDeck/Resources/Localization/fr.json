@@ -370,5 +370,9 @@
   "sb.remote_unknown_action": "aucune action rapide avec ce nom",
   "sb.remote_blocked_output": "bloqué (stream/enregistrement non autorisé)",
   "sb.remote_busy": "déjà en cours",
-  "sb.remote_blocked_privacy": "bloqué (désactiver le mode privé non autorisé)"
+  "sb.remote_blocked_privacy": "bloqué (désactiver le mode privé non autorisé)",
+  "sb.pick_list": "Choisir dans la liste",
+  "sb.pick_hint": "Afficher toutes les actions Streamer.bot en liste",
+  "sb.pick_title": "Choisir une action Streamer.bot",
+  "sb.action_disabled": "désactivée"
 }

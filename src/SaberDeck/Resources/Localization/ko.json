@@ -370,5 +370,9 @@
   "sb.remote_unknown_action": "이 이름의 빠른 액션이 없습니다",
   "sb.remote_blocked_output": "차단됨 (방송/녹화 허용 안 됨)",
   "sb.remote_busy": "이미 실행 중",
-  "sb.remote_blocked_privacy": "차단됨 (프라이버시 끄기 허용 안 됨)"
+  "sb.remote_blocked_privacy": "차단됨 (프라이버시 끄기 허용 안 됨)",
+  "sb.pick_list": "목록에서 선택",
+  "sb.pick_hint": "Streamer.bot 액션을 목록으로 표시",
+  "sb.pick_title": "Streamer.bot 액션 선택",
+  "sb.action_disabled": "비활성"
 }

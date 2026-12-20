@@ -233,6 +233,9 @@
             <text text='~StepTargetValue' font-size='3' rich-text='true' align='Center' pref-width='25' overflow-mode='Ellipsis' />
             <button id='rowStepTargetNext' text='&gt;' on-click='StepTargetNext' pref-width='7' pref-height='5.5' />
           </horizontal>
+          <horizontal id='rowStepPick' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleRight'>
+            <button id='btnStepPick' text='~LblPickList' on-click='StepPickClicked' pref-width='39' pref-height='5.5' hover-hint='~HintPickList' />
+          </horizontal>
           <horizontal id='rowStepItem' pref-height='5.5' min-height='5.5' spacing='1' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleLeft'>
             <text text='~LblStepItem' font-size='3' align='Left' pref-width='13' italics='true' />
             <button id='rowStepItemPrev' text='&lt;' on-click='StepItemPrev' pref-width='7' pref-height='5.5' />
@@ -462,6 +465,18 @@
       <text text='~SettingsMessage' font-size='3.2' rich-text='true' align='Center' pref-height='4' word-wrapping='true' />
     </vertical>
   </bg>
+  <!-- Picker: all Streamer.bot actions as a list -->
+  <modal id='sbPickModal' show-event='sbpick-show' hide-event='sbpick-hide' size-delta-x='96' size-delta-y='62' move-to-center='true' click-off-closes='true'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='2' spacing='1'
+              child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
+      <text text='~LblSbPickTitle' font-size='4' align='Center' rich-text='true' pref-height='6' />
+      <list id='sbPickList' select-cell='SbPickSelected' visible-cells='6' list-width='88' cell-size='6.5' list-style='Simple' show-scrollbar='true' />
+      <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <button id='btnSbPickClose' text='~LblCancel' on-click='SbPickClose' pref-width='30' pref-height='7' />
+      </horizontal>
+    </vertical>
+  </modal>
   <!-- Confirmation for risky actions (stream start/stop, recording stop) -->
   <modal id='confirmModal' show-event='confirm-show' hide-event='confirm-hide' size-delta-x='90' size-delta-y='32' move-to-center='true' click-off-closes='true'>
     <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'

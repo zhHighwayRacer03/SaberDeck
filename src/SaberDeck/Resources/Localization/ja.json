@@ -370,5 +370,9 @@
   "sb.remote_unknown_action": "この名前のクイックアクションはありません",
   "sb.remote_blocked_output": "ブロック (配信/録画は許可されていません)",
   "sb.remote_busy": "実行中",
-  "sb.remote_blocked_privacy": "ブロック (プライバシーのオフは許可されていません)"
+  "sb.remote_blocked_privacy": "ブロック (プライバシーのオフは許可されていません)",
+  "sb.pick_list": "一覧から選択",
+  "sb.pick_hint": "Streamer.bot のアクションを一覧で表示",
+  "sb.pick_title": "Streamer.bot アクションを選択",
+  "sb.action_disabled": "無効"
 }

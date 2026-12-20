@@ -14,7 +14,7 @@ Phase 5, part 1.
 ### Added
 - **Streamer.bot** (optional, off by default; Settings → Streamer.bot): connects to the Streamer.bot WebSocket server
   (host/port, optional password stored encrypted). New quick action step **Streamer.bot action** (picked from the
-  actions Streamer.bot reports; runs by id). Streamer.bot can run quick actions by name and switch privacy mode via
+  actions Streamer.bot reports, with "Choose from list" showing all actions with their full names; runs by id). Streamer.bot can run quick actions by name and switch privacy mode via
   `CPH.WebsocketBroadcastJson` – only with "Streamer.bot may control SaberDeck"; stream/recording actions and turning
   privacy off need extra switches. Commands are never queued; last command + result shown. Actions that consist only of
   Streamer.bot steps and waits also run while OBS is not connected. Tested only against a simulated server so far.
