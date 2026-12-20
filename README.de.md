@@ -146,6 +146,11 @@ Statt `-BeatSaberDir` geht auch die Umgebungsvariable `BEAT_SABER_DIR`. `-Instal
 | 0.5.0-beta | OBS-Profile, HUD, Tab Panel & HUD *(aktuell, im Test)*, optional Streamer.bot (als Nächstes) |
 | 1.0.0 | Vollständig getestetes Release |
 
+## Unterstützen
+
+SaberDeck ist kostenlos. Wer die Entwicklung unterstützen möchte, kann das freiwillig auf Ko-fi tun:
+[☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
+
 ## Lizenz
 
 SaberDeck License © 2026 zhHighwayRacer03 – siehe [LICENSE](LICENSE). Kurz gesagt:
