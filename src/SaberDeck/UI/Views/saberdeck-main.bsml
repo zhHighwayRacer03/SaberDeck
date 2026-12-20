@@ -472,8 +472,10 @@
               child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
       <text text='~LblSbPickTitle' font-size='4' align='Center' rich-text='true' pref-height='6' />
       <!-- list narrower than the modal, so the scroll arrows sit inside it with some space (else they cannot be pressed) -->
-      <horizontal pref-height='42' child-control-width='false' child-expand-width='false' child-align='MiddleLeft' pad-left='2' pad-right='12'>
-        <list id='sbPickList' select-cell='SbPickSelected' visible-cells='6' list-width='76' cell-size='6.5' list-style='Simple' show-scrollbar='true' />
+      <horizontal pref-height='42' child-control-width='true' child-expand-width='false' child-control-height='true' child-expand-height='false' child-align='MiddleCenter'>
+        <vertical pref-width='82' pref-height='42' child-control-height='true' child-expand-height='false' child-align='UpperCenter'>
+          <list id='sbPickList' select-cell='SbPickSelected' visible-cells='6' list-width='80' cell-size='6.5' list-style='Simple' show-scrollbar='true' />
+        </vertical>
       </horizontal>
       <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
         <button id='btnSbPickClose' text='~LblCancel' on-click='SbPickClose' pref-width='30' pref-height='7' />
