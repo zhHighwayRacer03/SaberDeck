@@ -104,6 +104,8 @@ SaberDeck では **設定 → Streamer.bot**: オンにして、ホスト/ポー
 - **Streamer.bot → SaberDeck**（スイッチ「Streamer.bot から SaberDeck を操作可能」、初期状態はオフ）:
   サブアクション *Core → C# → Execute C# Code* を追加します。例:
 
+  クイックアクションを実行:
+
   ```csharp
   using System;
 
@@ -111,8 +113,24 @@ SaberDeck では **設定 → Streamer.bot**: オンにして、ホスト/ポー
   {
       public bool Execute()
       {
-          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
-          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          // QUICK_ACTION_NAME をクイックアクションの名前に置き換えてください（大文字/小文字は区別しません）
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"QUICK_ACTION_NAME\"}");
+          return true;
+      }
+  }
+  ```
+
+  プライバシーモードを切り替え:
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          // on = オン、off = オフ、toggle = 切り替え
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
           return true;
       }
   }
