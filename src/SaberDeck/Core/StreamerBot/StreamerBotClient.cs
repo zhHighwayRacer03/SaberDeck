@@ -195,14 +195,27 @@ namespace SaberDeck.Core.StreamerBot
                         {
                             if (string.IsNullOrEmpty(settings.Password)) throw new StreamerBotAuthException();
                             var authString = ObsAuth.CreateAuthenticationString(settings.Password!, (string?)auth["salt"] ?? "", (string?)auth["challenge"] ?? "");
-                            var response = await RequestAsync(new JObject { ["request"] = "Authenticate", ["authentication"] = authString }).ConfigureAwait(false);
+                            JObject response;
+                            // Streamer.bot may answer a wrong password with an error, by closing the connection or not
+                            // at all: every one of these counts as "wrong password" (no endless reconnect loop).
+                            try { response = await RequestAsync(new JObject { ["request"] = "Authenticate", ["authentication"] = authString }).ConfigureAwait(false); }
+                            catch (Exception ex) when (!(ex is OperationCanceledException && token.IsCancellationRequested)) { throw new StreamerBotAuthException(); }
                             if (!IsOk(response)) throw new StreamerBotAuthException();
                         }
-                        await RequestAsync(new JObject
+                        JObject subscribed;
+                        try
                         {
-                            ["request"] = "Subscribe",
-                            ["events"] = new JObject { ["General"] = new JArray("Custom") },
-                        }).ConfigureAwait(false);
+                            subscribed = await RequestAsync(new JObject
+                            {
+                                ["request"] = "Subscribe",
+                                ["events"] = new JObject { ["General"] = new JArray("Custom") },
+                            }).ConfigureAwait(false);
+                        }
+                        catch (Exception ex) when (auth != null && !(ex is OperationCanceledException && token.IsCancellationRequested))
+                        {
+                            throw new StreamerBotAuthException(); // dropped right after authenticating
+                        }
+                        if (auth != null && !IsOk(subscribed)) throw new StreamerBotAuthException();
                         SetState(StreamerBotState.Connected);
                         try { await RefreshActionsAsync().ConfigureAwait(false); }
                         catch (Exception ex) { _log.Debug("Streamer.bot GetActions failed: " + ex.Message); }

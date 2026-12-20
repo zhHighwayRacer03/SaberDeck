@@ -376,5 +376,6 @@
   "sb.pick_title": "Streamer.bot アクションを選択",
   "sb.action_disabled": "無効",
   "actions.done_sb": "「{0}」完了 - Streamer.bot が受け付けました。",
-  "actions.done_mixed": "「{0}」完了 - OBSで確認済み、Streamer.bot が受け付けました。"
+  "actions.done_mixed": "「{0}」完了 - OBSで確認済み、Streamer.bot が受け付けました。",
+  "sb.retrying": "- 再試行中..."
 }

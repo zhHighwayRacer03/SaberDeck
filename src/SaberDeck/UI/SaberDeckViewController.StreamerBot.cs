@@ -148,8 +148,13 @@ namespace SaberDeck.UI
                         case StreamerBotState.Connected:
                             state = Color(Green, _loc.Format("sb.state_connected", _sb.Client.Actions.Count)); break;
                         case StreamerBotState.Connecting:
-                        case StreamerBotState.Reconnecting:
                             state = Warn(_loc.Get("sb.state_connecting")); break;
+                        case StreamerBotState.Reconnecting:
+                            // Say why it is retrying instead of an endless "connecting...".
+                            state = _sb.Client.LastErrorKey != null
+                                ? Error(_loc.Get(_sb.Client.LastErrorKey)) + " " + Warn(_loc.Get("sb.retrying"))
+                                : Warn(_loc.Get("sb.state_connecting"));
+                            break;
                         case StreamerBotState.AuthenticationFailed:
                             state = Error(_loc.Get("sb.error_auth")); break;
                         default:

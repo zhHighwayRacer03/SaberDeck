@@ -29,6 +29,8 @@ namespace SaberDeck.Tests
         public ConcurrentQueue<JObject> DoActions { get; } = new ConcurrentQueue<JObject>();
         public int Subscribed;
         public int AuthFailures;
+        /// <summary>How a wrong password is answered: "reply" (error status), "close" (drop the connection) or "silent".</summary>
+        public string WrongAuthMode { get; set; } = "reply";
 
         public MockStreamerBotServer()
         {
@@ -72,6 +74,8 @@ namespace SaberDeck.Tests
                     {
                         authed = (string?)msg["authentication"] == ObsAuth.CreateAuthenticationString(Password ?? "", salt, challenge);
                         if (!authed) Interlocked.Increment(ref AuthFailures);
+                        if (!authed && WrongAuthMode == "close") { await ws.CloseAsync(WebSocketCloseStatus.PolicyViolation, "auth", CancellationToken.None); return; }
+                        if (!authed && WrongAuthMode == "silent") continue;
                         await SendAsync(ws, new JObject { ["id"] = id, ["status"] = authed ? "ok" : "error", ["error"] = authed ? null : "Authentication failed" });
                         if (!authed) { await ws.CloseAsync(WebSocketCloseStatus.PolicyViolation, "auth", CancellationToken.None); return; }
                         continue;
@@ -271,6 +275,28 @@ namespace SaberDeck.Tests
                 }
                 finally { bridge.Dispose(); }
             });
+
+            foreach (var mode in new[] { "close", "silent" })
+            {
+                Program.Add("Streamer.bot (mock): wrong password answered by '" + mode + "' also stops without retrying", async () =>
+                {
+                    using var server = new MockStreamerBotServer { Password = "right", WrongAuthMode = mode };
+                    var old = StreamerBotClient.RequestTimeout;
+                    StreamerBotClient.RequestTimeout = TimeSpan.FromSeconds(1);
+                    var (bridge, _, _) = CreateBridge(server, "wrong");
+                    try
+                    {
+                        await Assert.EventuallyAsync(() => bridge.Client.State == StreamerBotState.AuthenticationFailed, "auth failed");
+                        await Task.Delay(2500);
+                        Assert.Equal(1, server.AuthFailures, "no automatic retry");
+                    }
+                    finally
+                    {
+                        bridge.Dispose();
+                        StreamerBotClient.RequestTimeout = old;
+                    }
+                });
+            }
 
             Program.Add("Streamer.bot (mock): quick action step runs a Streamer.bot action (without OBS)", async () =>
             {

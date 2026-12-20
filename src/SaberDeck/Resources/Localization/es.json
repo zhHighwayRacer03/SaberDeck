@@ -376,5 +376,6 @@
   "sb.pick_title": "Elegir una acción de Streamer.bot",
   "sb.action_disabled": "desactivada",
   "actions.done_sb": "\"{0}\" ejecutada - aceptada por Streamer.bot.",
-  "actions.done_mixed": "\"{0}\" ejecutada - confirmada por OBS, aceptada por Streamer.bot."
+  "actions.done_mixed": "\"{0}\" ejecutada - confirmada por OBS, aceptada por Streamer.bot.",
+  "sb.retrying": "- reintentando..."
 }

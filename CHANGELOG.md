@@ -17,7 +17,8 @@ Phase 5, part 1.
   actions Streamer.bot reports, with "Choose from list" showing all actions with their full names; runs by id). Streamer.bot can run quick actions by name and switch privacy mode via
   `CPH.WebsocketBroadcastJson` – only with "Streamer.bot may control SaberDeck"; stream/recording actions and turning
   privacy off need extra switches. Commands are never queued; last command + result shown. Actions that consist only of
-  Streamer.bot steps and waits also run while OBS is not connected. Tested only against a simulated server so far.
+  Streamer.bot steps and waits also run while OBS is not connected. A wrong Streamer.bot password stops the connection
+  (no endless "connecting..."), however Streamer.bot answers it; while retrying the status shows why. Tested only against a simulated server so far.
 - **OBS profiles** (Settings → Profile): several saved connections, e.g. "PC" and "Laptop". `<` `>` switches,
   New / Rename / Delete (with confirmation). Each profile has its own encrypted password. Switching closes the current
   connection (nothing changes in OBS); press Connect afterwards. The existing connection becomes the first profile.
