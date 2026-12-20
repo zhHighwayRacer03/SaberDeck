@@ -213,3 +213,57 @@ choosing from the list (scrolling with arrows and controller), remote command `r
 "accepted by Streamer.bot", menu panel/HUD reset position – all OK. With password: connects; a wrong password first
 showed an endless "connecting..." – fixed, now "wrong or missing password" and no retry; correct password reconnects – OK.
 Remote recording action and `privacy off`: blocked with the extra switch off, run with it on – OK.
+
+## Checklist – 1.0.0 full pass
+
+One complete run of every feature with the final build, offline with a **test recording**. A real stream only
+deliberately at the end (section J). Mark each line ✅ / ❌ + note.
+
+**A. Start & connection**
+1. Fresh start, auto connect off: no connection, nothing changes in OBS.
+2. Connect / Disconnect / Test (Dashboard and Settings): button shows "Connected".
+3. Wrong password: "wrong password", no retry loop. Correct password: connects.
+4. Close OBS while connected: data marked outdated, buttons locked, reconnect after OBS restarts.
+5. Profiles: switch PC ↔ laptop, each with its own password; rename, delete (with confirmation).
+6. Master switch off: connections closed, nothing in OBS changes; on again: reconnects if auto connect is on.
+
+**B. Tabs**
+7. Dashboard: scene, LIVE/REC, statistics only while visible.
+8. Scenes: switch, success only after OBS confirms; studio mode: preview + transition.
+9. Audio: mute/unmute, volume; Sources: show/hide incl. groups; filter scene/all.
+10. Outputs: recording start/pause/resume/stop, replay save (if enabled), virtual camera; stream start/stop asks first.
+
+**C. Quick actions**
+11. New action with each step type (scene, mute, source, recording, stream, replay, virtual camera, Streamer.bot, wait).
+12. Up/down/remove step, rename, delete action, favourite on/off.
+13. Action with stream/recording start/stop asks for confirmation.
+14. A failing step stops the action with an error (e.g. renamed scene).
+15. Same action twice quickly: runs once; other actions still work meanwhile.
+
+**D. Privacy mode**
+16. Setup: scene, inputs, sources; on/off; "restore" on/off; exit asks (press twice in the pause panel).
+
+**E. Pause panel & HUD**
+17. Pause panel in a song: status, privacy, favourites with paging; lock icon → move → position saved.
+18. HUD: content switches, stats line, "when" (pause/whole song), visibility headset/stream/both (check Camera2).
+19. In the menu: show in menu, move, reset position → jumps back immediately; gone during songs, back afterwards.
+
+**F. Automation**
+20. Off by default; rules per trigger (song start, pause, resume, finished, failed, level exit); test mode only logs.
+21. Rule with stream/recording only runs after its own confirmation switch.
+
+**G. Streamer.bot**
+22. Connect with/without password; step runs a Streamer.bot action; list picker.
+23. Remote `run` and `privacy` with the switches off (ignored/blocked) and on (runs).
+
+**H. Languages**
+24. Switch game language to en, de, fr, es, ja, ko: SaberDeck follows; scene/source names stay untranslated.
+
+**I. Safety & files**
+25. Log (`Logs\SaberDeck\`) contains no password; `SaberDeck.json` has no secrets.
+26. Game start/end/reconnect never starts or stops stream/recording by itself.
+27. Uninstall test: removing `Plugins\SaberDeck.dll` leaves the game working.
+
+**J. Live test (only with explicit go-ahead)**
+28. Short real stream (e.g. unlisted/test): start via SaberDeck with confirmation, privacy on/off, HUD visibility in the
+    stream as chosen, stop via SaberDeck.
