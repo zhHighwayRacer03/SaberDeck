@@ -1,0 +1,13 @@
+<Project>
+  <!-- Single source of truth for the version. Keep in sync with manifest.json, README and CHANGELOG
+       (Build-SaberDeck.ps1 and the test project check this). -->
+  <PropertyGroup>
+    <SaberDeckVersion>0.5.0-beta</SaberDeckVersion>
+    <Version>0.5.0</Version>
+    <AssemblyVersion>0.5.0.0</AssemblyVersion>
+    <FileVersion>0.5.0.0</FileVersion>
+    <InformationalVersion>$(SaberDeckVersion)</InformationalVersion>
+    <LangVersion>9.0</LangVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>
