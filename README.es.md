@@ -115,6 +115,8 @@ autenticación (guardada cifrada como la contraseña de OBS).
 - **Streamer.bot → SaberDeck** (interruptor «Streamer.bot puede controlar SaberDeck», desactivado por defecto): añade
   una subacción *Core → C# → Execute C# Code*, por ejemplo
 
+  Ejecutar una acción rápida:
+
   ```csharp
   using System;
 
@@ -122,8 +124,24 @@ autenticación (guardada cifrada como la contraseña de OBS).
   {
       public bool Execute()
       {
-          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
-          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          // sustituye QUICK_ACTION_NAME por el nombre de tu acción rápida (mayúsculas/minúsculas da igual)
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"QUICK_ACTION_NAME\"}");
+          return true;
+      }
+  }
+  ```
+
+  Cambiar el modo privado:
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          // on = activar, off = desactivar, toggle = alternar
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
           return true;
       }
   }
