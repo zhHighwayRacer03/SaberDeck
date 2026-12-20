@@ -27,7 +27,8 @@ Phase 5, part 1.
 - New tab **Panel & HUD**: choose what the pause panel (status, privacy, favourites) and the HUD (LIVE, REC, privacy,
   OBS connection) show, and who may see them: **headset only** (default – not in the desktop window, Camera2 or the
   stream; Beat Saber's HmdOnly layer) or **headset + stream** (Camera2 shows it when its UI layer is enabled).
-- "Reset position" now moves the menu panel and menu HUD immediately (before: only after a game restart).
+- "Reset position" now moves the menu panel and menu HUD immediately (before: only after a game restart; a first fix
+  made them disappear until restart).
 - HUD: wider (no more cut-off text); shows "OBS" (green) when connected; optional second line with OBS FPS, CPU,
   dropped frames and stream bitrate (off by default; statistics are only polled while one of them is on).
 - HUD default position: same orientation as the panel, directly above it – in the song and in the menu.
