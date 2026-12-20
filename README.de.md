@@ -2,19 +2,18 @@
 
 # SaberDeck
 
-> 🚧 **Im Bau.** SaberDeck wird aktiv entwickelt. Es gibt **noch kein Release und keinen Download** – das erste
-> öffentliche Release folgt, wenn die Mod fertig ist. Zum Testen kann sie aus dem Quellcode gebaut werden (siehe unten).
-
 **OBS Studio direkt aus Beat Saber mit den VR-Controllern steuern** – Szenen, Audio, Quellen, Stream und Aufnahme,
 Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
 
-> ⚠️ **Beta: 0.5.0-beta.** Getestet in Beat Saber 1.40.8 mit OBS 33.0.3, auf einem PC und mit OBS auf einem zweiten PC
-> im Heimnetz (siehe [Testergebnisse](docs/TESTING.md)). Noch nicht während eines echten öffentlichen Livestreams
-> getestet. Nutzung auf eigene Verantwortung.
+> ⚠️ **1.0.0** – getestet in Beat Saber 1.40.8 mit OBS 33.0.3 (ein PC sowie OBS auf einem zweiten PC im Heimnetz) und
+> Streamer.bot, siehe [Testergebnisse](docs/TESTING.md). Noch nicht während eines echten öffentlichen Livestreams getestet.
+> Nutzung auf eigene Verantwortung.
+
+**Download:** [neuestes Release](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| Version | 0.5.0-beta |
+| Version | 1.0.0 |
 | Spiel | Beat Saber **1.40.8** (PC-VR, Steam/BSManager) – andere Versionen ungetestet |
 | OBS | OBS Studio 28+ mit eingebautem **obs-websocket-5.x**-Server |
 | Benötigt | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -64,8 +63,8 @@ geprüft ([Details](docs/LANGUAGES.md)).
 
 1. Abhängigkeiten mit dem Mod-Manager installieren (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Beat Saber schliessen.
-3. `Plugins/SaberDeck.dll` in den Ordner `Plugins` deiner Beat-Saber-1.40.8-Installation kopieren
-   (noch kein Release-ZIP – siehe «Aus dem Quellcode bauen»).
+3. `SaberDeck-1.0.0-bs1.40.8.zip` bei den [Releases](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) herunterladen und in deinen Beat-Saber-1.40.8-Ordner
+   entpacken (`SaberDeck.dll` landet in `Plugins`).
 4. Spiel starten → Hauptmenü → **Mods** (links) → **SaberDeck**.
 
 ## OBS einrichten
@@ -192,12 +191,8 @@ Statt `-BeatSaberDir` geht auch die Umgebungsvariable `BEAT_SABER_DIR`. `-Instal
 
 | Version | Inhalt |
 |---|---|
-| 0.1.0-alpha | Verbindung, Übersicht, Szenen, Einstellungen, Sprachen |
-| 0.2.0-alpha | Audio, Quellen, Ausgaben mit Bestätigungen, Statistik |
-| 0.3.0-alpha | Schnellaktionen, Favoriten, Privacy Mode, Studio Mode, Pausen-Panel |
-| 0.4.0-beta | Einfache Automationen (Spielereignis → Schnellaktion), Testmodus |
-| 0.5.0-beta | OBS-Profile, HUD, Tab Panel & HUD *(aktuell, im Test)*, optional Streamer.bot |
-| 1.0.0 | Vollständig getestetes Release |
+| 1.0.0 | Erstes Release – alles unter Funktionen *(aktuell)* |
+| später | Verbesserungen und Ideen über Issues |
 
 ## Unterstützen
 
