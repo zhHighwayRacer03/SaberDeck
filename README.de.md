@@ -45,6 +45,9 @@ Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
   (LIVE/REC/PRIVACY/OBS, optional FPS/CPU/ausgelassene Frames/Bitrate). Beide verschiebbar (Schloss-Symbol), optional
   auch im Hauptmenü; nur in der Pause oder den ganzen Song sichtbar; sichtbar **nur im VR-Headset** (nicht im
   Desktop-Fenster, in Camera2 oder im Stream), nur im Stream oder in beidem.
+- **Streamer.bot** (optional, standardmässig aus) – ein Schritt einer Schnellaktion kann eine Streamer.bot-Aktion
+  ausführen, und Streamer.bot kann deine Schnellaktionen ausführen oder den Privacy Mode schalten (nur wenn du es
+  erlaubst). Siehe [Streamer.bot](#streamerbot).
 - **Einstellungen** – OBS-Profile (z. B. «PC» und «Laptop», jedes mit eigenem verschlüsseltem Passwort), Host, Port,
   Passwort, Testen/Verbinden/Trennen, automatisch verbinden (standardmässig aus), automatisch neu verbinden, Sprache,
   Hauptschalter zum Ausschalten von SaberDeck.
@@ -100,6 +103,37 @@ Ungültige Konfigurationsdateien werden als `SaberDeck.json.invalid-<Zeitstempel
 ersetzt; ältere Versionen werden automatisch übernommen. Logs: `Logs\SaberDeck\` – Passwörter, Anmeldedaten und dein
 Windows-Benutzername werden unkenntlich gemacht.
 
+### Streamer.bot
+
+Optional, standardmässig aus. In Streamer.bot **Servers/Clients → WebSocket Server** aktivieren (Standard 127.0.0.1:8080).
+In SaberDeck: **Einstellungen → Streamer.bot**: einschalten, Host/Port, Passwort falls Streamer.bot Authentifizierung
+nutzt (verschlüsselt gespeichert wie das OBS-Passwort).
+
+- **SaberDeck → Streamer.bot:** in einer Schnellaktion den Schritt **Streamer.bot-Aktion** hinzufügen und eine deiner
+  Aktionen wählen. Der Schritt gilt als erledigt, wenn Streamer.bot die Anfrage annimmt; was die Aktion tut, bestimmt
+  Streamer.bot.
+- **Streamer.bot → SaberDeck** (Schalter „Streamer.bot darf SaberDeck steuern“, standardmässig aus): eine Sub-Action
+  *Core → C# → Execute C# Code* anlegen, z. B.
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
+          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          return true;
+      }
+  }
+  ```
+
+  `run` startet die Schnellaktion mit diesem Namen, `privacy` kennt `on`, `off` oder `toggle`. Schnellaktionen, die
+  Stream oder Aufnahme starten/stoppen, und das **Aus**schalten des Privacy Mode brauchen je einen eigenen Zusatzschalter.
+  Befehle werden nie gesammelt: ist OBS nicht verbunden, verfallen sie. Der letzte Befehl und sein Ergebnis stehen in
+  den Einstellungen.
+
 ## Aus dem Quellcode bauen
 
 Voraussetzungen: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.8`),
@@ -134,6 +168,7 @@ Statt `-BeatSaberDir` geht auch die Umgebungsvariable `BEAT_SABER_DIR`. `-Instal
 - SaberDeck verändert weder Gameplay noch Noten, Punkte oder Modifier; es spricht nur mit OBS.
 - Das SaberDeck-Menü kann in der Desktop-/Stream-Ansicht sichtbar sein; das Passwort wird nie angezeigt. Pausen-Panel
   und HUD sind standardmässig nur im Headset sichtbar.
+- Streamer.bot wird nur kontaktiert, wenn du es einschaltest, und nur unter dem eingetragenen Host (Standard: dieser PC).
 
 ## Roadmap
 
@@ -143,7 +178,7 @@ Statt `-BeatSaberDir` geht auch die Umgebungsvariable `BEAT_SABER_DIR`. `-Instal
 | 0.2.0-alpha | Audio, Quellen, Ausgaben mit Bestätigungen, Statistik |
 | 0.3.0-alpha | Schnellaktionen, Favoriten, Privacy Mode, Studio Mode, Pausen-Panel |
 | 0.4.0-beta | Einfache Automationen (Spielereignis → Schnellaktion), Testmodus |
-| 0.5.0-beta | OBS-Profile, HUD, Tab Panel & HUD *(aktuell, im Test)*, optional Streamer.bot (als Nächstes) |
+| 0.5.0-beta | OBS-Profile, HUD, Tab Panel & HUD *(aktuell, im Test)*, optional Streamer.bot |
 | 1.0.0 | Vollständig getestetes Release |
 
 ## Unterstützen
