@@ -42,6 +42,9 @@
   （LIVE/REC/プライバシー/OBS、任意で FPS/CPU/スキップされたフレーム/ビットレート）。移動可能（ロックアイコン）、
   メインメニューにも表示可能。ポーズ中のみ/曲の間ずっと表示を選択可能。表示先は **ヘッドセットのみ**（デスクトップ画面、
   Camera2、配信には映らない）、配信のみ、または両方。
+- **Streamer.bot**（任意、初期状態はオフ）– クイックアクションのステップで Streamer.bot のアクションを実行でき、
+  Streamer.bot からクイックアクションの実行やプライバシーモードの切替もできます（許可した場合のみ）。
+  [Streamer.bot](#streamerbot) を参照。
 - **設定** – OBS プロファイル（例:「PC」「ノート PC」、それぞれ暗号化されたパスワード）、ホスト、ポート、パスワード、
   テスト/接続/切断、自動接続（初期状態はオフ）、自動再接続、言語、SaberDeck 全体のオン/オフ。
 
@@ -90,6 +93,35 @@ LAN 内の別 PC の OBS: その PC の LAN IP（例: `192.168.1.20`）を入力
 無効な設定ファイルは `SaberDeck.json.invalid-<日時>` としてバックアップされ、初期値に置き換えられます。古いバージョンは
 自動的に移行されます。ログ: `Logs\SaberDeck\` – パスワード、認証データ、Windows ユーザー名は伏せられます。
 
+### Streamer.bot
+
+任意、初期状態はオフ。Streamer.bot で **Servers/Clients → WebSocket Server** を有効にします（既定 127.0.0.1:8080）。
+SaberDeck では **設定 → Streamer.bot**: オンにして、ホスト/ポート、Streamer.bot が認証を使う場合はパスワードを入力
+（OBS のパスワードと同様に暗号化して保存）。
+
+- **SaberDeck → Streamer.bot:** クイックアクションに **Streamer.bot アクション** ステップを追加し、アクションを選びます。
+  Streamer.bot がリクエストを受け付けた時点で成功です。アクションの内容は Streamer.bot 側で決まります。
+- **Streamer.bot → SaberDeck**（スイッチ「Streamer.bot から SaberDeck を操作可能」、初期状態はオフ）:
+  サブアクション *Core → C# → Execute C# Code* を追加します。例:
+
+  ```csharp
+  using System;
+
+  public class CPHInline
+  {
+      public bool Execute()
+      {
+          CPH.WebsocketBroadcastJson("{\"saberdeck\":\"run\",\"action\":\"BRB\"}");
+          // CPH.WebsocketBroadcastJson("{\"saberdeck\":\"privacy\",\"state\":\"on\"}");
+          return true;
+      }
+  }
+  ```
+
+  `run` はその名前のクイックアクションを実行し、`privacy` には `on`、`off`、`toggle` を指定します。配信や録画を
+  開始/停止するクイックアクションと、プライバシーモードを **オフ** にする操作には、それぞれ専用の追加スイッチが必要です。
+  コマンドは保留されません。OBS が未接続なら破棄されます。最後のコマンドと結果は設定に表示されます。
+
 ## ソースからビルド
 
 必要なもの: Windows、[.NET SDK 8](https://dotnet.microsoft.com/download)（`winget install Microsoft.DotNet.SDK.8`）、
@@ -135,6 +167,7 @@ tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket サー�
 - SaberDeck はゲームプレイ、ノーツ、スコア、モディファイアを変更しません。OBS とだけ通信します。
 - SaberDeck のメニューはデスクトップ/配信画面に映ることがあります。パスワードは表示されません。ポーズパネルと HUD は
   初期状態ではヘッドセット内のみ表示されます。
+- Streamer.bot には、有効にした場合のみ、入力したホスト（既定: この PC）に接続します。
 
 ## ロードマップ
 
@@ -144,7 +177,7 @@ tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket サー�
 | 0.2.0-alpha | 音声ミキサー、ソース、確認付き出力、統計 |
 | 0.3.0-alpha | クイックアクション、お気に入り、プライバシーモード、スタジオモード、ポーズパネル |
 | 0.4.0-beta | シンプルな自動化（ゲームイベント → クイックアクション）、テストモード |
-| 0.5.0-beta | OBS プロファイル、HUD、パネル & HUD タブ *（現行、テスト中）*、任意の Streamer.bot（次） |
+| 0.5.0-beta | OBS プロファイル、HUD、パネル & HUD タブ *（現行、テスト中）*、任意の Streamer.bot |
 | 1.0.0 | 完全にテストされたリリース |
 
 ## サポート
