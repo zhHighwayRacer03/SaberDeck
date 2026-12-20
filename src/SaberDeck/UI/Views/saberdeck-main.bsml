@@ -466,12 +466,15 @@
     </vertical>
   </bg>
   <!-- Picker: all Streamer.bot actions as a list -->
-  <modal id='sbPickModal' show-event='sbpick-show' hide-event='sbpick-hide' size-delta-x='96' size-delta-y='62' move-to-center='true' click-off-closes='true'>
+  <modal id='sbPickModal' show-event='sbpick-show' hide-event='sbpick-hide' size-delta-x='100' size-delta-y='62' move-to-center='true' click-off-closes='true'>
     <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
               horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='2' spacing='1'
               child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
       <text text='~LblSbPickTitle' font-size='4' align='Center' rich-text='true' pref-height='6' />
-      <list id='sbPickList' select-cell='SbPickSelected' visible-cells='6' list-width='88' cell-size='6.5' list-style='Simple' show-scrollbar='true' />
+      <!-- list narrower than the modal, so the scroll arrows sit inside it with some space (else they cannot be pressed) -->
+      <horizontal pref-height='42' child-control-width='false' child-expand-width='false' child-align='MiddleLeft' pad-left='2' pad-right='12'>
+        <list id='sbPickList' select-cell='SbPickSelected' visible-cells='6' list-width='76' cell-size='6.5' list-style='Simple' show-scrollbar='true' />
+      </horizontal>
       <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
         <button id='btnSbPickClose' text='~LblCancel' on-click='SbPickClose' pref-width='30' pref-height='7' />
       </horizontal>
