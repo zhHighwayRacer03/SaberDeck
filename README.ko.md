@@ -2,6 +2,8 @@
 
 # SaberDeck
 
+[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.8-blue)](#)
+
 **VR 컨트롤러로 Beat Saber 안에서 OBS Studio를 제어** – 장면, 오디오, 소스, 방송과 녹화, 빠른 액션, 개인정보 모드를
 헤드셋을 벗지 않고 사용합니다.
 
