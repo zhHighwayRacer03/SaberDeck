@@ -10,17 +10,14 @@
 **VR 컨트롤러로 Beat Saber 안에서 OBS Studio를 제어** – 장면, 오디오, 소스, 방송과 녹화, 빠른 액션, 개인정보 모드를
 헤드셋을 벗지 않고 사용합니다.
 
-> [!WARNING]
-> **360° / 90° 맵:** 버전 1.0.0에서는 일시정지 패널과 HUD가 플레이 방향을 **아직 따라 돌지 않습니다** – 몸을 돌리면 뒤쪽에 있을 수 있습니다. 다음 업데이트에서 수정됩니다.
-
-> ⚠️ **1.0.0** – Beat Saber 1.40.8과 OBS 33.0.3(PC 한 대, 그리고 LAN의 다른 PC에 있는 OBS), Streamer.bot으로 테스트했습니다
+> ⚠️ **1.1.0** – Beat Saber 1.40.8과 OBS 33.0.3(PC 한 대, 그리고 LAN의 다른 PC에 있는 OBS), Streamer.bot으로 테스트했습니다
 > ([테스트 결과](docs/TESTING.md)). 실제 공개 생방송 중에는 아직 테스트하지 않았습니다. 사용에 따른 책임은 본인에게 있습니다.
 
 **다운로드:** [최신 릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| 버전 | 1.0.0 |
+| 버전 | 1.1.0 |
 | 게임 | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – 다른 버전은 미검증 |
 | OBS | 내장 **obs-websocket 5.x** 서버가 있는 OBS Studio 28+ |
 | 필요 | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -47,6 +44,16 @@
 - **패널 & HUD** – 일시정지 메뉴 패널(상태, 개인정보, 즐겨찾기)과 곡 중 선택적 상태 HUD(LIVE/REC/개인정보/OBS,
   선택적으로 FPS/CPU/건너뛴 프레임/비트레이트). 이동 가능(잠금 아이콘), 메인 메뉴에도 표시 가능. 일시정지 중만/곡 내내
   표시 선택 가능. 표시 대상: **헤드셋만**(데스크톱 창, Camera2, 방송에 안 보임), 방송만, 또는 둘 다.
+- **1.1의 새 기능:**
+  - HUD의 **마이크 레벨**(선택): 피크(dB)가 표시되는 실시간 막대, 입력 선택 가능, 음소거 시 "음소거" 표시.
+  - 방송 중 HUD의 **방송 경고**: 건너뛴 프레임, 네트워크 혼잡, 재연결. 컨트롤러 진동은 선택(기본값 꺼짐,
+    테스트 버튼 있음).
+  - **곡별 챕터**(기본값 꺼짐): 곡 시작 시(곡, 아티스트, 매퍼, 모드, 난이도, 길이)와 끝날 때(플레이 시간 / 길이)
+    챕터 마커. OBS가 Hybrid MP4/MOV로 녹화할 때만 – SaberDeck이 먼저 형식을 확인하고 맞지 않으면 꺼진 채로 둡니다.
+  - 빠른 액션의 **필터/미디어 단계**: 소스 필터 켜기/끄기, 미디어 소스 재생/일시정지/정지/처음부터 재생,
+    둘 다 목록에서 선택.
+  - **360° / 90° 맵:** 일시정지 패널과 HUD가 게임 HUD처럼 플레이 방향을 따라 부드럽게 회전합니다
+    (옵션, 기본값 켜짐).
 - **Streamer.bot**(선택, 기본값 꺼짐) – 빠른 액션의 단계로 Streamer.bot 액션을 실행할 수 있고, Streamer.bot에서
   빠른 액션을 실행하거나 프라이버시 모드를 전환할 수 있습니다(허용한 경우에만). [Streamer.bot](#streamerbot) 참고.
 - **설정** – OBS 프로필(예: "PC", "노트북", 각각 암호화된 비밀번호), 호스트, 포트, 비밀번호, 테스트/연결/해제,
@@ -65,7 +72,7 @@ fr/es/ja/ko 번역은 AI로 만들었으며 아직 원어민 검토를 받지 �
 
 1. 모드 관리자(BSManager / ModAssistant)로 필수 모드 설치: **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Beat Saber를 닫습니다.
-3. [릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)에서 `SaberDeck-1.0.0-bs1.40.8.zip`을 내려받아 Beat Saber 1.40.8 폴더에 압축을
+3. [릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)에서 `SaberDeck-1.1.0-bs1.40.8.zip`을 내려받아 Beat Saber 1.40.8 폴더에 압축을
    풉니다(`SaberDeck.dll`은 `Plugins`에 들어갑니다).
 4. 게임 시작 → 메인 메뉴 → **Mods**(왼쪽) → **SaberDeck**.
 
@@ -197,7 +204,8 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket·Streamer
 
 | 버전 | 내용 |
 |---|---|
-| 1.0.0 | 첫 릴리스 – 기능에 나온 모든 것 *(현재)* |
+| 1.0.0 | 첫 릴리스 – 기능에 나온 모든 것 |
+| 1.1.0 | HUD의 마이크 레벨과 방송 경고, 곡별 챕터, 필터/미디어 단계, 360°/90° 수정 *(현재)* |
 | 이후 | 이슈를 통한 개선과 아이디어 |
 
 ## 후원
