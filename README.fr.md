@@ -1,6 +1,7 @@
 [English](README.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <p align="center"><img src="docs/SaberDeck-icon.png" width="128" alt="SaberDeck icon"></p>
+<p align="center"><sub>Icône : conçue par zhHighwayRacer03 avec <a href="https://www.canva.com">Canva</a>.</sub></p>
 
 # SaberDeck
 
@@ -235,5 +236,3 @@ SaberDeck License © 2026 zhHighwayRacer03 – voir [LICENSE](LICENSE). En bref 
 
 Ce résumé n'est pas la licence ; seul le fichier [LICENSE](LICENSE) (en anglais) fait foi. Beat Saber, BSIPA, BSML,
 SiraUtil et OBS appartiennent à leurs propriétaires respectifs ; aucun de leurs fichiers n'est inclus dans ce dépôt.
-
-Icône : conçue par zhHighwayRacer03 avec [Canva](https://www.canva.com).
