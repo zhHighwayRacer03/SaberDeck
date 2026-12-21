@@ -47,8 +47,11 @@ quick actions and a privacy mode, without taking off the headset.
 - **Streamer.bot** (optional, off by default) – a quick action step can run a Streamer.bot action, and Streamer.bot
   can run your quick actions or switch privacy mode (only if you allow it). See [Streamer.bot](#streamerbot).
 - **Settings** – OBS profiles (e.g. "PC" and "Laptop", each with its own encrypted password), host, port, password,
-  test/connect/disconnect, auto connect (off by default), auto reconnect, language, master switch to turn SaberDeck off,
-  **About** window (version, links); also listed under Beat Saber's Settings → Mod Settings.
+  test/connect/disconnect, auto connect (off by default), auto reconnect, language, master switch to turn SaberDeck off.
+- **About** – version, links to GitHub, Discord (support & community), Twitch, Ko-fi and Linktree.
+
+Beat Saber's **Settings → Mod Settings → SaberDeck** shows the same About page plus the on/off switch for the mod,
+always in the game language.
 
 Also: robust connection (timeouts, reconnect 1–30 s, no retry after a wrong password, outdated data marked, actions
 locked while OBS is unreachable). SaberDeck never starts or stops your stream or recording on its own.
@@ -203,7 +206,7 @@ tests/SaberDeck.Tests/      test runner + simulated obs-websocket and Streamer.b
 SaberDeck is free. If you would like to support its development, you can do so voluntarily on Ko-fi:
 [☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
 
-**Help & contact:** questions, bugs and ideas – best on Discord (also the support for SaberDeck) or as a GitHub issue.
+**Help & contact:** questions, bugs and ideas – best on Discord (support & community) or as a GitHub issue.
 [Discord](https://discord.gg/SN7ZnYY952) · [Twitch](https://www.twitch.tv/zhhighwayracer03) · [Linktree](https://linktr.ee/zhhighwayracer03)
 
 ## License
