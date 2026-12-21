@@ -53,7 +53,7 @@ rápidas y modo privacidad, sin quitarte el visor.
   Ver [Streamer.bot](#streamerbot).
 - **Ajustes** – perfiles de OBS (p. ej. «PC» y «Portátil», cada uno con su contraseña cifrada), host, puerto, contraseña,
   probar/conectar/desconectar, conexión automática (desactivada por defecto), reconexión automática, idioma,
-  interruptor general para desactivar SaberDeck, ventana **Acerca de** (versión, enlaces a GitHub y Ko-fi).
+  interruptor general para desactivar SaberDeck, ventana **Acerca de** (versión, enlaces); también en Ajustes → Mod Settings de Beat Saber.
 
 Además: conexión robusta (tiempos de espera, reconexión 1–30 s, sin reintentos tras una contraseña incorrecta, datos
 desactualizados marcados, acciones bloqueadas mientras OBS no responde). SaberDeck nunca inicia ni detiene tu stream o
@@ -211,6 +211,9 @@ tests/SaberDeck.Tests/      ejecutor de pruebas + servidores obs-websocket y Str
 
 SaberDeck es gratuito. Si quieres apoyar su desarrollo, puedes hacerlo de forma voluntaria en Ko-fi:
 [☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
+
+**Ayuda y contacto:** preguntas, errores e ideas – mejor en Discord (también es el soporte de SaberDeck) o como issue en GitHub.
+[Discord](https://discord.gg/SN7ZnYY952) · [Twitch](https://www.twitch.tv/zhhighwayracer03) · [Linktree](https://linktr.ee/zhhighwayracer03)
 
 ## Licencia
 
