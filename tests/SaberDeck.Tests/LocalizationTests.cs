@@ -141,6 +141,10 @@ namespace SaberDeck.Tests
                 var manifest = JObject.Parse(File.ReadAllText(Path.Combine(root, "src", "SaberDeck", "manifest.json")));
                 Assert.Equal(version, (string?)manifest["version"], "manifest.json version");
                 Assert.Equal("1.40.8", (string?)manifest["gameVersion"], "gameVersion");
+                var m142 = JObject.Parse(File.ReadAllText(Path.Combine(root, "src", "SaberDeck", "manifest.bs1.42.json")));
+                Assert.Equal(version, (string?)m142["version"], "manifest.bs1.42.json version");
+                Assert.Equal("1.42.3", (string?)m142["gameVersion"], "1.42 gameVersion");
+                Assert.Equal((string?)manifest["id"], (string?)m142["id"], "same mod id in both manifests");
                 Assert.True(File.ReadAllText(Path.Combine(root, "src", "SaberDeck", "Plugin.cs")).Contains("\"" + version + "\""), "Plugin.Version");
                 Assert.True(File.ReadAllText(Path.Combine(root, "CHANGELOG.md")).Contains(version), "CHANGELOG");
                 Assert.True(File.ReadAllText(Path.Combine(root, "README.md")).Contains(version), "README");

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    SaberDeck – BSIPA plugin for Beat Saber 1.40.8.
+    SaberDeck – BSIPA plugin for Beat Saber 1.40.x and 1.42.x (one build per game line).
     All references come from YOUR local Beat Saber installation. Nothing proprietary is committed.
     Set BeatSaberDir (MSBuild property) or the BEAT_SABER_DIR environment variable.
     No NuGet packages are used, so the build works offline.
@@ -30,6 +30,17 @@
     <BeatSaberManaged Condition="!$([MSBuild]::IsOSPlatform('Windows'))">$(BeatSaberDir)/Beat Saber_Data/Managed</BeatSaberManaged>
   </PropertyGroup>
 
+  <!-- Game line the build is for, read from BeatSaberVersion.txt (override with -p:GameTarget=1.40|1.42).
+       1.40.x and 1.42.x need separate builds: different BSML/SiraUtil/Zenject. Each has its own manifest. -->
+  <PropertyGroup>
+    <_BsVersionFile>$(BeatSaberDir)/BeatSaberVersion.txt</_BsVersionFile>
+    <_BsVersionText Condition="Exists('$(_BsVersionFile)')">$([System.IO.File]::ReadAllText('$(_BsVersionFile)').Trim())</_BsVersionText>
+    <GameTarget Condition="'$(GameTarget)' == '' and $([System.String]::Copy('$(_BsVersionText)').StartsWith('1.42'))">1.42</GameTarget>
+    <GameTarget Condition="'$(GameTarget)' == ''">1.40</GameTarget>
+    <ManifestFile>manifest.json</ManifestFile>
+    <ManifestFile Condition="'$(GameTarget)' == '1.42'">manifest.bs1.42.json</ManifestFile>
+  </PropertyGroup>
+
   <!-- Compile against the game's own Mono class libraries instead of a .NET Framework targeting pack. -->
   <PropertyGroup>
     <FrameworkPathOverride>$(BeatSaberManaged)</FrameworkPathOverride>
@@ -40,7 +51,7 @@
   </Target>
 
   <Target Name="CheckBeatSaberDir" BeforeTargets="ResolveAssemblyReferences;BeforeBuild">
-    <Error Condition="'$(BeatSaberDir)' == ''" Text="BeatSaberDir is not set. Pass -p:BeatSaberDir=... or set the BEAT_SABER_DIR environment variable to your Beat Saber 1.40.8 folder." />
+    <Error Condition="'$(BeatSaberDir)' == ''" Text="BeatSaberDir is not set. Pass -p:BeatSaberDir=... or set the BEAT_SABER_DIR environment variable to your Beat Saber 1.40.x or 1.42.x folder." />
     <Error Condition="!Exists('$(BeatSaberManaged)/Main.dll')" Text="Beat Saber not found: '$(BeatSaberManaged)/Main.dll' does not exist. Check BeatSaberDir='$(BeatSaberDir)'." />
     <Error Condition="!Exists('$(BeatSaberDir)/Plugins/BSML.dll')" Text="BeatSaberMarkupLanguage (Plugins/BSML.dll) is missing. Install BSML 1.12.x via your mod manager." />
     <Error Condition="!Exists('$(BeatSaberDir)/Plugins/SiraUtil.dll')" Text="SiraUtil (Plugins/SiraUtil.dll) is missing. Install SiraUtil 3.x via your mod manager." />
@@ -82,7 +93,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="manifest.json" LogicalName="SaberDeck.manifest.json" />
+    <EmbeddedResource Include="$(ManifestFile)" LogicalName="SaberDeck.manifest.json" />
+    <None Include="manifest*.json" />
     <EmbeddedResource Include="Resources/Localization/*.json" LogicalName="SaberDeck.Localization.%(Filename).json" />
     <EmbeddedResource Include="UI/Views/*.bsml" LogicalName="SaberDeck.UI.Views.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Resources/Icons/*.rgba" LogicalName="SaberDeck.Icons.%(Filename).rgba" />
