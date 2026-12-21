@@ -215,7 +215,7 @@ SaberDeck License © 2026 zhHighwayRacer03 – siehe [LICENSE](LICENSE). Kurz ge
 - ✅ SaberDeck kostenlos nutzen (auch beim Streamen oder Aufnehmen, mit oder ohne Monetarisierung).
 - ✅ Den Code ändern und die geänderte Version selbst lokal nutzen.
 - ❌ SaberDeck oder eine geänderte Version nicht veröffentlichen, neu hochladen oder weitergeben – verbreitet wird nur
-  über das offizielle Repository.
+  über das offizielle Repository und seine BeatMods-Seite (Installer wie BSManager dürfen es von dort installieren).
 - 💡 Ideen und Verbesserungen gerne als Issue oder Pull Request; was in ein Update kommt, wird im offiziellen Projekt entschieden.
 - ❌ Kein Verkauf und keine kommerzielle Nutzung der Mod selbst.
 
