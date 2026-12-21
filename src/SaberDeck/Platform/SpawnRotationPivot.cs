@@ -11,6 +11,7 @@ namespace SaberDeck.Platform
     internal sealed class SpawnRotationPivot : MonoBehaviour
     {
         private EnvironmentSpawnRotation? _source;
+        private FlyingGameHUDRotation? _hudRotation;
 
         public static SpawnRotationPivot? Create(string name, EnvironmentSpawnRotation? source)
         {
@@ -19,15 +20,29 @@ namespace SaberDeck.Platform
             var go = new GameObject(name);
             var pivot = go.AddComponent<SpawnRotationPivot>();
             pivot._source = source;
+            // The game's own HUD follower (also used by BeatSaberPlus for its chat): it turns smoothly and ahead of
+            // the environment, following the beat lines. Only its angle around the vertical axis is read.
+            pivot._hudRotation = Resources.FindObjectsOfTypeAll<FlyingGameHUDRotation>().FirstOrDefault(h => h != null && h.isActiveAndEnabled);
             pivot.Apply();
             return pivot;
         }
 
-        /// <summary>Angle in degrees around the vertical axis. Uses the game's target rotation, so the panel/HUD
-        /// turns at the same moment as the play direction instead of following the game's slow smoothing.</summary>
-        public float Angle => _source == null ? 0f : _source.targetRotation;
+        /// <summary>Angle in degrees around the vertical axis: the game's HUD rotation (smooth, like the score HUD);
+        /// without it the spawn rotation's target angle.</summary>
+        public float Angle
+        {
+            get
+            {
+                if (_hudRotation != null && _hudRotation.isActiveAndEnabled) return _hudRotation.transform.eulerAngles.y;
+                return _source == null ? 0f : _source.targetRotation;
+            }
+        }
 
         private void LateUpdate() => Apply();
+
+        // Applied again right before rendering, after the game's HUD has moved this frame (no one-frame lag).
+        private void OnEnable() => Application.onBeforeRender += Apply;
+        private void OnDisable() => Application.onBeforeRender -= Apply;
 
         private void Apply() => transform.SetPositionAndRotation(Vector3.zero, Quaternion.Euler(0f, Angle, 0f));
 
