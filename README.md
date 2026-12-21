@@ -45,7 +45,8 @@ quick actions and a privacy mode, without taking off the headset.
 - **Streamer.bot** (optional, off by default) – a quick action step can run a Streamer.bot action, and Streamer.bot
   can run your quick actions or switch privacy mode (only if you allow it). See [Streamer.bot](#streamerbot).
 - **Settings** – OBS profiles (e.g. "PC" and "Laptop", each with its own encrypted password), host, port, password,
-  test/connect/disconnect, auto connect (off by default), auto reconnect, language, master switch to turn SaberDeck off.
+  test/connect/disconnect, auto connect (off by default), auto reconnect, language, master switch to turn SaberDeck off,
+  **About** window (version, GitHub and Ko-fi links).
 
 Also: robust connection (timeouts, reconnect 1–30 s, no retry after a wrong password, outdated data marked, actions
 locked while OBS is unreachable). SaberDeck never starts or stops your stream or recording on its own.
