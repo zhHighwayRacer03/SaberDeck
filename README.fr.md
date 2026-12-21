@@ -10,10 +10,7 @@
 **Contrôlez OBS Studio depuis Beat Saber avec vos manettes VR** – scènes, audio, sources, stream et enregistrement,
 actions rapides et mode confidentialité, sans retirer le casque.
 
-> [!WARNING]
-> **Maps 360° / 90° :** dans la version 1.0.0, le panneau de pause et le HUD ne tournent **pas encore** avec la direction de jeu – après un demi-tour, ils peuvent se retrouver derrière toi. Un correctif arrive avec la prochaine mise à jour.
-
-> ⚠️ **1.0.0** – testé dans Beat Saber 1.40.8 avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
+> ⚠️ **1.1.0** – testé dans Beat Saber 1.40.8 avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
 > Streamer.bot, voir [résultats des tests](docs/TESTING.md). Pas encore testé pendant un vrai live public.
 > Utilisation à vos risques.
 
@@ -21,7 +18,7 @@ actions rapides et mode confidentialité, sans retirer le casque.
 
 | | |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Jeu | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – autres versions non testées |
 | OBS | OBS Studio 28+ avec le serveur intégré **obs-websocket 5.x** |
 | Dépendances | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -54,6 +51,17 @@ actions rapides et mode confidentialité, sans retirer le casque.
   chansons (LIVE/REC/confidentialité/OBS, en option FPS/CPU/images ignorées/débit). Déplaçables (icône cadenas),
   optionnellement aussi dans le menu principal ; affichés seulement en pause ou pendant toute la chanson ; visibles dans
   le **casque uniquement** (pas dans la fenêtre bureau, Camera2 ou le stream), dans le stream uniquement, ou les deux.
+- **Nouveau en 1.1 :**
+  - **Niveau du micro** dans le HUD (optionnel) : barre en direct avec crête en dB, entrée au choix, « muet » si coupé.
+  - **Alertes de stream** dans le HUD pendant le direct : images sautées, réseau saturé, reconnexion. Vibration des
+    manettes en option (désactivée par défaut, avec bouton de test).
+  - **Chapitre par chanson** (désactivé par défaut) : un marqueur de chapitre à chaque début de chanson (titre,
+    artiste, mappeur, mode, difficulté, durée) et à la fin (temps joué / durée). Seulement si OBS enregistre en
+    Hybrid MP4/MOV – SaberDeck vérifie d'abord le format et reste désactivé sinon.
+  - **Étapes filtre et média** pour les actions rapides : activer/désactiver un filtre de source, lire/pause/arrêter/
+    relancer une source média, les deux choisis dans une liste.
+  - **Maps 360° / 90° :** le panneau de pause et le HUD tournent en douceur avec la direction de jeu, comme le HUD du
+    jeu (option, activée par défaut).
 - **Streamer.bot** (optionnel, désactivé par défaut) – une étape d'action rapide peut lancer une action Streamer.bot,
   et Streamer.bot peut lancer tes actions rapides ou changer le mode privé (seulement si tu l'autorises).
   Voir [Streamer.bot](#streamerbot).
@@ -77,7 +85,7 @@ locuteurs natifs ([détails](docs/LANGUAGES.md)).
 
 1. Installez les dépendances avec votre gestionnaire de mods (BSManager / ModAssistant) : **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Fermez Beat Saber.
-3. Téléchargez `SaberDeck-1.0.0-bs1.40.8.zip` depuis les [versions](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) et extrayez-le dans votre dossier
+3. Téléchargez `SaberDeck-1.1.0-bs1.40.8.zip` depuis les [versions](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) et extrayez-le dans votre dossier
    Beat Saber 1.40.8 (`SaberDeck.dll` va dans `Plugins`).
 4. Lancez le jeu → menu principal → **Mods** (à gauche) → **SaberDeck**.
 
@@ -216,7 +224,8 @@ tests/SaberDeck.Tests/      lanceur de tests + serveurs obs-websocket et Streame
 
 | Version | Contenu |
 |---|---|
-| 1.0.0 | Première version – tout ce qui est listé dans Fonctionnalités *(actuelle)* |
+| 1.0.0 | Première version – tout ce qui est listé dans Fonctionnalités |
+| 1.1.0 | Niveau du micro et alertes de stream dans le HUD, chapitre par chanson, étapes filtre et média, correctif 360°/90° *(actuelle)* |
 | plus tard | Améliorations et idées via les issues |
 
 ## Soutenir
