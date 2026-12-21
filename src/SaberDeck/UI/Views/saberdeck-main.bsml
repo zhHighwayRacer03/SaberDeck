@@ -380,6 +380,29 @@
     </vertical>
   </bg>
 
+  <!-- About: thanks, version, links (like other mods' About tab) -->
+  <bg id='tabAbout' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5' anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
+    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='2' spacing='0.5' bg='round-rect-panel'
+              child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
+      <text text='~AboutThanks' font-size='4' italics='true' align='Center' pref-height='5' />
+      <text text='~AboutTitle' font-size='7' align='Center' pref-height='8' />
+      <text text='~AboutAuthor' font-size='3.6' align='Center' pref-height='5' />
+      <horizontal pref-height='6' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <clickable-text text='GitHub' font-size='4.2' italics='true' underlined='true' on-click='AboutGitHubClicked' />
+        <clickable-text text='~LblDiscord' font-size='4.2' italics='true' underlined='true' on-click='AboutDiscordClicked' />
+      </horizontal>
+      <horizontal pref-height='6' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <clickable-text text='Twitch' font-size='4.2' italics='true' underlined='true' on-click='AboutTwitchClicked' />
+        <clickable-text text='Ko-fi' font-size='4.2' italics='true' underlined='true' on-click='AboutKofiClicked' />
+        <clickable-text text='Linktree' font-size='4.2' italics='true' underlined='true' on-click='AboutLinktreeClicked' />
+      </horizontal>
+      <text text='~AboutLinkHint' font-size='2.8' align='Center' rich-text='true' pref-height='4' />
+      <text text='~AboutLicense' font-size='3' align='Center' word-wrapping='true' pref-height='7' />
+      <text text='~AboutTranslations' font-size='3' align='Center' word-wrapping='true' pref-height='4' />
+    </vertical>
+  </bg>
+
   <!-- Settings: one setting per row, label left, value/control right (like BeatSaberPlus) -->
   <bg id='tabSettings' anchor-min-x='0.5' anchor-max-x='0.5' anchor-min-y='0.5' anchor-max-y='0.5'
        anchor-pos-y='-10' size-delta-x='124' size-delta-y='54'>
@@ -458,40 +481,13 @@
         </horizontal>
       </scrollable-settings-container>
       <horizontal pref-height='8' spacing='3' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
-        <primary-button id='btnConnect2' text='~LblConnect' on-click='ConnectClicked' pref-width='26' pref-height='8' />
-        <button id='btnDisconnect2' text='~LblDisconnect' on-click='DisconnectClicked' pref-width='26' pref-height='8' />
-        <button id='btnTest2' text='~LblTest' on-click='TestClicked' pref-width='26' pref-height='8' />
-        <button id='btnAbout' text='~LblAbout' on-click='AboutClicked' pref-width='26' pref-height='8' />
+        <primary-button id='btnConnect2' text='~LblConnect' on-click='ConnectClicked' pref-width='30' pref-height='8' />
+        <button id='btnDisconnect2' text='~LblDisconnect' on-click='DisconnectClicked' pref-width='30' pref-height='8' />
+        <button id='btnTest2' text='~LblTest' on-click='TestClicked' pref-width='30' pref-height='8' />
       </horizontal>
       <text text='~SettingsMessage' font-size='3.2' rich-text='true' align='Center' pref-height='4' word-wrapping='true' />
     </vertical>
   </bg>
-  <!-- About SaberDeck -->
-  <modal id='aboutModal' show-event='about-show' hide-event='about-hide' size-delta-x='90' size-delta-y='74' move-to-center='true' click-off-closes='true'>
-    <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
-              horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='3' spacing='1'
-              child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
-      <text text='SaberDeck' font-size='8' align='Center' pref-height='9' />
-      <text text='~AboutVersion' font-size='5' italics='true' align='Center' pref-height='6' />
-      <text text='~AboutDescription' font-size='3.4' align='Center' word-wrapping='true' pref-height='5' />
-      <text text='~AboutAuthor' font-size='3.4' align='Center' rich-text='true' pref-height='5' />
-      <horizontal pref-height='6' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
-        <clickable-text text='GitHub' font-size='4' italics='true' underlined='true' on-click='AboutGitHubClicked' />
-        <clickable-text text='~LblDiscord' font-size='4' italics='true' underlined='true' on-click='AboutDiscordClicked' />
-      </horizontal>
-      <horizontal pref-height='6' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
-        <clickable-text text='Twitch' font-size='4' italics='true' underlined='true' on-click='AboutTwitchClicked' />
-        <clickable-text text='Ko-fi' font-size='4' italics='true' underlined='true' on-click='AboutKofiClicked' />
-        <clickable-text text='Linktree' font-size='4' italics='true' underlined='true' on-click='AboutLinktreeClicked' />
-      </horizontal>
-      <text text='~AboutLinkHint' font-size='2.8' align='Center' rich-text='true' word-wrapping='true' pref-height='4' />
-      <text text='~AboutLicense' font-size='3' align='Center' word-wrapping='true' pref-height='8' />
-      <text text='~AboutTranslations' font-size='3' align='Center' word-wrapping='true' pref-height='5' />
-      <horizontal pref-height='8' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
-        <button id='btnAboutClose' text='~LblClose' on-click='AboutClose' pref-width='30' pref-height='7' />
-      </horizontal>
-    </vertical>
-  </modal>
   <!-- Picker: all Streamer.bot actions as a list -->
   <modal id='sbPickModal' show-event='sbpick-show' hide-event='sbpick-hide' size-delta-x='100' size-delta-y='62' move-to-center='true' click-off-closes='true'>
     <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'

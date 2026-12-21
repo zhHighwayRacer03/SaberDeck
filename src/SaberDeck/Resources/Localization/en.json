@@ -378,9 +378,6 @@
   "actions.done_sb": "\"{0}\" done - accepted by Streamer.bot.",
   "actions.done_mixed": "\"{0}\" done - confirmed by OBS, accepted by Streamer.bot.",
   "sb.retrying": "- retrying...",
-  "about.button": "About",
-  "about.close": "Close",
-  "about.version": "Version {0}",
   "about.author": "by {0}",
   "about.link_hint": "Links open in the browser on your desktop.",
   "about.opened": "Opened in the browser on your desktop.",
@@ -388,6 +385,7 @@
   "about.license": "SaberDeck License: free to use and to change locally – no re-uploading, no sale.",
   "about.translations": "The fr/es/ja/ko translations were created with AI.",
   "about.thanks": "Thank you for using SaberDeck!",
-  "about.discord": "Discord (support)",
-  "about.where_settings": "All settings: main menu → Mods → SaberDeck."
+  "about.discord": "Discord (support & community)",
+  "about.where_settings": "All settings: main menu → Mods → SaberDeck.",
+  "tab.about": "About"
 }

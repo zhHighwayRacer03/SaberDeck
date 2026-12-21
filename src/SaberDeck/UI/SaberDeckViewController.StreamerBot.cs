@@ -30,6 +30,7 @@ namespace SaberDeck.UI
             _sb.Client.StateChanged += OnBackgroundChange;
             _sb.Client.ActionsChanged += OnBackgroundChange;
             _sb.LogChanged += OnBackgroundChange;
+            NotifyPropertyChanged(nameof(ModEnabled)); // may have been switched in Mod Settings
         }
 
         private void OnDeactivateStreamerBot()

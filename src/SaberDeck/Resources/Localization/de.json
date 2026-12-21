@@ -248,7 +248,7 @@
   "settings.mod_off": "SaberDeck ist ausgeschaltet. Verbindung getrennt - Stream und Aufnahme in OBS laufen weiter.",
   "settings.mod_off_short": "ausgeschaltet",
   "settings.mod_on": "SaberDeck ist eingeschaltet.",
-  "tab.quick": "Schnellaktionen",
+  "tab.quick": "Schnell",
   "quick.empty": "Keine Favoriten",
   "quick.hint": "Markiere Aktionen im Tab Aktionen als Favorit.",
   "actions.confirm_title": "Aktion ausführen?",
@@ -378,9 +378,6 @@
   "actions.done_sb": "\"{0}\" ausgeführt - von Streamer.bot angenommen.",
   "actions.done_mixed": "\"{0}\" ausgeführt - von OBS bestätigt, von Streamer.bot angenommen.",
   "sb.retrying": "- neuer Versuch...",
-  "about.button": "Über",
-  "about.close": "Schliessen",
-  "about.version": "Version {0}",
   "about.author": "von {0}",
   "about.link_hint": "Links öffnen sich im Browser auf deinem Desktop.",
   "about.opened": "Im Browser auf deinem Desktop geöffnet.",
@@ -388,6 +385,7 @@
   "about.license": "SaberDeck License: kostenlos nutzbar und lokal änderbar – kein erneutes Hochladen, kein Verkauf.",
   "about.translations": "Die Übersetzungen fr/es/ja/ko wurden mit KI erstellt.",
   "about.thanks": "Danke, dass du SaberDeck benutzt!",
-  "about.discord": "Discord (Support)",
-  "about.where_settings": "Alle Einstellungen: Hauptmenü → Mods → SaberDeck."
+  "about.discord": "Discord (Support & Community)",
+  "about.where_settings": "Alle Einstellungen: Hauptmenü → Mods → SaberDeck.",
+  "tab.about": "Über"
 }

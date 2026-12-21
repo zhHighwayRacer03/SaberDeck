@@ -378,9 +378,6 @@
   "actions.done_sb": "「{0}」完了 - Streamer.bot が受け付けました。",
   "actions.done_mixed": "「{0}」完了 - OBSで確認済み、Streamer.bot が受け付けました。",
   "sb.retrying": "- 再試行中...",
-  "about.button": "情報",
-  "about.close": "閉じる",
-  "about.version": "バージョン {0}",
   "about.author": "作成: {0}",
   "about.link_hint": "リンクはデスクトップのブラウザーで開きます。",
   "about.opened": "デスクトップのブラウザーで開きました。",
@@ -388,6 +385,7 @@
   "about.license": "SaberDeck License: 無料で使用・ローカルで変更可能 – 再アップロード禁止、販売禁止。",
   "about.translations": "fr/es/ja/ko の翻訳は AI で作成されました。",
   "about.thanks": "SaberDeck を使ってくれてありがとう！",
-  "about.discord": "Discord（サポート）",
-  "about.where_settings": "すべての設定: メインメニュー → Mods → SaberDeck。"
+  "about.discord": "Discord（サポート＆コミュニティ）",
+  "about.where_settings": "すべての設定: メインメニュー → Mods → SaberDeck。",
+  "tab.about": "情報"
 }

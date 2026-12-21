@@ -6,26 +6,26 @@ using UnityEngine;
 
 namespace SaberDeck.UI
 {
-    /// <summary>Two rows of tabs. Each row is a text segmented control; selecting a tab in one row clears the other
+    /// <summary>Two rows of tabs (6 short ones on top, 5 longer ones below). Each row is a text segmented control; selecting a tab in one row clears the other
     /// row and shows exactly one content panel.</summary>
     internal sealed partial class SaberDeckViewController
     {
         [UIComponent("tabRow1")] private TextSegmentedControl? _tabRow1 = null;
         [UIComponent("tabRow2")] private TextSegmentedControl? _tabRow2 = null;
 
-        private const int Row1Count = 5;
+        private const int Row1Count = 6;
         private int _currentTab;
 
         private GameObject?[] TabPanels => new[]
         {
-            _tabDashboard, _tabQuick, _tabScenes, _tabAudio, _tabSources,
-            _tabOutputs, _tabActions, _tabAutomation, _tabDisplay, _tabSettings,
+            _tabDashboard, _tabQuick, _tabScenes, _tabAudio, _tabSources, _tabOutputs,
+            _tabActions, _tabAutomation, _tabDisplay, _tabSettings, _tabAbout,
         };
 
         private string[] TabTitles => new[]
         {
-            TabDashboard, TabQuick, TabScenes, TabAudio, TabSources,
-            TabOutputs, TabActions, TabAutomation, TabDisplay, TabSettings,
+            TabDashboard, TabQuick, TabScenes, TabAudio, TabSources, TabOutputs,
+            TabActions, TabAutomation, TabDisplay, TabSettings, TabAbout,
         };
 
         [UIValue("TabRow1Names")] private List<object> TabRow1Names => new List<object>(TabTitles.Take(Row1Count));

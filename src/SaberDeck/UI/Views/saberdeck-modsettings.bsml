@@ -1,4 +1,5 @@
 <vertical child-control-height='false' child-align='UpperCenter' spacing='1'>
+  <toggle-setting text='~LblModEnabled' value='ModEnabled' apply-on-change='true' hover-hint='~HintModEnabled' />
   <text text='~Thanks' font-size='4.5' italics='true' align='Center' />
   <text text='~Title' font-size='7' align='Center' />
   <text text='~Author' font-size='4' align='Center' />

@@ -378,9 +378,6 @@
   "actions.done_sb": "\"{0}\" 실행됨 - Streamer.bot이 수락했습니다.",
   "actions.done_mixed": "\"{0}\" 실행됨 - OBS가 확인하고 Streamer.bot이 수락했습니다.",
   "sb.retrying": "- 다시 시도 중...",
-  "about.button": "정보",
-  "about.close": "닫기",
-  "about.version": "버전 {0}",
   "about.author": "제작: {0}",
   "about.link_hint": "링크는 데스크톱 브라우저에서 열립니다.",
   "about.opened": "데스크톱 브라우저에서 열었습니다.",
@@ -388,6 +385,7 @@
   "about.license": "SaberDeck License: 무료로 사용·로컬 수정 가능 – 재업로드 금지, 판매 금지.",
   "about.translations": "fr/es/ja/ko 번역은 AI로 만들었습니다.",
   "about.thanks": "SaberDeck을 사용해 주셔서 감사합니다!",
-  "about.discord": "Discord(지원)",
-  "about.where_settings": "모든 설정: 메인 메뉴 → Mods → SaberDeck."
+  "about.discord": "Discord(지원 & 커뮤니티)",
+  "about.where_settings": "모든 설정: 메인 메뉴 → Mods → SaberDeck.",
+  "tab.about": "정보"
 }

@@ -73,6 +73,15 @@ namespace SaberDeck.Core.Localization
             return "[" + key + "]";
         }
 
+        /// <summary>Text in a given language (e.g. the game language), regardless of the SaberDeck UI language;
+        /// falls back to English.</summary>
+        public string GetIn(string? code, string key)
+        {
+            var lang = SupportedLanguages.IsSupported(code) ? code! : SupportedLanguages.Fallback;
+            if (_tables.TryGetValue(lang, out var table) && table.TryGetValue(key, out var text)) return text;
+            return Get(key);
+        }
+
         public string Format(string key, params object[] args)
         {
             var pattern = Get(key);
