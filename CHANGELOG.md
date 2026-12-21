@@ -21,6 +21,10 @@ All notable changes to SaberDeck are documented here. Versions follow [Semantic 
 ### Fixes
 - REC/LIVE timer in the HUD and panel disappears right after stopping, even while OBS still finishes the file.
 
+### Game versions
+- Two downloads: `bs1.40.0-to-1.40.8` (Beat Saber 1.40.x) and `bs1.42.0-to-1.42.3` (Beat Saber 1.42.x, built against
+  BSML 1.14 / SiraUtil 3.3). Tested in 1.40.0, 1.40.8 and 1.42.3.
+
 ### Notes
 - Config version 6 (older configs are migrated automatically; new options start off or safe).
 - See [docs/TESTING.md](docs/TESTING.md) for what was tested in game.

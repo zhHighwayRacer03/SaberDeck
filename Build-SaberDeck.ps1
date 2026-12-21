@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-    Builds, tests, installs and packages SaberDeck (Beat Saber 1.40.8 mod).
+    Builds, tests, installs and packages SaberDeck (Beat Saber 1.40.x / 1.42.x mod).
 
 .DESCRIPTION
     Works with Windows PowerShell 5.1 and PowerShell 7. Requires the .NET SDK (6.0 or newer; 8.0 recommended).
     No NuGet packages are downloaded: all references come from your local Beat Saber installation.
 
 .PARAMETER BeatSaberDir
-    Beat Saber 1.40.8 folder (contains "Beat Saber.exe"). Defaults to $env:BEAT_SABER_DIR.
+    Beat Saber 1.40.x or 1.42.x folder (contains "Beat Saber.exe"). The build follows its game version. Defaults to $env:BEAT_SABER_DIR.
 
 .PARAMETER Configuration
     Debug or Release (default Release).
@@ -17,7 +17,7 @@
     is backed up to <BeatSaberDir>\UserData\SaberDeck\Backups first. No other files are touched.
 
 .PARAMETER Package
-    Creates artifacts\SaberDeck-<version>-bs1.40.8.zip with the correct Plugins\ layout.
+    Creates artifacts\SaberDeck-<version>-bs1.40.0-to-1.40.8.zip or ...-bs1.42.0-to-1.42.3.zip with the correct Plugins\ layout.
 
 .PARAMETER SkipTests
     Skips the unit/mock tests.
@@ -44,7 +44,7 @@ function Fail([string]$Text) { Write-Host "ERROR: $Text" -ForegroundColor Red; e
 $RepoRoot = $PSScriptRoot
 $Project = Join-Path $RepoRoot 'src\SaberDeck\SaberDeck.csproj'
 $TestProject = Join-Path $RepoRoot 'tests\SaberDeck.Tests\SaberDeck.Tests.csproj'
-$TargetGameVersion = '1.40.8'
+$TargetGameVersion = '1.40.0-to-1.40.8'   # set from BeatSaberVersion.txt below
 
 # ---------- validation ----------
 Write-Step 'Checking prerequisites'
@@ -67,11 +67,10 @@ foreach ($rel in $required) {
 $versionFile = Join-Path $BeatSaberDir 'BeatSaberVersion.txt'
 if (Test-Path -LiteralPath $versionFile) {
     $gameVersion = (Get-Content -LiteralPath $versionFile -Raw).Trim()
-    if (-not $gameVersion.StartsWith($TargetGameVersion)) {
-        Write-Warning "Game version is '$gameVersion', SaberDeck targets $TargetGameVersion. Other versions are untested."
-    } else {
-        Write-Host "    Beat Saber $gameVersion"
-    }
+    if ($gameVersion.StartsWith('1.42.')) { $TargetGameVersion = '1.42.0-to-1.42.3' }
+    elseif ($gameVersion.StartsWith('1.40.')) { $TargetGameVersion = '1.40.0-to-1.40.8' }
+    else { Write-Warning "Game version is '$gameVersion'. SaberDeck supports 1.40.x and 1.42.x; other versions are untested." }
+    Write-Host "    Beat Saber $gameVersion (package: bs$TargetGameVersion)"
 }
 
 $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue

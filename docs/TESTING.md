@@ -3,10 +3,11 @@
 Status of **1.1.0**: all automated tests pass. The 1.0.0 checklist (A–I) was passed in game; the 1.1 additions (K)
 were tested in game on one PC with OBS 33.0.3, offline with test recordings. Not yet tested: a real public live
 stream (J) and the stream warnings during a real stream.
+Game versions: 1.40.8 fully; 1.40.0 and 1.42.3 with the short check L (1.40.1–1.40.7 and 1.42.0–1.42.2 not tested).
 
 ## Test setup
 
-Windows, Beat Saber 1.40.8_7379 (BSManager), OBS Studio 33.0.3 / obs-websocket 5.7.6 on the same PC and on a second
+Windows, Beat Saber 1.40.8_7379 (BSManager; also 1.40.0_2229 and 1.42.3_15380 for check L), OBS Studio 33.0.3 / obs-websocket 5.7.6 on the same PC and on a second
 PC in the LAN, Streamer.bot with WebSocket server (with and without password).
 
 ## Automated tests
@@ -80,6 +81,17 @@ Work offline with a **test recording**; a real stream only deliberately (J).
 | K35 | 360° / 90° | Pause panel and HUD turn with the play direction, smoothly like the game's HUD | ✅ |
 | K36 | Regression | 1.0 functions still work; REC disappears after stopping a recording | ✅ |
 
+### Other game versions
+
+1.40.x uses one build (1.40.0 and 1.40.8 have the same BSML 1.12.5 / SiraUtil 3.2.1, and SaberDeck's references to the
+game are identical in both). 1.42.x has its own build (BSML 1.14.1, SiraUtil 3.3.1, BSIPA 4.3.8). Both builds pass all
+automated tests.
+
+| # | Version | Test | Result |
+|---|---|---|---|
+| L37 | 1.40.0 | Menu and tabs, connect, scene switch, quick action, song with 360° map (panel/HUD), chapters, Mod Settings | ✅ |
+| L38 | 1.42.3 | Same as L37, with attention to lists, pickers and popups (BSML 1.14) | ✅ |
+
 ## Known limitations
 
 - Not yet tested during a real public live stream.
@@ -87,4 +99,4 @@ Work offline with a **test recording**; a real stream only deliberately (J).
 - Chapters need OBS 30.2+ recording in Hybrid MP4 (or Hybrid MOV); other formats have no chapters.
 - Recording pause only works if OBS records with its own encoder; with "Same as stream" OBS cannot pause –
   SaberDeck detects and explains this.
-- Only Beat Saber 1.40.8 is tested; other versions may not work.
+- Tested game versions: 1.40.8 (full), 1.40.0 and 1.42.3 (check L). Other versions may not work.
