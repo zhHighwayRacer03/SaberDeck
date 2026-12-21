@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions, help & community (Discord)
+    url: https://discord.gg/SN7ZnYY952
+    about: Setup help, questions and chat – the fastest way to get an answer.
+  - name: 📖 Guide (README)
+    url: https://github.com/zhHighwayRacer03/SaberDeck#readme
+    about: Installation, OBS setup, configuration and troubleshooting.

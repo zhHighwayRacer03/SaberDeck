@@ -1,0 +1,59 @@
+name: 💡 Feature request
+description: An idea or wish for SaberDeck.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the idea! English or German is fine.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - OBS control (scenes, audio, sources, outputs)
+        - Quick actions
+        - Privacy mode
+        - Pause panel / HUD
+        - Recording / chapters
+        - Automations
+        - Streamer.bot
+        - Languages / texts
+        - Support for another Beat Saber version
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation, e.g. "While streaming I want to …"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could SaberDeck help? Sketches or screenshots are welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: How do you solve it today, or which other mod / tool does something similar?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched the existing issues and did not find this idea.
+          required: true

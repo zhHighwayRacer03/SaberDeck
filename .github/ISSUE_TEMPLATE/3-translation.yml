@@ -1,0 +1,50 @@
+name: 🌐 Translation
+description: Wrong, unclear or missing text in Français, Español, 日本語, 한국어, Deutsch or English.
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The French, Spanish, Japanese and Korean texts were created with AI and have not yet been reviewed by native
+        speakers – corrections are very welcome! OBS scene and source names are never translated.
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Français
+        - Español
+        - 日本語
+        - 한국어
+        - Deutsch
+        - English
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - In the mod (menu, panel, HUD, messages)
+        - README / guide on GitHub
+        - Release notes
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Copy the text or add a screenshot.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested text
+    validations:
+      required: true

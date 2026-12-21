@@ -1,0 +1,150 @@
+name: 🐞 Bug report
+description: Something in SaberDeck does not work as expected.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or German is fine.
+        ⚠️ **Never post passwords, stream keys or tokens** – not in the text, not in screenshots, not in logs.
+
+  - type: dropdown
+    id: saberdeck-version
+    attributes:
+      label: SaberDeck version
+      options:
+        - "1.1.0"
+        - "1.0.0"
+        - Other / self-built
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game-version
+    attributes:
+      label: Beat Saber version
+      options:
+        - "1.40.8"
+        - "1.40.0 – 1.40.7"
+        - "1.42.0 – 1.42.3"
+        - Other (please write it in the description)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Where does the problem happen? (several possible)
+      multiple: true
+      options:
+        - Connection to OBS
+        - Scenes / Studio Mode
+        - Audio
+        - Sources
+        - Outputs (stream, recording, replay buffer, virtual camera)
+        - Quick actions
+        - Privacy mode
+        - Pause panel / HUD
+        - Mic level / stream warnings / vibration
+        - Chapters per song
+        - 360° / 90° maps
+        - Automations
+        - Streamer.bot
+        - Languages / texts
+        - Mod Settings / About
+        - Installation / game does not start
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem. Screenshots or a short video help a lot.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open SaberDeck → Quick actions
+        2. Run action "…"
+        3. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: obs-version
+    attributes:
+      label: OBS version
+      placeholder: "e.g. 33.0.3 (Help → About)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: obs-setup
+    attributes:
+      label: Where does OBS run?
+      options:
+        - Same PC as Beat Saber
+        - Another PC in my home network (LAN)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: streamerbot
+    attributes:
+      label: Streamer.bot connected?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game-language
+    attributes:
+      label: Game language
+      options:
+        - English
+        - Deutsch
+        - Français
+        - Español
+        - 日本語
+        - 한국어
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: |
+        Beat Saber folder → `Logs\SaberDeck\` (newest file), or `Logs\_latest.log` if SaberDeck does not load.
+        SaberDeck removes passwords from its own logs – still check before posting.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched the existing issues and did not find this problem.
+          required: true
+        - label: My post contains no passwords, stream keys or tokens.
+          required: true
