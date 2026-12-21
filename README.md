@@ -10,17 +10,14 @@
 **Control OBS Studio from inside Beat Saber with your VR controllers** – scenes, audio, sources, stream and recording,
 quick actions and a privacy mode, without taking off the headset.
 
-> [!WARNING]
-> **360° / 90° maps:** In version 1.0.0 the pause panel and the HUD do **not** turn with the play direction yet – after turning around they can end up behind you. A fix is coming with the next update.
-
-> ⚠️ **1.0.0** – tested in Beat Saber 1.40.8 with OBS 33.0.3 (one PC, and OBS on a second PC in the LAN) and
+> ⚠️ **1.1.0** – tested in Beat Saber 1.40.8 with OBS 33.0.3 (one PC, and OBS on a second PC in the LAN) and
 > Streamer.bot, see [test results](docs/TESTING.md). Not yet tested during a real public live stream. Use at your own risk.
 
 **Download:** [latest release](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Game | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – other versions untested |
 | OBS | OBS Studio 28+ with the built-in **obs-websocket 5.x** server |
 | Requires | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -50,6 +47,17 @@ quick actions and a privacy mode, without taking off the headset.
   (LIVE/REC/PRIVACY/OBS, optional FPS/CPU/skipped frames/bitrate). Both movable (lock icon), optionally also in the
   main menu; shown only when paused or the whole song; visible in the **headset only** (not in the desktop window,
   Camera2 or the stream), in the stream only, or both.
+- **New in 1.1:**
+  - **Mic level** in the HUD (optional): live bar with peak in dB, input selectable, "muted" when muted.
+  - **Stream warnings** in the HUD while live: skipped frames, network congestion, reconnecting. Optional controller
+    vibration (off by default, with a test button).
+  - **Chapter per song** (off by default): a chapter marker at every song start (song, artist, mapper, mode,
+    difficulty, length) and at the end (played time / length). Only if OBS records in Hybrid MP4/MOV – SaberDeck checks
+    the format first and stays off otherwise.
+  - **Filter and media steps** for quick actions: turn a source filter on/off, play/pause/stop/restart a media source,
+    both picked from a list.
+  - **360° / 90° maps:** pause panel and HUD turn smoothly with the play direction, like the game's own HUD
+    (option, on by default).
 - **Streamer.bot** (optional, off by default) – a quick action step can run a Streamer.bot action, and Streamer.bot
   can run your quick actions or switch privacy mode (only if you allow it). See [Streamer.bot](#streamerbot).
 - **Settings** – OBS profiles (e.g. "PC" and "Laptop", each with its own encrypted password), host, port, password,
@@ -70,7 +78,7 @@ game language. The fr/es/ja/ko translations were created with AI and have not ye
 
 1. Install the dependencies with your mod manager (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Close Beat Saber.
-3. Download `SaberDeck-1.0.0-bs1.40.8.zip` from the [releases](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) and extract it into your Beat Saber 1.40.8
+3. Download `SaberDeck-1.1.0-bs1.40.8.zip` from the [releases](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) and extract it into your Beat Saber 1.40.8
    folder (`SaberDeck.dll` goes into `Plugins`).
 4. Start the game → main menu → **Mods** (left) → **SaberDeck**.
 
@@ -204,7 +212,8 @@ tests/SaberDeck.Tests/      test runner + simulated obs-websocket and Streamer.b
 
 | Version | Content |
 |---|---|
-| 1.0.0 | First release – everything listed under Features *(current)* |
+| 1.0.0 | First release – everything listed under Features |
+| 1.1.0 | Mic level and stream warnings in the HUD, chapter per song, filter and media steps, 360°/90° fix *(current)* |
 | later | Improvements and ideas via issues |
 
 ## Support
