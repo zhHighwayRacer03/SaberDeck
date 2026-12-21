@@ -467,7 +467,7 @@
     </vertical>
   </bg>
   <!-- About SaberDeck -->
-  <modal id='aboutModal' show-event='about-show' hide-event='about-hide' size-delta-x='90' size-delta-y='66' move-to-center='true' click-off-closes='true'>
+  <modal id='aboutModal' show-event='about-show' hide-event='about-hide' size-delta-x='90' size-delta-y='74' move-to-center='true' click-off-closes='true'>
     <vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
               horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='3' spacing='1'
               child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
@@ -477,7 +477,12 @@
       <text text='~AboutAuthor' font-size='3.4' align='Center' rich-text='true' pref-height='5' />
       <horizontal pref-height='6' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
         <clickable-text text='GitHub' font-size='4' italics='true' underlined='true' on-click='AboutGitHubClicked' />
+        <clickable-text text='~LblDiscord' font-size='4' italics='true' underlined='true' on-click='AboutDiscordClicked' />
+      </horizontal>
+      <horizontal pref-height='6' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
+        <clickable-text text='Twitch' font-size='4' italics='true' underlined='true' on-click='AboutTwitchClicked' />
         <clickable-text text='Ko-fi' font-size='4' italics='true' underlined='true' on-click='AboutKofiClicked' />
+        <clickable-text text='Linktree' font-size='4' italics='true' underlined='true' on-click='AboutLinktreeClicked' />
       </horizontal>
       <text text='~AboutLinkHint' font-size='2.8' align='Center' rich-text='true' word-wrapping='true' pref-height='4' />
       <text text='~AboutLicense' font-size='3' align='Center' word-wrapping='true' pref-height='8' />

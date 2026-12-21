@@ -1,0 +1,18 @@
+<vertical child-control-height='false' child-align='UpperCenter' spacing='1'>
+  <text text='~Thanks' font-size='4.5' italics='true' align='Center' />
+  <text text='~Title' font-size='7' align='Center' />
+  <text text='~Author' font-size='4' align='Center' />
+  <horizontal spacing='5' child-align='MiddleCenter'>
+    <clickable-text text='GitHub' font-size='4.5' italics='true' underlined='true' on-click='OpenGitHub' />
+    <clickable-text text='~DiscordLabel' font-size='4.5' italics='true' underlined='true' on-click='OpenDiscord' />
+  </horizontal>
+  <horizontal spacing='5' child-align='MiddleCenter'>
+    <clickable-text text='Twitch' font-size='4.5' italics='true' underlined='true' on-click='OpenTwitch' />
+    <clickable-text text='Ko-fi' font-size='4.5' italics='true' underlined='true' on-click='OpenKofi' />
+    <clickable-text text='Linktree' font-size='4.5' italics='true' underlined='true' on-click='OpenLinktree' />
+  </horizontal>
+  <text text='~LinkHint' font-size='3' align='Center' rich-text='true' />
+  <text text='~WhereSettings' font-size='3.5' align='Center' word-wrapping='true' />
+  <text text='~License' font-size='3' align='Center' word-wrapping='true' />
+  <text text='~Translations' font-size='3' align='Center' word-wrapping='true' />
+</vertical>

@@ -386,5 +386,8 @@
   "about.opened": "デスクトップのブラウザーで開きました。",
   "about.open_failed": "リンクを開けませんでした。",
   "about.license": "SaberDeck License: 無料で使用・ローカルで変更可能 – 再アップロード禁止、販売禁止。",
-  "about.translations": "fr/es/ja/ko の翻訳は AI で作成されました。"
+  "about.translations": "fr/es/ja/ko の翻訳は AI で作成されました。",
+  "about.thanks": "SaberDeck を使ってくれてありがとう！",
+  "about.discord": "Discord（サポート）",
+  "about.where_settings": "すべての設定: メインメニュー → Mods → SaberDeck。"
 }

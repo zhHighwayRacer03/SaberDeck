@@ -386,5 +386,8 @@
   "about.opened": "Opened in the browser on your desktop.",
   "about.open_failed": "The link could not be opened.",
   "about.license": "SaberDeck License: free to use and to change locally – no re-uploading, no sale.",
-  "about.translations": "The fr/es/ja/ko translations were created with AI."
+  "about.translations": "The fr/es/ja/ko translations were created with AI.",
+  "about.thanks": "Thank you for using SaberDeck!",
+  "about.discord": "Discord (support)",
+  "about.where_settings": "All settings: main menu → Mods → SaberDeck."
 }

@@ -386,5 +386,8 @@
   "about.opened": "Abierto en el navegador de tu escritorio.",
   "about.open_failed": "No se pudo abrir el enlace.",
   "about.license": "SaberDeck License: uso y cambios locales gratis – sin volver a publicar, sin venta.",
-  "about.translations": "Las traducciones fr/es/ja/ko se crearon con IA."
+  "about.translations": "Las traducciones fr/es/ja/ko se crearon con IA.",
+  "about.thanks": "¡Gracias por usar SaberDeck!",
+  "about.discord": "Discord (soporte)",
+  "about.where_settings": "Todos los ajustes: menú principal → Mods → SaberDeck."
 }
