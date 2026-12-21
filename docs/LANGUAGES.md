@@ -1,6 +1,6 @@
 # Languages
 
-SaberDeck supports **exactly the languages that Beat Saber 1.40.8 itself offers** – no more.
+SaberDeck supports **exactly the languages that Beat Saber itself offers** – no more.
 
 ## How the list was determined
 
@@ -12,6 +12,9 @@ From the local game files of Beat Saber `1.40.8_7379` (BSManager instance):
 | Game asset `LocalizationMain` (Polyglot `Localization` ScriptableObject, exported with AssetRipper) | `supportedLanguages: [0, 1, 2, 3, 16, 19]` |
 | Mapping of those indices to the enum | English, French, Spanish, German, Japanese, Korean |
 | `Localization.csv` (game strings) | the same six columns are filled (≈775 of 782 keys); Simplified Chinese only partially (260 keys) and not in `supportedLanguages` |
+
+For Beat Saber 1.42.3 the language list in `BGLib.Polyglot.dll` is the same (the enum is renamed to
+`LocalizationLanguage`); the game asset `LocalizationMain` was not exported again for that version.
 
 **Supported:** `en` English · `fr` Français · `es` Español · `de` Deutsch · `ja` 日本語 · `ko` 한국어
 
