@@ -377,5 +377,14 @@
   "sb.action_disabled": "désactivée",
   "actions.done_sb": "\"{0}\" exécutée - acceptée par Streamer.bot.",
   "actions.done_mixed": "\"{0}\" exécutée - confirmée par OBS, acceptée par Streamer.bot.",
-  "sb.retrying": "- nouvel essai..."
+  "sb.retrying": "- nouvel essai...",
+  "about.button": "À propos",
+  "about.close": "Fermer",
+  "about.version": "Version {0}",
+  "about.author": "par {0}",
+  "about.link_hint": "Les liens s'ouvrent dans le navigateur de ton bureau.",
+  "about.opened": "Ouvert dans le navigateur de ton bureau.",
+  "about.open_failed": "Le lien n'a pas pu être ouvert.",
+  "about.license": "SaberDeck License : utilisation et modification locale gratuites – pas de republication, pas de vente.",
+  "about.translations": "Les traductions fr/es/ja/ko ont été créées avec l'IA."
 }

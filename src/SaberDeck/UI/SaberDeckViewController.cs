@@ -156,6 +156,7 @@ namespace SaberDeck.UI
                 ApplyLanguageObsTabs();
                 ApplyLanguageActions();
                 ApplyLanguageStreamerBot();
+                ApplyLanguageAbout();
                 if (_lstLanguage != null)
                 {
                     SetSettingLabel(_lstLanguage.gameObject, LblLanguage);
