@@ -1,19 +1,21 @@
-<vertical child-control-height='false' child-align='UpperCenter' spacing='1'>
+<vertical anchor-min-x='0' anchor-max-x='1' anchor-min-y='0' anchor-max-y='1' size-delta-x='0' size-delta-y='0'
+          horizontal-fit='Unconstrained' vertical-fit='Unconstrained' spacing='0.8' pad-left='4' pad-right='4' pad-top='2'
+          child-control-height='true' child-expand-height='false' child-control-width='true' child-expand-width='true' child-align='UpperCenter'>
   <toggle-setting text='~LblModEnabled' value='ModEnabled' apply-on-change='true' hover-hint='~HintModEnabled' />
-  <text text='~Thanks' font-size='4.5' italics='true' align='Center' />
-  <text text='~Title' font-size='7' align='Center' />
-  <text text='~Author' font-size='4' align='Center' />
-  <horizontal spacing='5' child-align='MiddleCenter'>
+  <text text='~Thanks' font-size='4.5' italics='true' align='Center' pref-height='6' />
+  <text text='~Title' font-size='7' align='Center' pref-height='9' />
+  <text text='~Author' font-size='4' align='Center' pref-height='5' />
+  <horizontal pref-height='7' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
     <clickable-text text='GitHub' font-size='4.5' italics='true' underlined='true' on-click='OpenGitHub' />
     <clickable-text text='~DiscordLabel' font-size='4.5' italics='true' underlined='true' on-click='OpenDiscord' />
   </horizontal>
-  <horizontal spacing='5' child-align='MiddleCenter'>
+  <horizontal pref-height='7' spacing='6' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
     <clickable-text text='Twitch' font-size='4.5' italics='true' underlined='true' on-click='OpenTwitch' />
     <clickable-text text='Ko-fi' font-size='4.5' italics='true' underlined='true' on-click='OpenKofi' />
     <clickable-text text='Linktree' font-size='4.5' italics='true' underlined='true' on-click='OpenLinktree' />
   </horizontal>
-  <text text='~LinkHint' font-size='3' align='Center' rich-text='true' />
-  <text text='~WhereSettings' font-size='3.5' align='Center' word-wrapping='true' />
-  <text text='~License' font-size='3' align='Center' word-wrapping='true' />
-  <text text='~Translations' font-size='3' align='Center' word-wrapping='true' />
+  <text text='~LinkHint' font-size='3' align='Center' rich-text='true' pref-height='4' />
+  <text text='~WhereSettings' font-size='3.5' align='Center' word-wrapping='true' pref-height='5' />
+  <text text='~License' font-size='3' align='Center' word-wrapping='true' pref-height='7' />
+  <text text='~Translations' font-size='3' align='Center' word-wrapping='true' pref-height='4' />
 </vertical>
