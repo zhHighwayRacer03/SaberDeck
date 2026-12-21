@@ -5,12 +5,12 @@
 
 # SaberDeck
 
-[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.8-blue)](#)
+[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.x%20%7C%201.42.x-blue)](#)
 
 **Contrôlez OBS Studio depuis Beat Saber avec vos manettes VR** – scènes, audio, sources, stream et enregistrement,
 actions rapides et mode confidentialité, sans retirer le casque.
 
-> ⚠️ **1.1.0** – testé dans Beat Saber 1.40.8 avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
+> ⚠️ **1.1.0** – testé dans Beat Saber 1.40.8 (aussi 1.40.0 et 1.42.3) avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
 > Streamer.bot, voir [résultats des tests](docs/TESTING.md). Pas encore testé pendant un vrai live public.
 > Utilisation à vos risques.
 
@@ -19,7 +19,7 @@ actions rapides et mode confidentialité, sans retirer le casque.
 | | |
 |---|---|
 | Version | 1.1.0 |
-| Jeu | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – autres versions non testées |
+| Jeu | Beat Saber **1.40.0 – 1.40.8** et **1.42.0 – 1.42.3** (PC VR, Steam/BSManager) – testé dans 1.40.0, 1.40.8 et 1.42.3, autres versions non testées |
 | OBS | OBS Studio 28+ avec le serveur intégré **obs-websocket 5.x** |
 | Dépendances | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
 | Licence | SaberDeck License (code consultable, non commercial) |
@@ -77,7 +77,7 @@ En plus : connexion robuste (délais d'attente, reconnexion 1–30 s, pas de nou
 données obsolètes signalées, actions bloquées tant qu'OBS est injoignable). SaberDeck ne démarre ni n'arrête jamais
 votre stream ou votre enregistrement de lui-même.
 
-**Langues :** exactement celles de Beat Saber 1.40.8 – English, Deutsch, Français, Español, 日本語, 한국어 – en suivant
+**Langues :** exactement celles de Beat Saber – English, Deutsch, Français, Español, 日本語, 한국어 – en suivant
 la langue du jeu. Les traductions fr/es/ja/ko ont été créées avec une IA et n'ont pas encore été relues par des
 locuteurs natifs ([détails](docs/LANGUAGES.md)).
 
@@ -85,8 +85,8 @@ locuteurs natifs ([détails](docs/LANGUAGES.md)).
 
 1. Installez les dépendances avec votre gestionnaire de mods (BSManager / ModAssistant) : **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Fermez Beat Saber.
-3. Téléchargez `SaberDeck-1.1.0-bs1.40.8.zip` depuis les [versions](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) et extrayez-le dans votre dossier
-   Beat Saber 1.40.8 (`SaberDeck.dll` va dans `Plugins`).
+3. Téléchargez le ZIP de votre version du jeu – `SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` ou `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip` – depuis les [versions](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) et extrayez-le dans votre dossier
+   Beat Saber (`SaberDeck.dll` va dans `Plugins`).
 4. Lancez le jeu → menu principal → **Mods** (à gauche) → **SaberDeck**.
 
 ## Configuration d'OBS
@@ -176,14 +176,14 @@ utilise l'authentification (stocké chiffré comme le mot de passe OBS).
 ## Compiler depuis les sources
 
 Prérequis : Windows, [.NET SDK 8](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.8`),
-Git et un Beat Saber 1.40.8 moddé. Aucun paquet NuGet n'est utilisé ; les références viennent de votre dossier de jeu et
+Git et un Beat Saber 1.40.x ou 1.42.x moddé (le build suit le dossier de jeu indiqué). Aucun paquet NuGet n'est utilisé ; les références viennent de votre dossier de jeu et
 ne sont jamais publiées.
 
 ```powershell
 git clone https://github.com/zhHighwayRacer03/SaberDeck.git
 cd SaberDeck
 .\Build-SaberDeck.ps1 -BeatSaberDir "C:\chemin\vers\Beat Saber" -Install    # compiler, tester, installer (jeu fermé)
-.\Build-SaberDeck.ps1 -BeatSaberDir "C:\chemin\vers\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs1.40.8.zip
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\chemin\vers\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs<versions du jeu>.zip
 ```
 
 `-BeatSaberDir` peut être remplacé par la variable d'environnement `BEAT_SABER_DIR`. `-Install` sauvegarde un
@@ -205,7 +205,7 @@ tests/SaberDeck.Tests/      lanceur de tests + serveurs obs-websocket et Streame
 
 | Problème | À vérifier |
 |---|---|
-| Pas de bouton SaberDeck | `Logs\_latest.log` : BSML et SiraUtil sont-ils chargés ? Le jeu est-il en 1.40.8 ? |
+| Pas de bouton SaberDeck | `Logs\_latest.log` : BSML et SiraUtil sont-ils chargés ? Le jeu est-il en 1.40.x ou 1.42.x, avec le bon ZIP ? |
 | « OBS injoignable » | OBS lancé ? Serveur WebSocket activé ? Hôte/port/profil corrects ? Pare-feu (réseau local uniquement) ? |
 | « Échec de l'authentification » | Mot de passe depuis *Afficher les informations de connexion* ; SaberDeck ne réessaie pas un mauvais mot de passe. |
 | « Le serveur ne répond pas comme obs-websocket 5 » | Mauvais port, ou ancien plugin obs-websocket 4.x. |
