@@ -3,7 +3,7 @@
   "id": "SaberDeck",
   "name": "SaberDeck",
   "author": "zhHighwayRacer03",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Control OBS Studio from inside Beat Saber with your VR controllers (OBS WebSocket 5).",
   "gameVersion": "1.40.8",
   "dependsOn": {

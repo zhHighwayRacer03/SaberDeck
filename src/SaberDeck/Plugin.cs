@@ -12,7 +12,7 @@ namespace SaberDeck
     [Plugin(RuntimeOptions.SingleStartInit)]
     public sealed class Plugin
     {
-        internal const string Version = "1.0.0";
+        internal const string Version = "1.1.0";
 
         [Init]
         public Plugin(IpaLogger logger, Zenjector zenjector)

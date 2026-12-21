@@ -2,6 +2,29 @@
 
 All notable changes to SaberDeck are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] – 2026-12-21
+
+### Features
+- **Mic level in the HUD** (optional, off by default): live bar with peak in dB, input selectable (default: first
+  audio input capture), shows "muted" when muted. Meter data is only requested while the bar is shown.
+- **Stream warnings in the HUD** while live: skipped frames, network congestion, reconnecting – held for 10 s.
+  Optional controller vibration on a new warning (off by default, at most every 15 s, test button).
+- **Chapter per song** (off by default): chapter marker at every song start (song, artist, mapper, game mode,
+  difficulty, length) and at the end of the level (played time / length) – finished, failed, quit or restarted.
+  Only switchable on if OBS (30.2+) records in Hybrid MP4/MOV; SaberDeck checks the format first and stays off otherwise.
+- **Filter step** for quick actions: turn a source filter on, off or toggle, picked from a list, confirmed by OBS.
+- **Media step** for quick actions: play/pause, play, pause, stop or restart a media source (Media Source / VLC Video
+  Source), picked from a list, confirmed by OBS.
+- **360° / 90° maps:** pause panel and HUD turn with the play direction, following the game's own HUD rotation
+  (option "Follow 360°/90° rotation", on by default).
+
+### Fixes
+- REC/LIVE timer in the HUD and panel disappears right after stopping, even while OBS still finishes the file.
+
+### Notes
+- Config version 6 (older configs are migrated automatically; new options start off or safe).
+- See [docs/TESTING.md](docs/TESTING.md) for what was tested in game.
+
 ## [1.0.0] – 2026-12-21
 
 First public release for Beat Saber 1.40.8.

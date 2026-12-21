@@ -1,7 +1,8 @@
 # Testing SaberDeck
 
-Status of **1.0.0**: all automated tests pass, and the full manual checklist (A–I) was passed in game.
-Not yet tested: a real public live stream (J).
+Status of **1.1.0**: all automated tests pass. The 1.0.0 checklist (A–I) was passed in game; the 1.1 additions (K)
+were tested in game on one PC with OBS 33.0.3, offline with test recordings. Not yet tested: a real public live
+stream (J) and the stream warnings during a real stream.
 
 ## Test setup
 
@@ -14,7 +15,7 @@ PC in the LAN, Streamer.bot with WebSocket server (with and without password).
 .\Build-SaberDeck.ps1 -BeatSaberDir "C:\...\Beat Saber"
 ```
 
-builds SaberDeck and runs all **110** automated tests (no game needed). The integration tests run against a
+builds SaberDeck and runs all **123** automated tests (no game needed). The integration tests run against a
 **simulated** obs-websocket 5 server (`MockObsServer.cs`) and a **simulated** Streamer.bot server – not real OBS or
 Streamer.bot.
 
@@ -29,6 +30,7 @@ Streamer.bot.
 | `AutomationTests.cs` | automations: off by default, triggers, test mode, confirmation for stream/recording |
 | `ProfileAndHudTests.cs` | OBS profiles with one password each, HUD and panel settings |
 | `StreamerBotTests.cs` | Streamer.bot connection, password, action step, remote commands and their switches |
+| `MonitorAndStepTests.cs` | 1.1: mic meters, stream warning rules, chapter format check and names, filter and media steps, REC timer after stop |
 
 ## Manual checklist
 
@@ -65,10 +67,24 @@ Work offline with a **test recording**; a real stream only deliberately (J).
 | I27 | Files | Removing `Plugins\SaberDeck.dll` leaves the game working | ✅ |
 | J28 | Live | Short real stream: start/stop via SaberDeck, privacy, HUD visibility in the stream | not tested yet |
 
+### 1.1 additions
+
+| # | Area | Test | Result |
+|---|---|---|---|
+| K29 | Mic level | HUD bar moves with the voice, peak in dB, "muted", input selectable (VR) | ✅ |
+| K30 | Stream warnings | Vibration test button vibrates both controllers | ✅ |
+| K31 | Stream warnings | Warnings during a real stream (frames, congestion, reconnect) | not tested yet (needs a real stream) |
+| K32 | Chapters | MKV: cannot be switched on, explains why; Hybrid MP4: chapters at song start and end (VLC), also in practice mode | ✅ |
+| K33 | Filter step | Filter on/off/toggle from the list, confirmed by OBS | ✅ |
+| K34 | Media step | Play/pause/stop/restart from the list, confirmed by OBS | ✅ |
+| K35 | 360° / 90° | Pause panel and HUD turn with the play direction, smoothly like the game's HUD | ✅ |
+| K36 | Regression | 1.0 functions still work; REC disappears after stopping a recording | ✅ |
+
 ## Known limitations
 
 - Not yet tested during a real public live stream.
-- 360° / 90° maps: the pause panel and HUD do not turn with the play direction yet (fix planned for the next update).
+- Mic level bar: not shown in FPFC (desktop test mode); works in VR.
+- Chapters need OBS 30.2+ recording in Hybrid MP4 (or Hybrid MOV); other formats have no chapters.
 - Recording pause only works if OBS records with its own encoder; with "Same as stream" OBS cannot pause –
   SaberDeck detects and explains this.
 - Only Beat Saber 1.40.8 is tested; other versions may not work.
