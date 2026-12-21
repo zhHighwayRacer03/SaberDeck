@@ -45,7 +45,7 @@
   빠른 액션을 실행하거나 프라이버시 모드를 전환할 수 있습니다(허용한 경우에만). [Streamer.bot](#streamerbot) 참고.
 - **설정** – OBS 프로필(예: "PC", "노트북", 각각 암호화된 비밀번호), 호스트, 포트, 비밀번호, 테스트/연결/해제,
   자동 연결(기본값 꺼짐), 자동 재연결, 언어, SaberDeck 전체 켜기/끄기,
-  **정보** 창(버전, GitHub·Ko-fi 링크).
+  **정보** 창(버전, 링크). Beat Saber 설정 → Mod Settings에도 있습니다.
 
 또한: 안정적인 연결(타임아웃, 1~30초 재연결, 잘못된 비밀번호는 재시도 안 함, 오래된 데이터 표시, OBS에 연결할 수
 없는 동안 동작 잠금). SaberDeck은 방송이나 녹화를 스스로 시작하거나 중지하지 않습니다.
@@ -196,6 +196,9 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket·Streamer
 
 SaberDeck은 무료입니다. 개발을 응원하고 싶다면 Ko-fi에서 자유롭게 후원할 수 있습니다:
 [☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
+
+**도움말 및 연락처:** 질문, 버그, 아이디어는 Discord(SaberDeck 지원도 여기서) 또는 GitHub 이슈로 알려 주세요.
+[Discord](https://discord.gg/SN7ZnYY952) · [Twitch](https://www.twitch.tv/zhhighwayracer03) · [Linktree](https://linktr.ee/zhhighwayracer03)
 
 ## 라이선스
 
