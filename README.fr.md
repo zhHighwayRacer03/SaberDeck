@@ -10,6 +10,9 @@
 **Contrôlez OBS Studio depuis Beat Saber avec vos manettes VR** – scènes, audio, sources, stream et enregistrement,
 actions rapides et mode confidentialité, sans retirer le casque.
 
+> [!WARNING]
+> **Maps 360° / 90° :** dans la version 1.0.0, le panneau de pause et le HUD ne tournent **pas encore** avec la direction de jeu – après un demi-tour, ils peuvent se retrouver derrière toi. Un correctif arrive avec la prochaine mise à jour.
+
 > ⚠️ **1.0.0** – testé dans Beat Saber 1.40.8 avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
 > Streamer.bot, voir [résultats des tests](docs/TESTING.md). Pas encore testé pendant un vrai live public.
 > Utilisation à vos risques.
