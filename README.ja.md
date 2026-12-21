@@ -220,3 +220,5 @@ SaberDeck License © 2026 zhHighwayRacer03 – [LICENSE](LICENSE) を参照。�
 
 この概要はライセンスそのものではありません。[LICENSE](LICENSE)（英語）が適用されます。Beat Saber、BSIPA、BSML、
 SiraUtil、OBS は各権利者に帰属し、これらのファイルはこのリポジトリに含まれていません。
+
+アイコン: zhHighwayRacer03 が [Canva](https://www.canva.com) で作成。
