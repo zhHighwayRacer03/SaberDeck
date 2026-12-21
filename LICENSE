@@ -5,7 +5,8 @@ Copyright (c) 2026 zhHighwayRacer03. All rights reserved except as expressly gra
 
 "Software" means SaberDeck, including its source code, compiled files (such as SaberDeck.dll), documentation,
 translations and any other files in the official repository at https://github.com/zhHighwayRacer03/SaberDeck .
-"Official channels" means that repository and release pages published by the copyright holder.
+"Official channels" means that repository, its release pages and the SaberDeck page on BeatMods (beatmods.com),
+each published by the copyright holder.
 
 1. USE
    You may download, install and use the Software free of charge for personal, non-commercial purposes
@@ -20,6 +21,8 @@ translations and any other files in the official repository at https://github.co
    The Software, modified or unmodified, may only be distributed through the official channels. You may not
    re-upload it, offer it for download elsewhere, bundle it with other software or mod packs, or publish it as
    your own or as part of another mod. Linking to the official repository is allowed and welcome.
+   Mod installers (such as BSManager or ModAssistant) may download SaberDeck from an official channel and install it
+   for their users; this is not a re-upload.
 
 4. CONTRIBUTIONS
    If you would like a change to become part of the Software, submit it to the copyright holder, for example as an
