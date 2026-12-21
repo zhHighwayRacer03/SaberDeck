@@ -10,6 +10,9 @@
 **OBS Studio direkt aus Beat Saber mit den VR-Controllern steuern** – Szenen, Audio, Quellen, Stream und Aufnahme,
 Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
 
+> [!WARNING]
+> **360°- / 90°-Maps:** In Version 1.0.0 drehen sich Pause-Panel und HUD **noch nicht** mit der Spielrichtung mit – nach einer Drehung können sie hinter dir sein. Ein Fix kommt mit dem nächsten Update.
+
 > ⚠️ **1.0.0** – getestet in Beat Saber 1.40.8 mit OBS 33.0.3 (ein PC sowie OBS auf einem zweiten PC im Heimnetz) und
 > Streamer.bot, siehe [Testergebnisse](docs/TESTING.md). Noch nicht während eines echten öffentlichen Livestreams getestet.
 > Nutzung auf eigene Verantwortung.
