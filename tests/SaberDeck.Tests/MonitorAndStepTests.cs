@@ -117,6 +117,16 @@ namespace SaberDeck.Tests
                 Assert.Equal("Bad Apple!! – Ado (Mapper) [Expert+]", ChapterNames.Format("Bad Apple!!", "", "Ado", "Mapper", "Expert+"), "full");
                 Assert.Equal("Song feat. X – Artist", ChapterNames.Format(" Song ", "feat. X", "Artist", null, null), "sub, no mapper");
                 Assert.Equal("Beat Saber", ChapterNames.Format(null, null, null, null, null), "fallback");
+                Assert.Equal("Song – Artist (Mapper) [360° · Expert+]", ChapterNames.Format("Song", null, "Artist", "Mapper", "Expert+", "360Degree"), "360 mode");
+                Assert.Equal("Song – Artist [Standard · Hard]", ChapterNames.Format("Song", null, "Artist", null, "Hard", "Standard"), "standard mode");
+                Assert.Equal("90°", ChapterNames.ModeName("90Degree"), "90");
+                Assert.Equal("One Saber", ChapterNames.ModeName("OneSaber"), "one saber");
+                Assert.Equal("Lawless", ChapterNames.ModeName("Lawless"), "custom stays");
+                Assert.Equal("Song – Artist [360° · Expert+ · 3:12]", ChapterNames.Format("Song", null, "Artist", null, "Expert+", "360Degree", 192f), "with length");
+                Assert.Equal("■ Song (1:45 / 3:12)", ChapterNames.End("Song", 105.2f, 192f), "end: played / length");
+                Assert.Equal("■ Song (3:12 / 3:12)", ChapterNames.End("Song", 195f, 192f), "played clamped to length");
+                Assert.Equal("■ Beat Saber (0:00 / 3:12)", ChapterNames.End(null, -1f, 192f), "fallback name");
+                Assert.Equal("1:02:05", ChapterNames.Time(3725f), "hours");
             });
 
             Program.Add("1.1: new options are off/safe by default; config v5 migrates to v6", () =>
