@@ -51,7 +51,7 @@ Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
   erlaubst). Siehe [Streamer.bot](#streamerbot).
 - **Einstellungen** – OBS-Profile (z. B. «PC» und «Laptop», jedes mit eigenem verschlüsseltem Passwort), Host, Port,
   Passwort, Testen/Verbinden/Trennen, automatisch verbinden (standardmässig aus), automatisch neu verbinden, Sprache,
-  Hauptschalter zum Ausschalten von SaberDeck, Fenster **Über** (Version, Links zu GitHub und Ko-fi).
+  Hauptschalter zum Ausschalten von SaberDeck, Fenster **Über** (Version, Links); auch unter Beat Saber → Einstellungen → Mod Settings.
 
 Ausserdem: robuste Verbindung (Zeitlimits, Neuverbindung nach 1–30 s, kein erneuter Versuch nach falschem Passwort,
 veraltete Daten markiert, Aktionen gesperrt, solange OBS nicht erreichbar ist). SaberDeck startet oder stoppt deinen
@@ -200,6 +200,9 @@ Statt `-BeatSaberDir` geht auch die Umgebungsvariable `BEAT_SABER_DIR`. `-Instal
 
 SaberDeck ist kostenlos. Wer die Entwicklung unterstützen möchte, kann das freiwillig auf Ko-fi tun:
 [☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
+
+**Hilfe & Kontakt:** Fragen, Fehler und Ideen – am besten auf Discord (dort ist auch der Support für SaberDeck) oder als GitHub-Issue.
+[Discord](https://discord.gg/SN7ZnYY952) · [Twitch](https://www.twitch.tv/zhhighwayracer03) · [Linktree](https://linktr.ee/zhhighwayracer03)
 
 ## Lizenz
 
