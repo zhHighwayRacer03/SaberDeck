@@ -1,6 +1,6 @@
 [English](README.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<p align="center"><img src="docs/SaberDeck-icon.png" width="128" alt="SaberDeck icon"></p>
+<p align="center"><img src="docs/SaberDeck-social-preview.png" width="640" alt="SaberDeck – Control OBS Studio from inside Beat Saber"></p>
 <p align="center"><sub>Icône : conçue par zhHighwayRacer03 avec <a href="https://www.canva.com">Canva</a>.</sub></p>
 
 # SaberDeck
