@@ -20,8 +20,8 @@ First public release for Beat Saber 1.40.8.
 - **Streamer.bot** (optional, off by default): run Streamer.bot actions from quick actions; Streamer.bot can run quick
   actions and switch privacy mode – each risky part behind its own switch.
 - **Languages:** English, Deutsch, Français, Español, 日本語, 한국어 (follows the game language).
-- **About** window (Settings → About): version, GitHub and Ko-fi links (open in the desktop browser), license and
-  translation notes.
+- **About** window (Settings → About) and an entry in Beat Saber's **Settings → Mod Settings**: version, links to
+  GitHub, Discord (support), Twitch, Ko-fi and Linktree (open in the desktop browser), license and translation notes.
 - Master switch to turn SaberDeck off. No telemetry. SaberDeck never starts or stops stream or recording on its own.
 
 ### Notes
