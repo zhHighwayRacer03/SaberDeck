@@ -68,6 +68,7 @@ Work offline with a **test recording**; a real stream only deliberately (J).
 ## Known limitations
 
 - Not yet tested during a real public live stream.
+- 360° / 90° maps: the pause panel and HUD do not turn with the play direction yet (fix planned for the next update).
 - Recording pause only works if OBS records with its own encoder; with "Same as stream" OBS cannot pause –
   SaberDeck detects and explains this.
 - Only Beat Saber 1.40.8 is tested; other versions may not work.
