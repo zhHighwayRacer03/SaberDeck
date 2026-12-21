@@ -1,6 +1,7 @@
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md) · **한국어**
 
 <p align="center"><img src="docs/SaberDeck-icon.png" width="128" alt="SaberDeck icon"></p>
+<p align="center"><sub>아이콘: zhHighwayRacer03이 <a href="https://www.canva.com">Canva</a>로 제작.</sub></p>
 
 # SaberDeck
 
@@ -216,5 +217,3 @@ SaberDeck License © 2026 zhHighwayRacer03 – [LICENSE](LICENSE) 참조. 요약
 
 이 요약은 라이선스 자체가 아니며 [LICENSE](LICENSE)(영어) 파일이 적용됩니다. Beat Saber, BSIPA, BSML, SiraUtil, OBS는
 각 소유자의 자산이며, 이 저장소에는 그 파일이 포함되어 있지 않습니다.
-
-아이콘: zhHighwayRacer03이 [Canva](https://www.canva.com)로 제작.
