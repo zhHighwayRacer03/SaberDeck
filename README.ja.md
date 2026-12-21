@@ -47,8 +47,10 @@
   Streamer.bot からクイックアクションの実行やプライバシーモードの切替もできます（許可した場合のみ）。
   [Streamer.bot](#streamerbot) を参照。
 - **設定** – OBS プロファイル（例:「PC」「ノート PC」、それぞれ暗号化されたパスワード）、ホスト、ポート、パスワード、
-  テスト/接続/切断、自動接続（初期状態はオフ）、自動再接続、言語、SaberDeck 全体のオン/オフ、
-  **情報** ウィンドウ（バージョン、リンク）。Beat Saber の設定 → Mod Settings にもあります。
+  テスト/接続/切断、自動接続（初期状態はオフ）、自動再接続、言語、SaberDeck 全体のオン/オフ。
+- **情報** – バージョン、GitHub・Discord（サポート＆コミュニティ）・Twitch・Ko-fi・Linktree へのリンク。
+
+Beat Saber の **設定 → Mod Settings → SaberDeck** には同じ情報ページと Mod のオン/オフスイッチがあり、常にゲームの言語で表示されます。
 
 その他: 安定した接続（タイムアウト、1〜30 秒での再接続、パスワード誤り時は再試行しない、古いデータの表示、OBS に
 接続できない間は操作をロック）。SaberDeck が配信や録画を勝手に開始・停止することはありません。
@@ -201,7 +203,7 @@ tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket / Strea
 SaberDeck は無料です。開発を応援したい方は、Ko-fi から任意で支援できます:
 [☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
 
-**ヘルプと連絡先:** 質問、不具合、アイデアは Discord（SaberDeck のサポートもこちら）か GitHub の Issue へどうぞ。
+**ヘルプと連絡先:** 質問、不具合、アイデアは Discord（サポート＆コミュニティ）か GitHub の Issue へどうぞ。
 [Discord](https://discord.gg/SN7ZnYY952) · [Twitch](https://www.twitch.tv/zhhighwayracer03) · [Linktree](https://linktr.ee/zhhighwayracer03)
 
 ## ライセンス
