@@ -32,7 +32,7 @@ namespace SaberDeck.Core.Obs
     public sealed class ObsController : IDisposable
     {
         /// <summary>Status poll interval while streaming/recording (duration resync). No polling otherwise.</summary>
-        public static readonly TimeSpan StatusPollInterval = TimeSpan.FromSeconds(5);
+        public static TimeSpan StatusPollInterval = TimeSpan.FromSeconds(5);
         /// <summary>Statistics poll interval; only while the UI asked for statistics (dashboard visible).</summary>
         public static readonly TimeSpan StatsPollInterval = TimeSpan.FromSeconds(2);
         public const int MaxAudioInputs = 100;
@@ -113,6 +113,8 @@ namespace SaberDeck.Core.Obs
         private void OnSessionReady(ObsSession session)
         {
             CancelSessionWork();
+            _streamStoppedByEvent = false;
+            _recordStoppedByEvent = false;
             var cts = new CancellationTokenSource();
             lock (_gate) _sessionCts = cts;
             var token = cts.Token;
@@ -400,7 +402,7 @@ namespace SaberDeck.Core.Obs
                 {
                     var stream = snap.Stream.Active ? await GetStreamStatusAsync(session, ct).ConfigureAwait(false) : snap.Stream;
                     var record = snap.Record.Active ? await GetRecordStatusAsync(session, ct).ConfigureAwait(false) : snap.Record;
-                    Update(s => s.With(stream: stream, record: record));
+                    Update(s => s.With(stream: GateStopped(stream, true, s.Stream), record: GateStopped(record, false, s.Record)));
                 }
                 catch (ObsNotConnectedException) { return; }
                 catch (ObsTimeoutException ex) { _log.Debug(ex.Message); }
@@ -778,6 +780,22 @@ namespace SaberDeck.Core.Obs
             }
         }
 
+        private volatile bool _streamStoppedByEvent;
+        private volatile bool _recordStoppedByEvent;
+
+        private void SetStoppedByEvent(bool isStream, bool value)
+        {
+            if (isStream) _streamStoppedByEvent = value; else _recordStoppedByEvent = value;
+        }
+
+        /// <summary>A poll result that says "active" after a STOPPING/STOPPED event is outdated.</summary>
+        private ObsOutputStatus GateStopped(ObsOutputStatus polled, bool isStream, ObsOutputStatus current)
+        {
+            var stopped = isStream ? _streamStoppedByEvent : _recordStoppedByEvent;
+            if (!stopped || !polled.Active) return polled;
+            return current.Active ? new ObsOutputStatus(true, false, false, false, null, null) : current;
+        }
+
         private void ApplyOutputStateEvent(JObject data, bool isStream)
         {
             var state = (string?)data["outputState"] ?? string.Empty;
@@ -788,6 +806,15 @@ namespace SaberDeck.Core.Obs
             var active = paused || resumed || ((bool?)data["outputActive"] ?? false);
             var reconnecting = state == "OBS_WEBSOCKET_OUTPUT_RECONNECTING";
             var started = state == "OBS_WEBSOCKET_OUTPUT_STARTED";
+            // OBS can keep reporting outputActive=true (with a frozen duration) while it finalises a file after
+            // STOPPING. The state events are authoritative: once stopping/stopped, the output counts as stopped
+            // until OBS reports it starting again, and status polls cannot bring the old timer back.
+            if (state == "OBS_WEBSOCKET_OUTPUT_STOPPING" || state == "OBS_WEBSOCKET_OUTPUT_STOPPED")
+            {
+                SetStoppedByEvent(isStream, true);
+                active = false;
+            }
+            else if (state == "OBS_WEBSOCKET_OUTPUT_STARTING" || started) SetStoppedByEvent(isStream, false);
             if (isStream && !active) _bitrate.Reset();
             Update(s =>
             {

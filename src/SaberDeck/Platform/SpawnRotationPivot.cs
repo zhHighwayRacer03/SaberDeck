@@ -1,6 +1,4 @@
-using System;
 using System.Linq;
-using System.Reflection;
 using UnityEngine;
 
 namespace SaberDeck.Platform
@@ -12,9 +10,6 @@ namespace SaberDeck.Platform
     /// </summary>
     internal sealed class SpawnRotationPivot : MonoBehaviour
     {
-        private static readonly FieldInfo? CurrentRotationField =
-            typeof(EnvironmentSpawnRotation).GetField("_currentRotation", BindingFlags.Instance | BindingFlags.NonPublic);
-
         private EnvironmentSpawnRotation? _source;
 
         public static SpawnRotationPivot? Create(string name, EnvironmentSpawnRotation? source)
@@ -28,20 +23,9 @@ namespace SaberDeck.Platform
             return pivot;
         }
 
-        /// <summary>Current (smoothed) angle in degrees around the vertical axis.</summary>
-        public float Angle
-        {
-            get
-            {
-                if (_source == null) return 0f;
-                try
-                {
-                    if (CurrentRotationField?.GetValue(_source) is float current) return current;
-                }
-                catch (Exception) { /* fall back to the target angle */ }
-                return _source.targetRotation;
-            }
-        }
+        /// <summary>Angle in degrees around the vertical axis. Uses the game's target rotation, so the panel/HUD
+        /// turns at the same moment as the play direction instead of following the game's slow smoothing.</summary>
+        public float Angle => _source == null ? 0f : _source.targetRotation;
 
         private void LateUpdate() => Apply();
 

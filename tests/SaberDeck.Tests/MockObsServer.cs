@@ -38,6 +38,9 @@ namespace SaberDeck.Tests
         public bool StreamActive { get; set; }
         public bool RecordActive { get; set; }
         public bool RecordPaused { get; set; }
+        /// <summary>Simulates OBS still reporting the recording as active (frozen duration) after it stopped.</summary>
+        public bool RecordStatusLagsAfterStop { get; set; }
+        private bool _recordStopped;
         /// <summary>false = like OBS with Recording Quality "Same as stream": PauseRecord succeeds but nothing happens.</summary>
         public bool PauseSupported { get; set; } = true;
         public bool ReplayEnabled { get; set; } = true;
@@ -210,7 +213,8 @@ namespace SaberDeck.Tests
                         ["outputBytes"] = StreamBytes, ["outputSkippedFrames"] = StreamSkipped, ["outputTotalFrames"] = StreamTotal, ["outputCongestion"] = StreamCongestion };
                     break;
                 case "GetRecordStatus":
-                    response = new JObject { ["outputActive"] = RecordActive, ["outputPaused"] = RecordPaused, ["outputDuration"] = RecordActive ? 1000 : 0 };
+                    var lagging = RecordStatusLagsAfterStop && _recordStopped;
+                    response = new JObject { ["outputActive"] = RecordActive || lagging, ["outputPaused"] = RecordPaused, ["outputDuration"] = lagging ? 41000 : (RecordActive ? 1000 : 0) };
                     break;
                 case "SetCurrentProgramScene":
                     var name = (string?)data["sceneName"];
@@ -389,8 +393,8 @@ namespace SaberDeck.Tests
                     if ((type == "PauseRecord" || type == "ResumeRecord") && !PauseSupported) { response = new JObject(); break; }
                     if (type == "PauseRecord") { RecordPaused = true; state = "OBS_WEBSOCKET_OUTPUT_PAUSED"; }
                     else if (type == "ResumeRecord") { RecordPaused = false; state = "OBS_WEBSOCKET_OUTPUT_RESUMED"; }
-                    else if (type.StartsWith("Start")) { if (isStream) StreamActive = true; else RecordActive = true; state = "OBS_WEBSOCKET_OUTPUT_STARTED"; }
-                    else { if (isStream) StreamActive = false; else { RecordActive = false; RecordPaused = false; } state = "OBS_WEBSOCKET_OUTPUT_STOPPED"; }
+                    else if (type.StartsWith("Start")) { if (isStream) StreamActive = true; else { RecordActive = true; _recordStopped = false; } state = "OBS_WEBSOCKET_OUTPUT_STARTED"; }
+                    else { if (isStream) StreamActive = false; else { RecordActive = false; RecordPaused = false; _recordStopped = true; } state = "OBS_WEBSOCKET_OUTPUT_STOPPED"; }
                     response = type == "StopRecord" ? new JObject { ["outputPath"] = "C:/Videos/test.mkv" } : new JObject();
                     var active = isStream ? StreamActive : RecordActive;
                     // Like real OBS 33: the PAUSED event carries outputActive=false although the recording keeps running.

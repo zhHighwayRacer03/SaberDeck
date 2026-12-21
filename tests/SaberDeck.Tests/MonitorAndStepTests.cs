@@ -70,6 +70,26 @@ namespace SaberDeck.Tests
                 Assert.Equal(0f, ObsMonitor.ToDb(1.5), "clipped at 0 dB");
             });
 
+            Program.Add("1.1: REC timer disappears after stopping even if OBS still reports the recording", async () =>
+            {
+                var old = ObsController.StatusPollInterval;
+                ObsController.StatusPollInterval = TimeSpan.FromMilliseconds(150);
+                try
+                {
+                    using var rig = new Rig(s => s.RecordStatusLagsAfterStop = true);
+                    await rig.ConnectAsync();
+                    Assert.True((await rig.Obs.RunOutputActionAsync(ObsOutputAction.StartRecord)).Success, "start");
+                    await Assert.EventuallyAsync(() => rig.Obs.Snapshot.Record.Active, "recording");
+                    Assert.True((await rig.Obs.RunOutputActionAsync(ObsOutputAction.StopRecord)).Success, "stop");
+                    await Assert.EventuallyAsync(() => !rig.Obs.Snapshot.Record.Active, "stopped");
+                    await Task.Delay(600);
+                    Assert.Equal(false, rig.Obs.Snapshot.Record.Active, "poll must not bring the timer back");
+                    Assert.True((await rig.Obs.RunOutputActionAsync(ObsOutputAction.StartRecord)).Success, "start again");
+                    await Assert.EventuallyAsync(() => rig.Obs.Snapshot.Record.Active, "recording again");
+                }
+                finally { ObsController.StatusPollInterval = old; }
+            });
+
             Program.Add("1.1: stream warning rules (frames, congestion, reconnect)", () =>
             {
                 var a = new StreamSample(0, 1000, 0.1, false);
