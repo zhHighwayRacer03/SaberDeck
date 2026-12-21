@@ -235,3 +235,5 @@ SaberDeck License © 2026 zhHighwayRacer03 – voir [LICENSE](LICENSE). En bref 
 
 Ce résumé n'est pas la licence ; seul le fichier [LICENSE](LICENSE) (en anglais) fait foi. Beat Saber, BSIPA, BSML,
 SiraUtil et OBS appartiennent à leurs propriétaires respectifs ; aucun de leurs fichiers n'est inclus dans ce dépôt.
+
+Icône : conçue par zhHighwayRacer03 avec [Canva](https://www.canva.com).
