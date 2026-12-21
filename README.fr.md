@@ -53,7 +53,11 @@ actions rapides et mode confidentialité, sans retirer le casque.
   Voir [Streamer.bot](#streamerbot).
 - **Paramètres** – profils OBS (ex. « PC » et « Portable », chacun avec son mot de passe chiffré), hôte, port, mot de
   passe, tester/connecter/déconnecter, connexion automatique (désactivée par défaut), reconnexion automatique, langue,
-  interrupteur général pour désactiver SaberDeck, fenêtre **À propos** (version, liens) ; aussi dans Paramètres → Mod Settings de Beat Saber.
+  interrupteur général pour désactiver SaberDeck.
+- **À propos** – version, liens vers GitHub, Discord (support & communauté), Twitch, Ko-fi et Linktree.
+
+Dans Beat Saber, **Paramètres → Mod Settings → SaberDeck** affiche la même page À propos et l'interrupteur marche/arrêt
+du mod, toujours dans la langue du jeu.
 
 En plus : connexion robuste (délais d'attente, reconnexion 1–30 s, pas de nouvel essai après un mauvais mot de passe,
 données obsolètes signalées, actions bloquées tant qu'OBS est injoignable). SaberDeck ne démarre ni n'arrête jamais
@@ -214,7 +218,7 @@ tests/SaberDeck.Tests/      lanceur de tests + serveurs obs-websocket et Streame
 SaberDeck est gratuit. Si vous souhaitez soutenir son développement, vous pouvez le faire librement sur Ko-fi :
 [☕ ko-fi.com/zhhighwayracer03](https://ko-fi.com/zhhighwayracer03)
 
-**Aide & contact :** questions, bugs et idées – de préférence sur Discord (c'est aussi le support de SaberDeck) ou dans une issue GitHub.
+**Aide & contact :** questions, bugs et idées – de préférence sur Discord (support & communauté) ou dans une issue GitHub.
 [Discord](https://discord.gg/SN7ZnYY952) · [Twitch](https://www.twitch.tv/zhhighwayracer03) · [Linktree](https://linktr.ee/zhhighwayracer03)
 
 ## Licence
