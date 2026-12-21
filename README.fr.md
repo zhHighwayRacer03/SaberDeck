@@ -51,7 +51,7 @@ actions rapides et mode confidentialité, sans retirer le casque.
   Voir [Streamer.bot](#streamerbot).
 - **Paramètres** – profils OBS (ex. « PC » et « Portable », chacun avec son mot de passe chiffré), hôte, port, mot de
   passe, tester/connecter/déconnecter, connexion automatique (désactivée par défaut), reconnexion automatique, langue,
-  interrupteur général pour désactiver SaberDeck.
+  interrupteur général pour désactiver SaberDeck, fenêtre **À propos** (version, liens GitHub et Ko-fi).
 
 En plus : connexion robuste (délais d'attente, reconnexion 1–30 s, pas de nouvel essai après un mauvais mot de passe,
 données obsolètes signalées, actions bloquées tant qu'OBS est injoignable). SaberDeck ne démarre ni n'arrête jamais
