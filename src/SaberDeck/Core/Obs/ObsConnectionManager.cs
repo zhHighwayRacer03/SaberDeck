@@ -40,7 +40,8 @@ namespace SaberDeck.Core.Obs
         public const ObsEventSubscription Subscriptions =
             ObsEventSubscription.General | ObsEventSubscription.Config |
             ObsEventSubscription.Scenes | ObsEventSubscription.Outputs |
-            ObsEventSubscription.Inputs | ObsEventSubscription.SceneItems | ObsEventSubscription.Ui;
+            ObsEventSubscription.Inputs | ObsEventSubscription.SceneItems | ObsEventSubscription.Ui |
+            ObsEventSubscription.Filters | ObsEventSubscription.MediaInputs;
 
         private readonly Func<ObsConnectionSettings> _settingsProvider;
         private readonly ILog _log;

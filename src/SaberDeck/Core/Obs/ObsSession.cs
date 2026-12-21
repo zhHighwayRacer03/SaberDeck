@@ -228,6 +228,8 @@ namespace SaberDeck.Core.Obs
                         _log.Error("Event handler for " + type + " threw.", ex);
                     }
                     break;
+                case ObsOpCode.Identified:
+                    break; // answer to Reidentify
                 case ObsOpCode.RequestResponse:
                     if (!_tracker.HandleResponse(d))
                         _log.Debug("Ignoring response for unknown/expired request.");
@@ -264,6 +266,13 @@ namespace SaberDeck.Core.Obs
                 cts.Cancel();
             }
             return await response.ConfigureAwait(false);
+        }
+
+        /// <summary>Changes which events OBS sends (op 3). OBS answers with Identified, which the loop ignores.</summary>
+        public async Task ReidentifyAsync(ObsEventSubscription subscriptions, CancellationToken ct = default)
+        {
+            if (!IsOpen) throw new ObsNotConnectedException("Not connected to OBS.");
+            await SendRawAsync(ObsMessages.Reidentify(subscriptions), ct).ConfigureAwait(false);
         }
 
         private async Task SendRawAsync(string json, CancellationToken ct)

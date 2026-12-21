@@ -90,6 +90,90 @@ namespace SaberDeck.Core.Actions
             return await GetItemEnabledAsync(scene, sceneUuid, itemId).ConfigureAwait(false) == enabled ? null : "error.not_confirmed";
         }
 
+        // ---------------- filters ----------------
+
+        private static JObject Source(string? name, string? uuid)
+        {
+            var o = new JObject();
+            if (!string.IsNullOrEmpty(uuid)) o["sourceUuid"] = uuid;
+            else o["sourceName"] = name;
+            return o;
+        }
+
+        public async Task<bool> GetFilterEnabledAsync(string? source, string? sourceUuid, string filter)
+        {
+            var data = Source(source, sourceUuid);
+            data["filterName"] = filter;
+            var d = await _obs.RequestAsync("GetSourceFilter", data).ConfigureAwait(false);
+            return (bool?)d["filterEnabled"] ?? false;
+        }
+
+        /// <summary>Turns a source filter on/off and verifies it.</summary>
+        public async Task<string?> SetFilterEnabledAsync(string? source, string? sourceUuid, string filter, bool enabled)
+        {
+            var data = Source(source, sourceUuid);
+            data["filterName"] = filter;
+            data["filterEnabled"] = enabled;
+            await _obs.RequestAsync("SetSourceFilterEnabled", data).ConfigureAwait(false);
+            return await GetFilterEnabledAsync(source, sourceUuid, filter).ConfigureAwait(false) == enabled ? null : "error.not_confirmed";
+        }
+
+        // ---------------- media ----------------
+
+        public const string MediaPlaying = "OBS_MEDIA_STATE_PLAYING";
+        public const string MediaPaused = "OBS_MEDIA_STATE_PAUSED";
+        public const string MediaStopped = "OBS_MEDIA_STATE_STOPPED";
+        public const string MediaEnded = "OBS_MEDIA_STATE_ENDED";
+        public const string MediaNone = "OBS_MEDIA_STATE_NONE";
+        public const string MediaOpening = "OBS_MEDIA_STATE_OPENING";
+        public const string MediaBuffering = "OBS_MEDIA_STATE_BUFFERING";
+
+        public async Task<string> GetMediaStateAsync(string? name, string? uuid)
+        {
+            var d = await _obs.RequestAsync("GetMediaInputStatus", Input(name, uuid)).ConfigureAwait(false);
+            return (string?)d["mediaState"] ?? MediaNone;
+        }
+
+        /// <summary>Plays/pauses/stops/restarts a media source and waits until OBS reports the matching state.</summary>
+        public async Task<string?> MediaActionAsync(string? name, string? uuid, string mode)
+        {
+            if (mode == "playpause")
+                mode = await GetMediaStateAsync(name, uuid).ConfigureAwait(false) == MediaPlaying ? "pause" : "play";
+            string action;
+            Func<string, bool> done;
+            switch (mode)
+            {
+                case "play":
+                    action = "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PLAY";
+                    done = st => st == MediaPlaying || st == MediaOpening || st == MediaBuffering;
+                    break;
+                case "pause":
+                    action = "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PAUSE";
+                    done = st => st == MediaPaused;
+                    break;
+                case "stop":
+                    action = "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_STOP";
+                    done = st => st == MediaStopped || st == MediaNone || st == MediaEnded;
+                    break;
+                case "restart":
+                    action = "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_RESTART";
+                    done = st => st == MediaPlaying || st == MediaOpening || st == MediaBuffering;
+                    break;
+                default:
+                    return "error.not_found";
+            }
+            var data = Input(name, uuid);
+            data["mediaAction"] = action;
+            await _obs.RequestAsync("TriggerMediaInputAction", data).ConfigureAwait(false);
+            var until = DateTime.UtcNow + ConfirmTimeout;
+            while (true)
+            {
+                if (done(await GetMediaStateAsync(name, uuid).ConfigureAwait(false))) return null;
+                if (DateTime.UtcNow >= until) return "error.not_confirmed";
+                await Task.Delay(150).ConfigureAwait(false);
+            }
+        }
+
         public ObsScene? FindScene(string? name, string? uuid) =>
             _obs.Snapshot.Scenes.FirstOrDefault(s => s.Matches(name, uuid)) ??
             (name != null ? _obs.Snapshot.Scenes.FirstOrDefault(s => s.Name == name) : null);

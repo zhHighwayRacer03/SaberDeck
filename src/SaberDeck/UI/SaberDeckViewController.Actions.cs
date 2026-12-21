@@ -217,7 +217,8 @@ namespace SaberDeck.UI
             var type = CurrentStepType;
             // Only rows that matter for the chosen type are shown; they stack directly under each other.
             SetRowShown(_rowStepMode, QuickStepTypes.ModesFor(type).Count > 1);
-            SetRowShown(_rowStepTarget, type == QuickStepTypes.Scene || type == QuickStepTypes.Mute || type == QuickStepTypes.Source || type == QuickStepTypes.StreamerBot);
+            SetRowShown(_rowStepTarget, type == QuickStepTypes.Scene || type == QuickStepTypes.Mute || type == QuickStepTypes.Source || type == QuickStepTypes.StreamerBot
+                || type == QuickStepTypes.Filter || type == QuickStepTypes.Media);
             SetRowShown(_rowStepItem, type == QuickStepTypes.Source);
             SetRowShown(_rowStepDelay, type == QuickStepTypes.Delay);
             RefreshStepPickButton();
@@ -446,6 +447,8 @@ namespace SaberDeck.UI
             _selectedStep = -1;
             _editorMessage = string.Empty;
             _stepTypeIndex = _stepModeIndex = _stepTargetIndex = _stepItemIndex = 0;
+            _filterTargets = null;
+            _mediaInputs = null;
             ShowActionsPanel(1);
             RefreshActions();
         }
@@ -524,6 +527,8 @@ namespace SaberDeck.UI
                 case QuickStepTypes.Mute: target = step.Input ?? "?"; break;
                 case QuickStepTypes.Source: target = (step.Scene ?? "?") + " / " + (step.Source ?? "?"); break;
                 case QuickStepTypes.StreamerBot: target = step.SbActionName ?? "?"; break;
+                case QuickStepTypes.Filter: target = (step.Source ?? "?") + " / " + (step.FilterName ?? "?"); break;
+                case QuickStepTypes.Media: target = step.Input ?? "?"; break;
                 default: target = string.Empty; break;
             }
             return (title, target); // subtext is shown without rich text, so names appear literally
@@ -682,7 +687,9 @@ namespace SaberDeck.UI
 
         [UIValue("LblStepTarget")]
         private string LblStepTarget => _loc.Get(CurrentStepType == QuickStepTypes.Mute ? "actions.field_input"
-            : CurrentStepType == QuickStepTypes.StreamerBot ? "sb.field_action" : "actions.field_scene");
+            : CurrentStepType == QuickStepTypes.StreamerBot ? "sb.field_action"
+            : CurrentStepType == QuickStepTypes.Filter ? "filters.field"
+            : CurrentStepType == QuickStepTypes.Media ? "media.field" : "actions.field_scene");
 
         [UIValue("StepTargetValue")]
         private string StepTargetValue
@@ -691,6 +698,7 @@ namespace SaberDeck.UI
             {
                 var t = CurrentStepType;
                 if (t == QuickStepTypes.StreamerBot) return SbStepTargetText();
+                if (t == QuickStepTypes.Filter || t == QuickStepTypes.Media) return StepObsTargetText();
                 if (t != QuickStepTypes.Scene && t != QuickStepTypes.Mute && t != QuickStepTypes.Source) return "-";
                 if (t == QuickStepTypes.Mute)
                     return StepInput is ObsAudioInput i ? Escape(i.Name) : Color(Grey, _loc.Get("dash.none"));
@@ -710,8 +718,8 @@ namespace SaberDeck.UI
             return Escape(name);
         }
 
-        [UIAction("StepTypePrev")] private void StepTypePrev() { _stepTypeIndex--; ResetBuilderSub(); }
-        [UIAction("StepTypeNext")] private void StepTypeNext() { _stepTypeIndex++; ResetBuilderSub(); }
+        [UIAction("StepTypePrev")] private void StepTypePrev() { _stepTypeIndex--; ResetBuilderSub(); EnsureObsLists(); }
+        [UIAction("StepTypeNext")] private void StepTypeNext() { _stepTypeIndex++; ResetBuilderSub(); EnsureObsLists(); }
         [UIAction("StepModePrev")] private void StepModePrev() { _stepModeIndex--; RefreshBuilder(); }
         [UIAction("StepModeNext")] private void StepModeNext() { _stepModeIndex++; RefreshBuilder(); }
         [UIAction("StepTargetPrev")] private void StepTargetPrev() { _stepTargetIndex--; _stepItemIndex = 0; RefreshBuilder(); FilterHintForSources(); }
@@ -767,6 +775,10 @@ namespace SaberDeck.UI
                     step.ItemId = item.Id;
                     step.Source = item.SourceName;
                     break;
+                case QuickStepTypes.Filter:
+                case QuickStepTypes.Media:
+                    if (!BuildObsStep(step)) return null;
+                    break;
                 case QuickStepTypes.StreamerBot:
                     var sbAction = _sb.Client.State == Core.StreamerBot.StreamerBotState.Connected ? SbStepAction : null;
                     if (sbAction == null) return null;
@@ -805,6 +817,11 @@ namespace SaberDeck.UI
             if (step == null && CurrentStepType == QuickStepTypes.StreamerBot)
             {
                 SetEditorMessage(Error(_loc.Get(_sb.Client.State == Core.StreamerBot.StreamerBotState.Connected ? "sb.no_actions" : "sb.error_not_connected")));
+                return;
+            }
+            if (step == null && (CurrentStepType == QuickStepTypes.Filter || CurrentStepType == QuickStepTypes.Media) && CanAct)
+            {
+                SetEditorMessage(Warn(_loc.Get(CurrentStepType == QuickStepTypes.Filter ? "filters.none" : "media.none")));
                 return;
             }
             if (step == null)

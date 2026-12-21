@@ -17,6 +17,10 @@ namespace SaberDeck.Core.Obs
             return Envelope(ObsOpCode.Identify, d);
         }
 
+        /// <summary>Changes the event subscriptions of an identified session (op 3).</summary>
+        public static string Reidentify(ObsEventSubscription subscriptions) =>
+            Envelope(ObsOpCode.Reidentify, new JObject { ["eventSubscriptions"] = (int)subscriptions });
+
         public static string Request(string requestType, string requestId, JObject? requestData)
         {
             var d = new JObject

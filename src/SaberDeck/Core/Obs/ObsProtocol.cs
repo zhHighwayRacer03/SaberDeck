@@ -46,6 +46,8 @@ namespace SaberDeck.Core.Obs
         MediaInputs = 1 << 8,
         Vendors = 1 << 9,
         Ui = 1 << 10,
+        /// <summary>High-volume event: levels of all active inputs every 50 ms. Only subscribed while needed.</summary>
+        InputVolumeMeters = 1 << 16,
     }
 
     public static class ObsRequestStatus

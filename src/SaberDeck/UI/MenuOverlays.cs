@@ -51,7 +51,7 @@ namespace SaberDeck.UI
                 }
                 if (_hud != null)
                 {
-                    var size = cfg.Hud.Content.AnyStats ? HudTwoLines : HudOneLine;
+                    var size = HudPanel.SizeFor(cfg.Hud);
                     if (cfg.Hud.MenuPosition != null && cfg.Hud.MenuRotation != null)
                     {
                         var (pos, rot) = Pose(cfg.Hud.MenuPosition, cfg.Hud.MenuRotation, panelPos, panelRot);
@@ -123,6 +123,7 @@ namespace SaberDeck.UI
                 if (_hud != null) _hud.gameObject.SetActive(!_inGame);
                 if (_panel != null) ScreenUtil.ApplyVisibility(_panel.gameObject, cfg.PauseMenu.Content.Visibility);
                 if (_hud != null) ScreenUtil.ApplyVisibility(_hud.gameObject, cfg.Hud.Content.Visibility);
+                if (_hud != null && _hud.ScreenSize != HudPanel.SizeFor(cfg.Hud)) _hud.ScreenSize = HudPanel.SizeFor(cfg.Hud);
             }
             catch (Exception ex)
             {
@@ -154,7 +155,7 @@ namespace SaberDeck.UI
             var (panelPos, panelRot) = Pose(_config.Current.PauseMenu.MenuPosition, _config.Current.PauseMenu.MenuRotation, PanelDefaultPosition, PanelDefaultRotation);
             var saved = cfg.MenuPosition != null && cfg.MenuRotation != null;
             var (pos, rot) = Pose(cfg.MenuPosition, cfg.MenuRotation, panelPos, panelRot);
-            var size = cfg.Content.AnyStats ? HudTwoLines : HudOneLine;
+            var size = HudPanel.SizeFor(cfg);
             _hud = FloatingScreen.CreateFloatingScreen(size, true, pos, rot);
             if (!saved) ScreenUtil.PlaceAbove(_hud, size, panelPos, panelRot, PauseMenuPanel.PanelSize); // same as the panel, just above
             _hud.name = "SaberDeckMenuHud";

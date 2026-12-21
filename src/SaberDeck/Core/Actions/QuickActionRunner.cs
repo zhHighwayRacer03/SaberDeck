@@ -188,6 +188,20 @@ namespace SaberDeck.Core.Actions
                     return await OutputAndWait(start ? ObsOutputAction.StartVirtualCam : ObsOutputAction.StopVirtualCam,
                         s => s.VirtualCam.Active == start).ConfigureAwait(false);
                 }
+                case QuickStepTypes.Filter:
+                {
+                    if ((string.IsNullOrEmpty(step.Source) && string.IsNullOrEmpty(step.SourceUuid)) || string.IsNullOrEmpty(step.FilterName)) return "error.not_found";
+                    bool target;
+                    if (step.Mode == "on") target = true;
+                    else if (step.Mode == "off") target = false;
+                    else target = !await _p.GetFilterEnabledAsync(step.Source, step.SourceUuid, step.FilterName!).ConfigureAwait(false);
+                    return await _p.SetFilterEnabledAsync(step.Source, step.SourceUuid, step.FilterName!, target).ConfigureAwait(false);
+                }
+                case QuickStepTypes.Media:
+                {
+                    if (string.IsNullOrEmpty(step.Input) && string.IsNullOrEmpty(step.InputUuid)) return "error.not_found";
+                    return await _p.MediaActionAsync(step.Input, step.InputUuid, step.Mode).ConfigureAwait(false);
+                }
                 case QuickStepTypes.StreamerBot:
                 {
                     var run = StreamerBotAction;

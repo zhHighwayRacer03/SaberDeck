@@ -16,9 +16,11 @@ namespace SaberDeck.Core.Config
         public const string SaveReplay = "replay_save";  // id kept from 0.3.0 configs; replay buffer: save | start | stop | toggle
         public const string VirtualCam = "vcam";         // modes: toggle | start | stop
         public const string StreamerBot = "sbaction";     // run a Streamer.bot action (mode "run")
+        public const string Filter = "filter";            // source filter on/off (Source = scene/input name, FilterName)
+        public const string Media = "media";              // media source play/pause/stop/restart (Input)
         public const string Delay = "delay";             // mode = seconds to wait (typed by the user, 0.1-60)
 
-        public static readonly IReadOnlyList<string> All = new[] { Scene, Mute, Source, Record, Stream, SaveReplay, VirtualCam, StreamerBot, Delay };
+        public static readonly IReadOnlyList<string> All = new[] { Scene, Mute, Source, Record, Stream, SaveReplay, VirtualCam, StreamerBot, Filter, Media, Delay };
 
         public const double MinDelaySeconds = 0.1;
         public const double MaxDelaySeconds = 60;
@@ -45,6 +47,8 @@ namespace SaberDeck.Core.Config
                 case Stream: return new[] { "start", "stop", "toggle" };
                 case SaveReplay: return new[] { "save", "start", "stop", "toggle" };
                 case VirtualCam: return new[] { "toggle", "start", "stop" };
+                case Filter: return new[] { "toggle", "on", "off" };
+                case Media: return new[] { "playpause", "play", "pause", "stop", "restart" };
                 default: return new[] { "run" };
             }
         }
@@ -68,6 +72,9 @@ namespace SaberDeck.Core.Config
         /// <summary>Streamer.bot action (sbaction step).</summary>
         [JsonProperty("sbActionId", NullValueHandling = NullValueHandling.Ignore)] public string? SbActionId { get; set; }
         [JsonProperty("sbActionName", NullValueHandling = NullValueHandling.Ignore)] public string? SbActionName { get; set; }
+        /// <summary>Filter name (filter step); the filter's source is in <see cref="Source"/> (+ <see cref="SourceUuid"/>).</summary>
+        [JsonProperty("filter", NullValueHandling = NullValueHandling.Ignore)] public string? FilterName { get; set; }
+        [JsonProperty("sourceUuid", NullValueHandling = NullValueHandling.Ignore)] public string? SourceUuid { get; set; }
 
         public QuickStep Clone() => (QuickStep)MemberwiseClone();
     }
@@ -197,6 +204,20 @@ namespace SaberDeck.Core.Config
         [JsonProperty("menuRotation", NullValueHandling = NullValueHandling.Ignore)] public float[]? MenuRotation { get; set; }
         [JsonProperty("position", NullValueHandling = NullValueHandling.Ignore)] public float[]? Position { get; set; }
         [JsonProperty("rotation", NullValueHandling = NullValueHandling.Ignore)] public float[]? Rotation { get; set; }
+        /// <summary>Level bar of one audio input (e.g. the microphone) in the HUD. Off by default.</summary>
+        [JsonProperty("showMicLevel")] public bool ShowMicLevel { get; set; }
+        /// <summary>Input for the level bar; null = the first microphone/aux input OBS reports.</summary>
+        [JsonProperty("micInput", NullValueHandling = NullValueHandling.Ignore)] public InputRef? MicInput { get; set; }
+        /// <summary>Warn in the HUD about skipped frames, congestion and reconnects while streaming.</summary>
+        [JsonProperty("streamWarnings")] public bool StreamWarnings { get; set; } = true;
+        /// <summary>Also vibrate the controllers when a stream warning appears. Off by default.</summary>
+        [JsonProperty("warningHaptics")] public bool WarningHaptics { get; set; }
+    }
+
+    public sealed class RecordingConfig
+    {
+        /// <summary>A chapter marker with the song name at every song start (only Hybrid MP4/MOV). Off by default.</summary>
+        [JsonProperty("chapterPerSong")] public bool ChapterPerSong { get; set; }
     }
 }
 

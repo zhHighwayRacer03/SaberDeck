@@ -280,12 +280,20 @@ namespace SaberDeck.UI
         /// <summary>The list button is only shown for the Streamer.bot step.</summary>
         private void RefreshStepPickButton()
         {
-            SetRowShown(_rowStepPick, CurrentStepType == QuickStepTypes.StreamerBot);
+            var t = CurrentStepType;
+            SetRowShown(_rowStepPick, t == QuickStepTypes.StreamerBot || t == QuickStepTypes.Filter || t == QuickStepTypes.Media);
         }
 
         [UIAction("StepPickClicked")]
         private void StepPickClicked()
         {
+            if (CurrentStepType == QuickStepTypes.Filter || CurrentStepType == QuickStepTypes.Media)
+            {
+                OpenObsPickList();
+                return;
+            }
+            _pickTitle = _loc.Get("sb.pick_title");
+            NotifyPropertyChanged(nameof(LblSbPickTitle));
             if (_sb.Client.State != StreamerBotState.Connected)
             {
                 SetEditorMessage(Error(_loc.Get("sb.error_not_connected")));
@@ -312,6 +320,17 @@ namespace SaberDeck.UI
             StartCoroutine(FillPickListNextFrame(Mod(_stepTargetIndex, actions.Count)));
         }
 
+        /// <summary>Shows the pick list with the given rows (Streamer.bot actions, filters or media sources).</summary>
+        private void ShowPickList(string title, List<CustomListTableData.CustomCellInfo> rows, int current)
+        {
+            if (_sbPickList == null) return;
+            _pickTitle = title;
+            NotifyPropertyChanged(nameof(LblSbPickTitle));
+            _sbPickList.Data = rows;
+            _parserParams?.EmitEvent("sbpick-show");
+            StartCoroutine(FillPickListNextFrame(current));
+        }
+
         private System.Collections.IEnumerator FillPickListNextFrame(int current)
         {
             yield return null;
@@ -327,6 +346,11 @@ namespace SaberDeck.UI
             _stepTargetIndex = row;
             _parserParams?.EmitEvent("sbpick-hide");
             RefreshBuilder();
+            if (CurrentStepType == QuickStepTypes.Filter || CurrentStepType == QuickStepTypes.Media)
+            {
+                SetEditorMessage(Color(Green, StepObsTargetFull()));
+                return;
+            }
             // The row is narrow: show the full name below as well.
             if (SbStepAction is StreamerBotAction picked)
                 SetEditorMessage(Color(Green, _loc.Get("sb.field_action") + ": " + Escape(picked.Name)));
@@ -352,7 +376,8 @@ namespace SaberDeck.UI
         [UIValue("LblSbRefresh")] private string LblSbRefresh => _loc.Get("sb.refresh_actions");
         [UIValue("LblPickList")] private string LblPickList => _loc.Get("sb.pick_list");
         [UIValue("HintPickList")] private string HintPickList => _loc.Get("sb.pick_hint");
-        [UIValue("LblSbPickTitle")] private string LblSbPickTitle => _loc.Get("sb.pick_title");
+        private string? _pickTitle;
+        [UIValue("LblSbPickTitle")] private string LblSbPickTitle => _pickTitle ?? _loc.Get("sb.pick_title");
         [UIValue("LblSbLast")] private string LblSbLast => _loc.Get("sb.last_command");
     }
 }

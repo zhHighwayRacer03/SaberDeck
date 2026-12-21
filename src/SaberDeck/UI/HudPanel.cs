@@ -15,6 +15,13 @@ namespace SaberDeck.UI
         private static readonly Vector2 OneLine = new Vector2(78f, 9f);
         private static readonly Vector2 TwoLines = new Vector2(78f, 14f);
 
+        /// <summary>HUD size: one status line, plus one line each for statistics and the mic level.</summary>
+        internal static Vector2 SizeFor(HudConfig hud)
+        {
+            var extra = (hud.Content.AnyStats ? 1 : 0) + (hud.ShowMicLevel ? 1 : 0);
+            return extra == 0 ? OneLine : new Vector2(OneLine.x, TwoLines.y + (extra - 1) * 5f);
+        }
+
         private readonly HudViewController _view;
         private readonly PauseMenuViewController _pauseView;
         private readonly ConfigStore _config;
@@ -40,7 +47,7 @@ namespace SaberDeck.UI
                 var hud = _config.Current.Hud;
                 var saved = hud.Position is float[] p && p.Length == 3 && hud.Rotation is float[] r && r.Length == 4;
                 var (panelPos, panelRot) = PauseMenuPanel.PoseOf(_config.Current.PauseMenu);
-                var size = hud.Content.AnyStats ? TwoLines : OneLine;
+                var size = SizeFor(hud);
                 var position = saved ? new Vector3(hud.Position![0], hud.Position[1], hud.Position[2]) : panelPos;
                 var rotation = saved ? new Quaternion(hud.Rotation![0], hud.Rotation[1], hud.Rotation[2], hud.Rotation[3]) : panelRot;
                 _screen = FloatingScreen.CreateFloatingScreen(size, true, position, rotation);

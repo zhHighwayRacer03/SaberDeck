@@ -211,3 +211,34 @@ namespace SaberDeck.Core.Obs
         }
     }
 }
+
+namespace SaberDeck.Core.Obs
+{
+    /// <summary>A filter on a source (scene or input), for the filter step.</summary>
+    public sealed class ObsFilterTarget
+    {
+        public string Source { get; }
+        public string? SourceUuid { get; }
+        public string Filter { get; }
+        public bool Enabled { get; }
+        public ObsFilterTarget(string source, string? sourceUuid, string filter, bool enabled)
+        {
+            Source = source;
+            SourceUuid = sourceUuid;
+            Filter = filter;
+            Enabled = enabled;
+        }
+    }
+
+    /// <summary>A media source (video/audio file or VLC playlist), for the media step.</summary>
+    public sealed class ObsMediaInput
+    {
+        public string Name { get; }
+        public string? Uuid { get; }
+        public ObsMediaInput(string name, string? uuid)
+        {
+            Name = name;
+            Uuid = uuid;
+        }
+    }
+}

@@ -67,6 +67,27 @@ namespace SaberDeck.Tests
         public bool StudioMode { get; set; }
         public string PreviewScene { get; set; } = "Gameplay";
         public int IdentifyCount;
+        /// <summary>Last eventSubscriptions value from Identify / Reidentify.</summary>
+        public int Subscriptions;
+        public int ReidentifyCount;
+        public long StreamSkipped { get; set; }
+        public long StreamTotal { get; set; } = 100;
+        public double StreamCongestion { get; set; }
+        public bool StreamReconnecting { get; set; }
+        public bool ChapterRequestAvailable { get; set; } = true;
+        public string OutputMode { get; set; } = "Simple";
+        public string RecordFormat { get; set; } = "hybrid_mp4";
+        public string AdvRecType { get; set; } = "Standard";
+        public ConcurrentQueue<string> Chapters { get; } = new ConcurrentQueue<string>();
+        /// <summary>(source, filter) → enabled.</summary>
+        public Dictionary<(string, string), bool> Filters { get; } = new Dictionary<(string, string), bool>
+        {
+            [("Camera", "Blur")] = false,
+            [("Gameplay", "Color Correction")] = true,
+        };
+        /// <summary>Media inputs (name → state).</summary>
+        public bool InputListWithoutMedia { get; set; }
+        public Dictionary<string, string> Media { get; } = new Dictionary<string, string> { ["Intro Video"] = "OBS_MEDIA_STATE_STOPPED" };
         public int ConnectionCount;
         public ConcurrentQueue<string> ReceivedRequestTypes { get; } = new ConcurrentQueue<string>();
         public ConcurrentQueue<JObject> ReceivedRequestData { get; } = new ConcurrentQueue<JObject>();
@@ -130,6 +151,7 @@ namespace SaberDeck.Tests
                     if ((string?)identify["d"]!["authentication"] != expected) { await CloseAsync(ws, 4009, "Authentication failed."); return; }
                 }
                 Interlocked.Increment(ref IdentifyCount);
+                Subscriptions = (int?)identify["d"]!["eventSubscriptions"] ?? 0;
                 await SendAsync(ws, 2, new JObject { ["negotiatedRpcVersion"] = 1 });
 
                 while (ws.State == WebSocketState.Open && !_cts.IsCancellationRequested)
@@ -137,6 +159,12 @@ namespace SaberDeck.Tests
                     var msg = await ReceiveAsync(ws);
                     if (msg == null) break;
                     if ((int)msg["op"]! == 6) await HandleRequestAsync(ws, (JObject)msg["d"]!);
+                    else if ((int)msg["op"]! == 3)
+                    {
+                        Subscriptions = (int?)msg["d"]!["eventSubscriptions"] ?? 0;
+                        Interlocked.Increment(ref ReidentifyCount);
+                        await SendAsync(ws, 2, new JObject { ["negotiatedRpcVersion"] = 1 });
+                    }
                 }
             }
             catch (Exception) { /* client went away */ }
@@ -171,14 +199,15 @@ namespace SaberDeck.Tests
             switch (type)
             {
                 case "GetVersion":
-                    response = new JObject { ["obsVersion"] = ObsVersion, ["obsWebSocketVersion"] = "5.5.0", ["rpcVersion"] = 1 };
+                    response = new JObject { ["obsVersion"] = ObsVersion, ["obsWebSocketVersion"] = "5.5.0", ["rpcVersion"] = 1,
+                        ["availableRequests"] = ChapterRequestAvailable ? new JArray("GetVersion", "CreateRecordChapter") : new JArray("GetVersion") };
                     break;
                 case "GetSceneList":
                     response = SceneListJson();
                     break;
                 case "GetStreamStatus":
-                    response = new JObject { ["outputActive"] = StreamActive, ["outputReconnecting"] = false, ["outputDuration"] = StreamActive ? (StreamDurationMs > 0 ? StreamDurationMs : 65000) : 0,
-                        ["outputBytes"] = StreamBytes, ["outputSkippedFrames"] = 0, ["outputTotalFrames"] = 100 };
+                    response = new JObject { ["outputActive"] = StreamActive, ["outputReconnecting"] = StreamReconnecting, ["outputDuration"] = StreamActive ? (StreamDurationMs > 0 ? StreamDurationMs : 65000) : 0,
+                        ["outputBytes"] = StreamBytes, ["outputSkippedFrames"] = StreamSkipped, ["outputTotalFrames"] = StreamTotal, ["outputCongestion"] = StreamCongestion };
                     break;
                 case "GetRecordStatus":
                     response = new JObject { ["outputActive"] = RecordActive, ["outputPaused"] = RecordPaused, ["outputDuration"] = RecordActive ? 1000 : 0 };
@@ -204,6 +233,9 @@ namespace SaberDeck.Tests
                         if (SendInputCaps) o["inputKindCaps"] = i.Audio ? 0x2 | 0x1 : 0x1;
                         arr.Add(o);
                     }
+                    if (!InputListWithoutMedia)
+                        foreach (var m in Media.Keys)
+                            arr.Add(new JObject { ["inputName"] = m, ["inputUuid"] = "media-" + m, ["inputKind"] = "ffmpeg_source", ["inputKindCaps"] = 0x2 | 0x1 });
                     response = new JObject { ["inputs"] = arr };
                     break;
                 case "GetInputMute":
@@ -402,6 +434,67 @@ namespace SaberDeck.Tests
                     response = new JObject { ["activeFps"] = 60.0, ["cpuUsage"] = 3.5, ["memoryUsage"] = 512.0, ["renderSkippedFrames"] = 1, ["renderTotalFrames"] = 1000,
                         ["outputSkippedFrames"] = 2, ["outputTotalFrames"] = 900 };
                     break;
+                case "GetProfileParameter":
+                {
+                    var key = (string?)data["parameterCategory"] + "/" + (string?)data["parameterName"];
+                    string? value = key switch
+                    {
+                        "Output/Mode" => OutputMode,
+                        "SimpleOutput/RecFormat2" => OutputMode == "Simple" ? RecordFormat : "mkv",
+                        "AdvOut/RecFormat2" => OutputMode == "Advanced" ? RecordFormat : "mkv",
+                        "AdvOut/RecType" => AdvRecType,
+                        _ => null,
+                    };
+                    response = new JObject { ["parameterValue"] = value, ["defaultParameterValue"] = null };
+                    break;
+                }
+                case "CreateRecordChapter":
+                    if (!ChapterRequestAvailable) { ok = false; code = 204; break; }
+                    if (!RecordActive) { ok = false; code = 501; break; }
+                    if (!RecordFormat.StartsWith("hybrid")) { ok = false; code = 604; comment = "Output does not support chapters"; break; }
+                    Chapters.Enqueue((string?)data["chapterName"] ?? "");
+                    response = new JObject();
+                    break;
+                case "GetSourceFilterList":
+                {
+                    var src = (string?)data["sourceName"] ?? Scenes.Concat(Inputs.Select(i => (i.Name, i.Uuid))).FirstOrDefault(x => x.Item2 == (string?)data["sourceUuid"]).Item1;
+                    var filterArr = new JArray();
+                    var index = 0;
+                    foreach (var kv in Filters.Where(f => f.Key.Item1 == src))
+                        filterArr.Add(new JObject { ["filterName"] = kv.Key.Item2, ["filterEnabled"] = kv.Value, ["filterIndex"] = index++, ["filterKind"] = "mock_filter", ["filterSettings"] = new JObject() });
+                    response = new JObject { ["filters"] = filterArr };
+                    break;
+                }
+                case "GetSourceFilter":
+                case "SetSourceFilterEnabled":
+                {
+                    var src = (string?)data["sourceName"] ?? Scenes.Concat(Inputs.Select(i => (i.Name, i.Uuid))).FirstOrDefault(x => x.Item2 == (string?)data["sourceUuid"]).Item1 ?? "";
+                    var key = (src, (string?)data["filterName"] ?? "");
+                    if (!Filters.ContainsKey(key)) { ok = false; code = 600; break; }
+                    if (type == "SetSourceFilterEnabled") Filters[key] = (bool?)data["filterEnabled"] ?? false;
+                    response = new JObject { ["filterEnabled"] = Filters[key], ["filterIndex"] = 0, ["filterKind"] = "mock_filter", ["filterSettings"] = new JObject() };
+                    break;
+                }
+                case "GetMediaInputStatus":
+                case "TriggerMediaInputAction":
+                {
+                    var mediaName = (string?)data["inputName"] ?? ((string?)data["inputUuid"])?.Replace("media-", "") ?? "";
+                    if (!Media.ContainsKey(mediaName)) { ok = false; code = 600; break; }
+                    if (type == "TriggerMediaInputAction")
+                    {
+                        switch ((string?)data["mediaAction"])
+                        {
+                            case "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PLAY":
+                            case "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_RESTART": Media[mediaName] = "OBS_MEDIA_STATE_PLAYING"; break;
+                            case "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PAUSE": Media[mediaName] = "OBS_MEDIA_STATE_PAUSED"; break;
+                            case "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_STOP": Media[mediaName] = "OBS_MEDIA_STATE_STOPPED"; break;
+                            default: ok = false; code = 400; break;
+                        }
+                        response = new JObject();
+                    }
+                    else response = new JObject { ["mediaState"] = Media[mediaName], ["mediaDuration"] = null, ["mediaCursor"] = null };
+                    break;
+                }
                 default:
                     ok = false; code = 204; comment = "Unknown request type";
                     break;

@@ -66,6 +66,8 @@
     <Reference Include="HMUI"><HintPath>$(BeatSaberManaged)/HMUI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SegmentedControl"><HintPath>$(BeatSaberManaged)/SegmentedControl.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Interactable"><HintPath>$(BeatSaberManaged)/Interactable.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DataModels"><HintPath>$(BeatSaberManaged)/DataModels.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.XRModule"><HintPath>$(BeatSaberManaged)/UnityEngine.XRModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="HMLib"><HintPath>$(BeatSaberManaged)/HMLib.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BeatSaber.ViewSystem"><HintPath>$(BeatSaberManaged)/BeatSaber.ViewSystem.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BGLib.Polyglot"><HintPath>$(BeatSaberManaged)/BGLib.Polyglot.dll</HintPath><Private>false</Private></Reference>

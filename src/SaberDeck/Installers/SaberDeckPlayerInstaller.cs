@@ -14,6 +14,7 @@ namespace SaberDeck.Installers
             Container.Bind<HudViewController>().FromNewComponentAsViewController().AsSingle();
             Container.BindInterfacesTo<HudPanel>().AsSingle();
             Container.BindInterfacesTo<AutomationGameHooks>().AsSingle();
+            Container.BindInterfacesTo<SongChapterHook>().AsSingle();
         }
     }
 }

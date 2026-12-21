@@ -407,6 +407,52 @@ namespace SaberDeck.Core.Obs
             }
         }
 
+        // ---------------- filters / media (loaded on demand for the action editor) ----------------
+
+        public const int MaxFilterSources = 150;
+        private static readonly string[] MediaKinds = { "ffmpeg_source", "vlc_source" };
+
+        /// <summary>All filters on scenes and inputs (scene names first). Loaded on demand, not kept up to date.</summary>
+        public async Task<IReadOnlyList<ObsFilterTarget>> LoadFilterTargetsAsync()
+        {
+            var sources = new List<(string Name, string? Uuid)>();
+            foreach (var scene in Snapshot.Scenes) sources.Add((scene.Name, scene.Uuid));
+            var inputs = await RequestAsync("GetInputList").ConfigureAwait(false);
+            foreach (var input in (inputs["inputs"] as JArray ?? new JArray()).OfType<JObject>())
+            {
+                var name = (string?)input["inputName"];
+                if (!string.IsNullOrEmpty(name)) sources.Add((name!, (string?)input["inputUuid"]));
+            }
+            var result = new List<ObsFilterTarget>();
+            foreach (var (name, uuid) in sources.Take(MaxFilterSources))
+            {
+                var target = new JObject();
+                if (!string.IsNullOrEmpty(uuid)) target["sourceUuid"] = uuid;
+                else target["sourceName"] = name;
+                JObject list;
+                try { list = await RequestAsync("GetSourceFilterList", target).ConfigureAwait(false); }
+                catch (ObsRequestFailedException) { continue; }
+                foreach (var f in (list["filters"] as JArray ?? new JArray()).OfType<JObject>())
+                {
+                    var filter = (string?)f["filterName"];
+                    if (!string.IsNullOrEmpty(filter)) result.Add(new ObsFilterTarget(name, uuid, filter!, (bool?)f["filterEnabled"] ?? false));
+                }
+            }
+            return result;
+        }
+
+        /// <summary>Media sources (video/audio file, VLC). Loaded on demand.</summary>
+        public async Task<IReadOnlyList<ObsMediaInput>> LoadMediaInputsAsync()
+        {
+            var inputs = await RequestAsync("GetInputList").ConfigureAwait(false);
+            return (inputs["inputs"] as JArray ?? new JArray()).OfType<JObject>()
+                .Where(i => MediaKinds.Contains((string?)i["inputKind"] ?? (string?)i["unversionedInputKind"]))
+                .Select(i => new ObsMediaInput((string?)i["inputName"] ?? string.Empty, (string?)i["inputUuid"]))
+                .Where(m => m.Name.Length > 0)
+                .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
         // ---------------- statistics ----------------
 
         private readonly HashSet<string> _statsOwners = new HashSet<string>();

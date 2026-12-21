@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.ViewControllers;
 using SaberDeck.Core.Actions;
@@ -22,14 +23,17 @@ namespace SaberDeck.UI
         private ActionsService _actions = null!;
         private Localizer _loc = null!;
         private ConfigStore _config = null!;
+        private ObsMonitor _monitor = null!;
         private bool _active;
+        private string MeterOwner => "hudmeter-" + GetInstanceID();
         /// <summary>Menu HUD and in-game HUD request statistics independently.</summary>
         private string StatsOwner => "hud-" + GetInstanceID();
         private string _shown = string.Empty;
 
         [Inject]
-        public void Construct(ObsController obs, ObsConnectionManager connection, ActionsService actions, Localizer loc, ConfigStore config)
+        public void Construct(ObsController obs, ObsConnectionManager connection, ActionsService actions, Localizer loc, ConfigStore config, ObsMonitor monitor)
         {
+            _monitor = monitor;
             _config = config;
             _obs = obs;
             _connection = connection;
@@ -42,6 +46,7 @@ namespace SaberDeck.UI
             base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
             _active = true;
             if (_config.Current.Hud.Content.AnyStats) _obs.SetStatisticsWanted(StatsOwner, true);
+            if (_config.Current.Hud.ShowMicLevel) _monitor.SetMetersWanted(MeterOwner, true);
             StartCoroutine(Tick());
         }
 
@@ -49,14 +54,17 @@ namespace SaberDeck.UI
         {
             _active = false;
             _obs.SetStatisticsWanted(StatsOwner, false);
+            _monitor.SetMetersWanted(MeterOwner, false);
             base.DidDeactivate(removedFromHierarchy, screenSystemDisabling);
         }
 
         private IEnumerator Tick()
         {
-            var wait = new WaitForSecondsRealtime(1f);
+            var slow = new WaitForSecondsRealtime(1f);
+            var fast = new WaitForSecondsRealtime(0.1f); // the mic level needs a fast refresh
             while (_active)
             {
+                var wait = _config.Current.Hud.ShowMicLevel ? fast : slow;
                 var text = Build();
                 if (text != _shown)
                 {
@@ -74,10 +82,12 @@ namespace SaberDeck.UI
         private string Build()
         {
             var show = _config.Current.Hud.Content;
-            var status = StatusLine(show);
-            if (!show.AnyStats) return status;
-            var stats = StatsLine(show);
-            return status.Length == 0 ? stats : status + "\n<size=85%>" + stats + "</size>";
+            var lines = new List<string>();
+            var status = WarningTag() + StatusLine(show);
+            if (status.Length > 0) lines.Add(status);
+            if (show.AnyStats) lines.Add("<size=85%>" + StatsLine(show) + "</size>");
+            if (_config.Current.Hud.ShowMicLevel) lines.Add(MicLine());
+            return string.Join("\n", lines);
         }
 
         private string StatusLine(HudContentConfig show)
@@ -94,6 +104,56 @@ namespace SaberDeck.UI
                     : C("#FF6B6B", "<b>REC</b>" + Time(snap.Record)));
             if (show.ShowPrivacy && _actions.Privacy.Active) parts.Add(C("#FF6B6B", "<b>" + _loc.Get("privacy.title").ToUpperInvariant() + "</b>"));
             return string.Join(C("#A0A0A0", " | "), parts);
+        }
+
+        /// <summary>Short red tag in front of the status line while OBS reports stream problems.</summary>
+        private string WarningTag()
+        {
+            if (!_config.Current.Hud.StreamWarnings) return string.Empty;
+            var w = _monitor.Warnings;
+            if (w == StreamWarning.None) return string.Empty;
+            var parts = new List<string>();
+            if ((w & StreamWarning.Reconnecting) != 0) parts.Add(_loc.Get("warn.reconnecting"));
+            if ((w & StreamWarning.Congestion) != 0) parts.Add(_loc.Get("warn.congestion"));
+            if ((w & StreamWarning.SkippedFrames) != 0) parts.Add(_loc.Get("warn.frames"));
+            return C("#FF4D4D", "<b>!! " + string.Join(" / ", parts) + "</b>") + C("#A0A0A0", " | ");
+        }
+
+        private const int MeterSegments = 20;
+
+        /// <summary>"MIC ||||||||||        -18 dB": green up to -20 dB, yellow up to -6 dB, red above (too loud).</summary>
+        private string MicLine()
+        {
+            var input = ResolveMic();
+            if (input == null) return C("#A0A0A0", "MIC: " + _loc.Get("hud.mic_choose"));
+            var label = "MIC";
+            if (_connection.State != ObsConnectionState.Connected) return C("#A0A0A0", label + " -");
+            var audio = _obs.Snapshot.AudioInputs.FirstOrDefault(a => a.Matches(input.Name, input.Uuid));
+            if (audio != null && audio.Muted) return C("#FF6B6B", "<b>" + label + " " + _loc.Get("astate.muted") + "</b>");
+            if (!_monitor.TryGetLevel(input.Name, input.Uuid, out var level) || (DateTime.UtcNow - level.Utc).TotalSeconds > 1.5)
+                return C("#A0A0A0", label + " -");
+            var lit = (int)Math.Round((level.PeakDb - ObsMonitor.SilenceDb) / -ObsMonitor.SilenceDb * MeterSegments);
+            lit = Math.Max(0, Math.Min(MeterSegments, lit));
+            var sb = new System.Text.StringBuilder();
+            sb.Append(label).Append(' ');
+            for (var i = 0; i < MeterSegments; i++)
+            {
+                var db = ObsMonitor.SilenceDb + (i + 1) * (-ObsMonitor.SilenceDb / MeterSegments);
+                var color = i >= lit ? "#40404A" : db > -6 ? "#FF4D4D" : db > -20 ? "#FFD166" : "#5BE37D";
+                sb.Append("<color=").Append(color).Append(">|</color>");
+            }
+            var dbText = level.PeakDb <= ObsMonitor.SilenceDb ? "-inf" : level.PeakDb.ToString("0", CultureInfo.InvariantCulture);
+            sb.Append(' ').Append(level.PeakDb > -3 ? C("#FF4D4D", "<b>" + dbText + " dB</b>") : C("#D0D0D0", dbText + " dB"));
+            return sb.ToString();
+        }
+
+        /// <summary>The chosen input, or the first microphone OBS reports.</summary>
+        private InputRef? ResolveMic()
+        {
+            var chosen = _config.Current.Hud.MicInput;
+            if (chosen != null && !string.IsNullOrEmpty(chosen.Name)) return chosen;
+            var mic = _obs.Snapshot.AudioInputs.FirstOrDefault(a => a.Kind != null && a.Kind.Contains("input_capture"));
+            return mic == null ? null : new InputRef { Name = mic.Name, Uuid = mic.Uuid };
         }
 
         private string StatsLine(HudContentConfig show)

@@ -130,6 +130,12 @@ namespace SaberDeck.Core.Config
                 json["configVersion"] = 5;
                 notes.Add("Migrated config to version 5 (OBS profiles).");
             }
+            if (version < 6)
+            {
+                // v6 (1.1.0): mic level, stream warnings, chapters, filter/media steps – all new fields have safe defaults.
+                json["configVersion"] = 6;
+                notes.Add("Migrated config to version 6 (mic level, stream warnings, chapters, filter/media steps).");
+            }
         }
 
         public static void Validate(SaberDeckConfig config, List<string> notes)
@@ -242,6 +248,7 @@ namespace SaberDeck.Core.Config
             if (config.PauseMenu == null) config.PauseMenu = new PauseMenuConfig();
             if (config.Ui == null) config.Ui = new UiConfig();
             if (config.StreamerBot == null) config.StreamerBot = new StreamerBotConfig();
+            if (config.Recording == null) config.Recording = new RecordingConfig();
             if (config.StreamerBot.Port < 1 || config.StreamerBot.Port > 65535) config.StreamerBot.Port = 8080;
             if (string.IsNullOrWhiteSpace(config.StreamerBot.Host)) config.StreamerBot.Host = "127.0.0.1";
             if (string.IsNullOrWhiteSpace(config.StreamerBot.Endpoint)) config.StreamerBot.Endpoint = "/";
