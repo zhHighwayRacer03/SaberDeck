@@ -437,5 +437,7 @@
   "chapters.not_readable": "No se pudo leer el formato de grabación de OBS – los capítulos siguen desactivados.",
   "chapters.off": "Los capítulos están desactivados.",
   "chapters.not_recording": "No hay ninguna grabación en curso.",
-  "chapters.unsupported": "El formato de grabación no admite capítulos."
+  "chapters.unsupported": "El formato de grabación no admite capítulos.",
+  "display.follow_rotation": "Seguir la rotación 360°/90°",
+  "display.follow_rotation_hint": "En los mapas de 360° y 90°, el panel de pausa y el HUD giran con la dirección de juego, como el HUD de Beat Saber. Se aplica desde la siguiente canción."
 }

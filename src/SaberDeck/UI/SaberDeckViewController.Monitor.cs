@@ -41,6 +41,7 @@ namespace SaberDeck.UI
             SetSettingLabel(_tglHudMic, LblHudMic);
             SetSettingLabel(_tglHudWarnings, LblHudWarnings);
             SetSettingLabel(_tglHudHaptics, LblHudHaptics);
+            SetSettingLabel(_tglFollowRotation, LblFollowRotation);
             SetButtonLabel(_btnHapticsTest, LblHapticsTest);
             SetButtonLabel(_btnChapters, LblChaptersButton);
             foreach (var name in new[] { nameof(LblHudMicInput), nameof(LblChapters), nameof(ChapterState), nameof(HudMicInputName) })
@@ -53,6 +54,12 @@ namespace SaberDeck.UI
         [UIObject("btnHapticsTest")] private GameObject? _btnHapticsTest = null;
         [UIObject("btnChapters")] private GameObject? _btnChapters = null;
         [UIObject("rowHudMicInput")] private GameObject? _rowHudMicInput = null;
+        [UIObject("tglFollowRotation")] private GameObject? _tglFollowRotation = null;
+
+        [UIValue("FollowRotation")]
+        private bool FollowRotation { get => _config.Current.Ui.FollowRotation; set { _config.Current.Ui.FollowRotation = value; SaveDisplay(); } }
+        [UIValue("LblFollowRotation")] private string LblFollowRotation => _loc.Get("display.follow_rotation");
+        [UIValue("HintFollowRotation")] private string HintFollowRotation => _loc.Get("display.follow_rotation_hint");
 
         // ---------- mic level ----------
 

@@ -23,6 +23,8 @@ namespace SaberDeck.UI
         private readonly ConfigStore _config;
         private readonly ILog _log;
         private FloatingScreen? _screen;
+        private readonly EnvironmentSpawnRotation? _spawnRotation;
+        private SaberDeck.Platform.SpawnRotationPivot? _pivot;
 
         /// <summary>Size of the pause panel's handle bar; the HUD copies it so both bars look the same.</summary>
         internal static Vector3? HandleScale { get; private set; }
@@ -32,8 +34,10 @@ namespace SaberDeck.UI
             if (_screen != null && _screen.Handle != null) HandleScale = _screen.Handle.transform.localScale;
         }
 
-        public PauseMenuPanel([InjectOptional] PauseController? pause, PauseMenuViewController view, ConfigStore config, ILog log)
+        public PauseMenuPanel([InjectOptional] PauseController? pause, PauseMenuViewController view, ConfigStore config, ILog log,
+            [InjectOptional] EnvironmentSpawnRotation? spawnRotation)
         {
+            _spawnRotation = spawnRotation;
             _pause = pause;
             _view = view;
             _config = config;
@@ -79,6 +83,8 @@ namespace SaberDeck.UI
             if (_screen != null) _screen.HandleReleased -= OnHandleReleased;
             if (_screen != null) UnityEngine.Object.Destroy(_screen.gameObject);
             _screen = null;
+            if (_pivot != null) UnityEngine.Object.Destroy(_pivot.gameObject);
+            _pivot = null;
         }
 
         private void Show()
@@ -96,6 +102,11 @@ namespace SaberDeck.UI
                     SaberDeck.Platform.ScreenUtil.FitHandle(_screen, PanelSize.x);
                     RememberHandle();
                     _screen.SetRootViewController(_view, ViewController.AnimationType.None);
+                    if (_config.Current.Ui.FollowRotation)
+                    {
+                        _pivot = SaberDeck.Platform.SpawnRotationPivot.Create("SaberDeckPausePivot", _spawnRotation);
+                        _pivot?.Adopt(_screen.transform, position, rotation);
+                    }
                 }
                 _screen.gameObject.SetActive(true);
                 SaberDeck.Platform.ScreenUtil.ApplyVisibility(_screen.gameObject, _config.Current.PauseMenu.Content.Visibility);
@@ -137,6 +148,7 @@ namespace SaberDeck.UI
         {
             var p = args.Position;
             var r = args.Rotation;
+            if (_pivot != null) (p, r) = _pivot.ToLocal(p, r); // saved relative to the play direction
             _config.Current.PauseMenu.Position = new[] { p.x, p.y, p.z };
             _config.Current.PauseMenu.Rotation = new[] { r.x, r.y, r.z, r.w };
             _config.Save();

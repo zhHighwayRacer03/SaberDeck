@@ -437,5 +437,7 @@
   "chapters.not_readable": "Das Aufnahmeformat konnte nicht aus OBS gelesen werden – Kapitel bleiben aus.",
   "chapters.off": "Kapitel sind aus.",
   "chapters.not_recording": "Es läuft keine Aufnahme.",
-  "chapters.unsupported": "Das Aufnahmeformat unterstützt keine Kapitel."
+  "chapters.unsupported": "Das Aufnahmeformat unterstützt keine Kapitel.",
+  "display.follow_rotation": "360°/90°-Drehung folgen",
+  "display.follow_rotation_hint": "In 360°- und 90°-Maps drehen sich Pause-Panel und HUD mit der Spielrichtung mit, wie das HUD von Beat Saber. Gilt ab dem nächsten Song."
 }

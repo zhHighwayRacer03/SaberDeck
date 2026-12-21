@@ -388,6 +388,7 @@
         <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleRight' pad-left='1' pad-right='1'>
           <button id='btnHapticsTest' text='~LblHapticsTest' on-click='HapticsTestClicked' pref-width='34' pref-height='6' />
         </horizontal>
+        <toggle-setting id='tglFollowRotation' text='~LblFollowRotation' value='FollowRotation' apply-on-change='true' bind-value='true' hover-hint='~HintFollowRotation' />
         <horizontal pref-height='8' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleLeft' pad-left='1' pad-right='1'>
           <text text='~LblPausePosition' font-size='4' align='Left' flexible-width='1' italics='true' />
           <button id='btnPauseReset' text='~LblReset' on-click='PauseResetClicked' pref-width='26' pref-height='7' />

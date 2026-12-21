@@ -106,6 +106,7 @@ namespace SaberDeck.Tests
                 Assert.Equal(true, fresh.Hud.StreamWarnings, "warnings on (only visible with the HUD)");
                 Assert.Equal(false, fresh.Hud.WarningHaptics, "vibration off");
                 Assert.Equal(false, fresh.Recording.ChapterPerSong, "chapters off");
+                Assert.Equal(true, fresh.Ui.FollowRotation, "panel/HUD follow 360° rotation");
                 var dir = Path.Combine(Path.GetTempPath(), "saberdeck-v6-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(dir);
                 File.WriteAllText(Path.Combine(dir, ConfigStore.FileName), "{\"configVersion\":5,\"hud\":{\"enabled\":true}}");

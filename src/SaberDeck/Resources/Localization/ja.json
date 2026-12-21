@@ -437,5 +437,7 @@
   "chapters.not_readable": "OBS から録画形式を読み取れませんでした – チャプターはオフのままです。",
   "chapters.off": "チャプターはオフです。",
   "chapters.not_recording": "録画が実行されていません。",
-  "chapters.unsupported": "この録画形式はチャプターに対応していません。"
+  "chapters.unsupported": "この録画形式はチャプターに対応していません。",
+  "display.follow_rotation": "360°/90° の回転に追従",
+  "display.follow_rotation_hint": "360° と 90° のマップで、ポーズパネルと HUD がプレイ方向に合わせて回転します（Beat Saber の HUD と同じ）。次の曲から適用されます。"
 }

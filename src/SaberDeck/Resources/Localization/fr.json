@@ -437,5 +437,7 @@
   "chapters.not_readable": "Le format d'enregistrement n'a pas pu être lu depuis OBS – les chapitres restent désactivés.",
   "chapters.off": "Les chapitres sont désactivés.",
   "chapters.not_recording": "Aucun enregistrement en cours.",
-  "chapters.unsupported": "Le format d'enregistrement ne prend pas en charge les chapitres."
+  "chapters.unsupported": "Le format d'enregistrement ne prend pas en charge les chapitres.",
+  "display.follow_rotation": "Suivre la rotation 360°/90°",
+  "display.follow_rotation_hint": "Dans les maps 360° et 90°, le panneau de pause et le HUD tournent avec la direction de jeu, comme le HUD de Beat Saber. S'applique dès la prochaine chanson."
 }

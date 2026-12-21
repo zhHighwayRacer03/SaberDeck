@@ -437,5 +437,7 @@
   "chapters.not_readable": "OBS에서 녹화 형식을 읽을 수 없습니다 – 챕터는 꺼진 상태로 유지됩니다.",
   "chapters.off": "챕터가 꺼져 있습니다.",
   "chapters.not_recording": "진행 중인 녹화가 없습니다.",
-  "chapters.unsupported": "이 녹화 형식은 챕터를 지원하지 않습니다."
+  "chapters.unsupported": "이 녹화 형식은 챕터를 지원하지 않습니다.",
+  "display.follow_rotation": "360°/90° 회전 따라가기",
+  "display.follow_rotation_hint": "360°와 90° 맵에서 일시정지 패널과 HUD가 플레이 방향을 따라 회전합니다(Beat Saber HUD와 같음). 다음 곡부터 적용됩니다."
 }

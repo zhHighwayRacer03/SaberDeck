@@ -148,6 +148,8 @@ namespace SaberDeck.Core.Config
 {
     public sealed class UiConfig
     {
+        /// <summary>In 360°/90° maps the pause panel and HUD turn with the play direction (like Beat Saber's own HUD).</summary>
+        [JsonProperty("followRotation")] public bool FollowRotation { get; set; } = true;
         /// <summary>false (default): audio inputs and sources are limited to the current program scene
         /// (plus OBS' global audio devices). true: show everything.</summary>
         [JsonProperty("showAllSources")] public bool ShowAllSources { get; set; }

@@ -28,10 +28,13 @@ namespace SaberDeck.UI
         private readonly ILog _log;
         private readonly PauseController? _pause;
         private FloatingScreen? _screen;
+        private readonly EnvironmentSpawnRotation? _spawnRotation;
+        private SaberDeck.Platform.SpawnRotationPivot? _pivot;
 
         public HudPanel(HudViewController view, PauseMenuViewController pauseView, ConfigStore config, ILog log,
-            [InjectOptional] PauseController? pause)
+            [InjectOptional] PauseController? pause, [InjectOptional] EnvironmentSpawnRotation? spawnRotation)
         {
+            _spawnRotation = spawnRotation;
             _pause = pause;
             _view = view;
             _pauseView = pauseView;
@@ -57,6 +60,11 @@ namespace SaberDeck.UI
                 _screen.ShowHandle = false;
                 _screen.HandleReleased += OnHandleReleased;
                 _screen.SetRootViewController(_view, ViewController.AnimationType.None);
+                if (_config.Current.Ui.FollowRotation)
+                {
+                    _pivot = SaberDeck.Platform.SpawnRotationPivot.Create("SaberDeckHudPivot", _spawnRotation);
+                    _pivot?.Adopt(_screen.transform, _screen.transform.position, _screen.transform.rotation);
+                }
                 SaberDeck.Platform.ScreenUtil.FitHandle(_screen, OneLine.x);
                 SaberDeck.Platform.ScreenUtil.ApplyVisibility(_screen.gameObject, hud.Content.Visibility);
                 _pauseView.MoveModeChanged += OnMoveModeChanged;
@@ -102,6 +110,8 @@ namespace SaberDeck.UI
             {
                 _screen.HandleReleased -= OnHandleReleased;
                 UnityEngine.Object.Destroy(_screen.gameObject);
+                if (_pivot != null) UnityEngine.Object.Destroy(_pivot.gameObject);
+                _pivot = null;
             }
             _screen = null;
         }
@@ -120,6 +130,7 @@ namespace SaberDeck.UI
         {
             var p = args.Position;
             var r = args.Rotation;
+            if (_pivot != null) (p, r) = _pivot.ToLocal(p, r); // saved relative to the play direction
             _config.Current.Hud.Position = new[] { p.x, p.y, p.z };
             _config.Current.Hud.Rotation = new[] { r.x, r.y, r.z, r.w };
             _config.Save();
