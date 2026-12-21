@@ -49,7 +49,7 @@ Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
   erlaubst). Siehe [Streamer.bot](#streamerbot).
 - **Einstellungen** – OBS-Profile (z. B. «PC» und «Laptop», jedes mit eigenem verschlüsseltem Passwort), Host, Port,
   Passwort, Testen/Verbinden/Trennen, automatisch verbinden (standardmässig aus), automatisch neu verbinden, Sprache,
-  Hauptschalter zum Ausschalten von SaberDeck.
+  Hauptschalter zum Ausschalten von SaberDeck, Fenster **Über** (Version, Links zu GitHub und Ko-fi).
 
 Ausserdem: robuste Verbindung (Zeitlimits, Neuverbindung nach 1–30 s, kein erneuter Versuch nach falschem Passwort,
 veraltete Daten markiert, Aktionen gesperrt, solange OBS nicht erreichbar ist). SaberDeck startet oder stoppt deinen
