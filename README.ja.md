@@ -5,12 +5,12 @@
 
 # SaberDeck
 
-[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.8-blue)](#)
+[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.x%20%7C%201.42.x-blue)](#)
 
 **VR コントローラーで Beat Saber の中から OBS Studio を操作** – シーン、音声、ソース、配信と録画、クイックアクション、
 プライバシーモードを、ヘッドセットを外さずに。
 
-> ⚠️ **1.1.0** – Beat Saber 1.40.8 と OBS 33.0.3（1 台の PC、および LAN 上の別 PC の OBS）、Streamer.bot でテスト済み
+> ⚠️ **1.1.0** – Beat Saber 1.40.8（1.40.0 と 1.42.3 でも）と OBS 33.0.3（1 台の PC、および LAN 上の別 PC の OBS）、Streamer.bot でテスト済み
 > （[テスト結果](docs/TESTING.md)）。実際の公開配信中のテストはまだです。自己責任でご利用ください。
 
 **ダウンロード:** [最新リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
@@ -18,7 +18,7 @@
 | | |
 |---|---|
 | バージョン | 1.1.0 |
-| ゲーム | Beat Saber **1.40.8**（PC VR、Steam/BSManager）– 他バージョンは未テスト |
+| ゲーム | Beat Saber **1.40.0 – 1.40.8** と **1.42.0 – 1.42.3**（PC VR、Steam/BSManager）– 1.40.0、1.40.8、1.42.3 でテスト済み、他バージョンは未テスト |
 | OBS | 内蔵 **obs-websocket 5.x** サーバー付きの OBS Studio 28+ |
 | 必要な Mod | BSIPA 4.3+、BeatSaberMarkupLanguage 1.12+、SiraUtil 3.2+ |
 | ライセンス | SaberDeck License（ソース公開・非商用） |
@@ -69,14 +69,14 @@ Beat Saber の **設定 → Mod Settings → SaberDeck** には同じ情報ペ�
 その他: 安定した接続（タイムアウト、1〜30 秒での再接続、パスワード誤り時は再試行しない、古いデータの表示、OBS に
 接続できない間は操作をロック）。SaberDeck が配信や録画を勝手に開始・停止することはありません。
 
-**言語:** Beat Saber 1.40.8 と同じ – English、Deutsch、Français、Español、日本語、한국어 – で、ゲームの言語に従います。
+**言語:** Beat Saber と同じ – English、Deutsch、Français、Español、日本語、한국어 – で、ゲームの言語に従います。
 fr/es/ja/ko の翻訳は AI で作成されており、まだネイティブスピーカーによる確認を受けていません（[詳細](docs/LANGUAGES.md)）。
 
 ## インストール
 
 1. Mod マネージャー（BSManager / ModAssistant）で依存 Mod をインストール: **BSIPA、BeatSaberMarkupLanguage、SiraUtil**。
 2. Beat Saber を閉じます。
-3. [リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) から `SaberDeck-1.1.0-bs1.40.8.zip` をダウンロードし、Beat Saber 1.40.8 のフォルダーに
+3. [リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) からゲームのバージョンに合った ZIP（`SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` または `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip`）をダウンロードし、Beat Saber のフォルダーに
    展開します（`SaberDeck.dll` は `Plugins` に入ります）。
 4. ゲームを起動 → メインメニュー → **Mods**（左側）→ **SaberDeck**。
 
@@ -161,14 +161,14 @@ SaberDeck では **設定 → Streamer.bot**: オンにして、ホスト/ポー
 ## ソースからビルド
 
 必要なもの: Windows、[.NET SDK 8](https://dotnet.microsoft.com/download)（`winget install Microsoft.DotNet.SDK.8`）、
-Git、Mod 導入済みの Beat Saber 1.40.8。NuGet パッケージは使いません。参照はゲームフォルダーから取得され、リポジトリには
+Git、Mod 導入済みの Beat Saber 1.40.x または 1.42.x（ビルドは指定したゲームフォルダーに合わせます）。NuGet パッケージは使いません。参照はゲームフォルダーから取得され、リポジトリには
 含まれません。
 
 ```powershell
 git clone https://github.com/zhHighwayRacer03/SaberDeck.git
 cd SaberDeck
 .\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Install    # ビルド・テスト・インストール（ゲームは閉じる）
-.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs1.40.8.zip
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs<ゲームバージョン>.zip
 ```
 
 `-BeatSaberDir` の代わりに環境変数 `BEAT_SABER_DIR` も使えます。`-Install` は既存の `SaberDeck.dll` を
@@ -190,7 +190,7 @@ tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket / Strea
 
 | 問題 | 確認事項 |
 |---|---|
-| SaberDeck ボタンがない | `Logs\_latest.log`: BSML と SiraUtil は読み込まれている？ ゲームは 1.40.8？ |
+| SaberDeck ボタンがない | `Logs\_latest.log`: BSML と SiraUtil は読み込まれている？ ゲームは 1.40.x または 1.42.x で、対応する ZIP を使っている？ |
 | 「OBS に接続できません」 | OBS は起動中？ WebSocket サーバーは有効？ ホスト/ポート/プロファイルは正しい？ ファイアウォール（LAN のみ）？ |
 | 「認証に失敗しました」 | *接続情報を表示* のパスワードを使用。SaberDeck は誤ったパスワードで自動再試行しません。 |
 | 「サーバーが obs-websocket 5 として応答しません」 | ポートが違うか、古い obs-websocket 4.x プラグイン。 |
