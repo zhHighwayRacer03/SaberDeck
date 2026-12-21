@@ -10,10 +10,7 @@
 **Controla OBS Studio desde Beat Saber con tus mandos de VR**: escenas, audio, fuentes, stream y grabación, acciones
 rápidas y modo privacidad, sin quitarte el visor.
 
-> [!WARNING]
-> **Mapas de 360° / 90°:** en la versión 1.0.0 el panel de pausa y el HUD **todavía no** giran con la dirección de juego – tras girarte pueden quedar detrás de ti. La corrección llegará con la próxima actualización.
-
-> ⚠️ **1.0.0** – probado en Beat Saber 1.40.8 con OBS 33.0.3 (un PC, y OBS en un segundo PC de la red local) y
+> ⚠️ **1.1.0** – probado en Beat Saber 1.40.8 con OBS 33.0.3 (un PC, y OBS en un segundo PC de la red local) y
 > Streamer.bot, ver [resultados de pruebas](docs/TESTING.md). Aún no probado durante un directo público real.
 > Úsalo bajo tu responsabilidad.
 
@@ -21,7 +18,7 @@ rápidas y modo privacidad, sin quitarte el visor.
 
 | | |
 |---|---|
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Juego | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – otras versiones sin probar |
 | OBS | OBS Studio 28+ con el servidor integrado **obs-websocket 5.x** |
 | Requiere | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -54,6 +51,18 @@ rápidas y modo privacidad, sin quitarte el visor.
   (LIVE/REC/privacidad/OBS, opcional FPS/CPU/fotogramas omitidos/bitrate). Se pueden mover (icono de candado),
   opcionalmente también en el menú principal; se muestran solo en pausa o durante toda la canción; visibles **solo en el
   visor** (no en la ventana de escritorio, Camera2 ni el stream), solo en el stream, o en ambos.
+- **Novedades en 1.1:**
+  - **Nivel del micrófono** en el HUD (opcional): barra en directo con pico en dB, entrada seleccionable, «silenciado»
+    si está silenciado.
+  - **Avisos del stream** en el HUD mientras emites: fotogramas omitidos, red saturada, reconexión. Vibración de los
+    mandos opcional (desactivada por defecto, con botón de prueba).
+  - **Capítulo por canción** (desactivado por defecto): una marca de capítulo al empezar cada canción (canción,
+    artista, mapper, modo, dificultad, duración) y al final (tiempo jugado / duración). Solo si OBS graba en
+    Hybrid MP4/MOV – SaberDeck comprueba primero el formato y, si no, sigue desactivado.
+  - **Pasos de filtro y multimedia** para acciones rápidas: activar/desactivar un filtro de fuente, reproducir/pausar/
+    detener/reiniciar una fuente multimedia, ambos elegidos de una lista.
+  - **Mapas de 360° / 90°:** el panel de pausa y el HUD giran suavemente con la dirección de juego, como el HUD del
+    juego (opción, activada por defecto).
 - **Streamer.bot** (opcional, desactivado por defecto) – un paso de una acción rápida puede ejecutar una acción de
   Streamer.bot, y Streamer.bot puede ejecutar tus acciones rápidas o cambiar el modo privado (solo si lo permites).
   Ver [Streamer.bot](#streamerbot).
@@ -77,7 +86,7 @@ del juego. Las traducciones fr/es/ja/ko se crearon con IA y aún no las han revi
 
 1. Instala las dependencias con tu gestor de mods (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Cierra Beat Saber.
-3. Descarga `SaberDeck-1.0.0-bs1.40.8.zip` desde las [versiones](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) y extráelo en tu carpeta de
+3. Descarga `SaberDeck-1.1.0-bs1.40.8.zip` desde las [versiones](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) y extráelo en tu carpeta de
    Beat Saber 1.40.8 (`SaberDeck.dll` va en `Plugins`).
 4. Inicia el juego → menú principal → **Mods** (izquierda) → **SaberDeck**.
 
@@ -214,7 +223,8 @@ tests/SaberDeck.Tests/      ejecutor de pruebas + servidores obs-websocket y Str
 
 | Versión | Contenido |
 |---|---|
-| 1.0.0 | Primera versión – todo lo listado en Funciones *(actual)* |
+| 1.0.0 | Primera versión – todo lo listado en Funciones |
+| 1.1.0 | Nivel del micrófono y avisos del stream en el HUD, capítulo por canción, pasos de filtro y multimedia, corrección 360°/90° *(actual)* |
 | más adelante | Mejoras e ideas mediante issues |
 
 ## Apoyar
