@@ -5,12 +5,12 @@
 
 # SaberDeck
 
-[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.8-blue)](#)
+[![release](https://img.shields.io/github/v/release/zhHighwayRacer03/SaberDeck?label=release&color=orange)](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) [![downloads](https://img.shields.io/github/downloads/zhHighwayRacer03/SaberDeck/total?label=downloads)](https://github.com/zhHighwayRacer03/SaberDeck/releases) [![License](https://img.shields.io/badge/License-SaberDeck%20License-green)](LICENSE) [![Beat Saber](https://img.shields.io/badge/Beat%20Saber-1.40.x%20%7C%201.42.x-blue)](#)
 
 **VR 컨트롤러로 Beat Saber 안에서 OBS Studio를 제어** – 장면, 오디오, 소스, 방송과 녹화, 빠른 액션, 개인정보 모드를
 헤드셋을 벗지 않고 사용합니다.
 
-> ⚠️ **1.1.0** – Beat Saber 1.40.8과 OBS 33.0.3(PC 한 대, 그리고 LAN의 다른 PC에 있는 OBS), Streamer.bot으로 테스트했습니다
+> ⚠️ **1.1.0** – Beat Saber 1.40.8(1.40.0과 1.42.3에서도)과 OBS 33.0.3(PC 한 대, 그리고 LAN의 다른 PC에 있는 OBS), Streamer.bot으로 테스트했습니다
 > ([테스트 결과](docs/TESTING.md)). 실제 공개 생방송 중에는 아직 테스트하지 않았습니다. 사용에 따른 책임은 본인에게 있습니다.
 
 **다운로드:** [최신 릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
@@ -18,7 +18,7 @@
 | | |
 |---|---|
 | 버전 | 1.1.0 |
-| 게임 | Beat Saber **1.40.8** (PC VR, Steam/BSManager) – 다른 버전은 미검증 |
+| 게임 | Beat Saber **1.40.0 – 1.40.8** 및 **1.42.0 – 1.42.3** (PC VR, Steam/BSManager) – 1.40.0, 1.40.8, 1.42.3에서 테스트함, 다른 버전은 미검증 |
 | OBS | 내장 **obs-websocket 5.x** 서버가 있는 OBS Studio 28+ |
 | 필요 | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
 | 라이선스 | SaberDeck License (소스 공개, 비상업적) |
@@ -65,14 +65,14 @@ Beat Saber **설정 → Mod Settings → SaberDeck**에는 같은 정보 페이�
 또한: 안정적인 연결(타임아웃, 1~30초 재연결, 잘못된 비밀번호는 재시도 안 함, 오래된 데이터 표시, OBS에 연결할 수
 없는 동안 동작 잠금). SaberDeck은 방송이나 녹화를 스스로 시작하거나 중지하지 않습니다.
 
-**언어:** Beat Saber 1.40.8과 동일 – English, Deutsch, Français, Español, 日本語, 한국어 – 게임 언어를 따릅니다.
+**언어:** Beat Saber와 동일 – English, Deutsch, Français, Español, 日本語, 한국어 – 게임 언어를 따릅니다.
 fr/es/ja/ko 번역은 AI로 만들었으며 아직 원어민 검토를 받지 않았습니다([자세히](docs/LANGUAGES.md)).
 
 ## 설치
 
 1. 모드 관리자(BSManager / ModAssistant)로 필수 모드 설치: **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Beat Saber를 닫습니다.
-3. [릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)에서 `SaberDeck-1.1.0-bs1.40.8.zip`을 내려받아 Beat Saber 1.40.8 폴더에 압축을
+3. [릴리스](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)에서 게임 버전에 맞는 ZIP(`SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` 또는 `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip`)을 내려받아 Beat Saber 폴더에 압축을
    풉니다(`SaberDeck.dll`은 `Plugins`에 들어갑니다).
 4. 게임 시작 → 메인 메뉴 → **Mods**(왼쪽) → **SaberDeck**.
 
@@ -157,13 +157,13 @@ SaberDeck에서 **설정 → Streamer.bot**: 켜고, 호스트/포트, Streamer.
 ## 소스에서 빌드
 
 필요: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download)(`winget install Microsoft.DotNet.SDK.8`), Git,
-모드가 설치된 Beat Saber 1.40.8. NuGet 패키지는 사용하지 않으며, 참조는 게임 폴더에서 가져오고 저장소에 포함되지 않습니다.
+모드가 설치된 Beat Saber 1.40.x 또는 1.42.x(빌드는 지정한 게임 폴더를 따릅니다). NuGet 패키지는 사용하지 않으며, 참조는 게임 폴더에서 가져오고 저장소에 포함되지 않습니다.
 
 ```powershell
 git clone https://github.com/zhHighwayRacer03/SaberDeck.git
 cd SaberDeck
 .\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Install    # 빌드, 테스트, 설치(게임 종료 상태)
-.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs1.40.8.zip
+.\Build-SaberDeck.ps1 -BeatSaberDir "C:\path\to\Beat Saber" -Package    # artifacts\SaberDeck-<version>-bs<게임 버전>.zip
 ```
 
 `-BeatSaberDir` 대신 환경 변수 `BEAT_SABER_DIR`를 사용할 수 있습니다. `-Install`은 기존 `SaberDeck.dll`을
@@ -185,7 +185,7 @@ tests/SaberDeck.Tests/      테스트 실행기 + 모의 obs-websocket·Streamer
 
 | 문제 | 확인할 것 |
 |---|---|
-| SaberDeck 버튼이 없음 | `Logs\_latest.log`: BSML과 SiraUtil이 로드되었나요? 게임이 1.40.8인가요? |
+| SaberDeck 버튼이 없음 | `Logs\_latest.log`: BSML과 SiraUtil이 로드되었나요? 게임이 1.40.x 또는 1.42.x이고 맞는 ZIP을 썼나요? |
 | "OBS에 연결할 수 없음" | OBS 실행 중? WebSocket 서버 사용? 호스트/포트/프로필이 맞나요? 방화벽(LAN만)? |
 | "인증 실패" | *연결 정보 표시*의 비밀번호 사용. SaberDeck은 잘못된 비밀번호를 자동으로 재시도하지 않습니다. |
 | "서버가 obs-websocket 5처럼 응답하지 않음" | 잘못된 포트 또는 오래된 obs-websocket 4.x 플러그인. |
