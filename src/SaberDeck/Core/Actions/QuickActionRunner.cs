@@ -174,8 +174,9 @@ namespace SaberDeck.Core.Actions
                 }
                 case QuickStepTypes.Stream:
                 {
-                    var start = step.Mode == "start";
-                    if (start == obs.Snapshot.Stream.Active) return null;
+                    var live = obs.Snapshot.Stream.Active;
+                    var start = step.Mode == "start" || (step.Mode == "toggle" && !live);
+                    if (start == live) return null; // already in the wanted state
                     return await OutputAndWait(start ? ObsOutputAction.StartStream : ObsOutputAction.StopStream,
                         s => s.Stream.Active == start, OutputConfirmTimeout).ConfigureAwait(false);
                 }

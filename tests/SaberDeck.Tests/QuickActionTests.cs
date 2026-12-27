@@ -149,6 +149,10 @@ namespace SaberDeck.Tests
                     Assert.True((await runner.RunAsync(A(QuickStepTypes.Stream, "start"))).Success, "already running = fine");
                     Assert.True((await runner.RunAsync(A(QuickStepTypes.Stream, "stop"))).Success, "stream stop");
                     Assert.True(!server.StreamActive, "stream off");
+                    Assert.True((await runner.RunAsync(A(QuickStepTypes.Stream, "toggle"))).Success, "stream toggle on");
+                    Assert.True(server.StreamActive, "toggle must start the stream when it is off");
+                    Assert.True((await runner.RunAsync(A(QuickStepTypes.Stream, "toggle"))).Success, "stream toggle off");
+                    Assert.True(!server.StreamActive, "toggle must stop the stream when it is live");
                     Assert.True((await runner.RunAsync(A(QuickStepTypes.SaveReplay, "start"))).Success, "replay start");
                     Assert.True(server.ReplayActive, "replay on");
                     Assert.True((await runner.RunAsync(A(QuickStepTypes.SaveReplay, "save"))).Success, "save");
