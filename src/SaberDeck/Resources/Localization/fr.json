@@ -410,9 +410,8 @@
   "warn.frames": "IMAGES",
   "hud.mic": "Afficher le niveau du micro",
   "hud.mic_hint": "Une barre de niveau de ton micro dans le HUD (vert = bon, jaune = fort, rouge = trop fort).",
-  "hud.mic_input": "Niveau de",
-  "hud.mic_auto": "automatique (premier micro)",
-  "hud.mic_choose": "à choisir dans Panneau & HUD",
+  "hud.mic_auto": "automatique",
+  "hud.mic_choose": "à choisir dans Paramètres",
   "hud.mic_no_inputs": "OBS ne signale encore aucune entrée audio.",
   "hud.warnings": "Alertes de stream",
   "hud.warnings_hint": "Pendant le stream : alerte rouge dans le HUD quand OBS saute des images, que le réseau est saturé ou que le stream se reconnecte.",
@@ -439,5 +438,7 @@
   "chapters.not_recording": "Aucun enregistrement en cours.",
   "chapters.unsupported": "Le format d'enregistrement ne prend pas en charge les chapitres.",
   "display.follow_rotation": "Suivre la rotation 360°/90°",
-  "display.follow_rotation_hint": "Dans les maps 360° et 90°, le panneau de pause et le HUD tournent avec la direction de jeu, comme le HUD de Beat Saber. S'applique dès la prochaine chanson."
+  "display.follow_rotation_hint": "Dans les maps 360° et 90°, le panneau de pause et le HUD tournent avec la direction de jeu, comme le HUD de Beat Saber. S'applique dès la prochaine chanson.",
+  "settings.main_mic": "Micro principal",
+  "settings.main_mic_hint": "Ton micro dans OBS. Le HUD affiche son niveau, le HUD et le panneau de pause indiquent quand il est coupé."
 }

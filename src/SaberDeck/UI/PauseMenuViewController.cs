@@ -53,10 +53,13 @@ namespace SaberDeck.UI
         [UIObject("pauseStatus")] private GameObject? _statusText = null;
         private SaberDeck.Core.Config.ConfigStore _config = null!;
 
+        private LanguageService? _language;
+
         [Inject]
         public void Construct(ActionsService actions, ObsController obs, ObsConnectionManager connection, Localizer loc,
-            SaberDeck.Core.Config.ConfigStore config)
+            SaberDeck.Core.Config.ConfigStore config, [InjectOptional] LanguageService? language)
         {
+            _language = language;
             _config = config;
             _actions = actions;
             _obs = obs;
@@ -76,6 +79,12 @@ namespace SaberDeck.UI
             _connection.StateChanged += _refresh.Request;
             _actions.Privacy.Changed += _refresh.Request;
             _actions.StatesChanged += _refresh.Request;
+            if (_language != null)
+            {
+                _language.Refresh(); // the game language may have changed since the panel was built
+                _language.LanguageChanged += OnLanguageChanged;
+            }
+            ApplyStaticTexts();
             _confirmActionId = null;
             _ = _actions.RefreshItemStatesAsync();
             Refresh();
@@ -90,6 +99,7 @@ namespace SaberDeck.UI
             _connection.StateChanged -= _refresh.Request;
             _actions.Privacy.Changed -= _refresh.Request;
             _actions.StatesChanged -= _refresh.Request;
+            if (_language != null) _language.LanguageChanged -= OnLanguageChanged;
             base.DidDeactivate(removedFromHierarchy, screenSystemDisabling);
         }
 
@@ -119,9 +129,26 @@ namespace SaberDeck.UI
                 var parts = "OBS: " + Color("#5BE37D", _loc.Get("state.connected"));
                 if (snap.Stream.Active) parts += "  " + Color("#FF6B6B", _loc.Get("dash.live"));
                 if (snap.Record.Active) parts += "  " + Color(snap.Record.Paused ? "#FFD166" : "#FF6B6B", snap.Record.Paused ? _loc.Get("dash.record_paused") : _loc.Get("dash.recording"));
+                var mic = MainMic.Find(_config.Current, snap);
+                if (mic != null && mic.Muted) parts += "  " + Color("#FF6B6B", "MIC " + _loc.Get("astate.muted"));
                 if (_actions.Privacy.Active) parts += "\n" + Color("#FF6B6B", "<b>" + _loc.Get("privacy.title") + ": " + _loc.Get("privacy.active") + "</b>");
                 return parts;
             }
+        }
+
+        private void OnLanguageChanged()
+        {
+            ApplyStaticTexts();
+            _message = string.Empty;
+            NotifyPropertyChanged(nameof(MessageText));
+            Refresh();
+        }
+
+        /// <summary>Texts BSML only reads once when the panel is built.</summary>
+        private void ApplyStaticTexts()
+        {
+            NotifyPropertyChanged(nameof(HintLock));
+            NotifyPropertyChanged(nameof(LblPrivacy));
         }
 
         [UIValue("HintLock")] private string HintLock => _loc.Get("pause.lock_hint");

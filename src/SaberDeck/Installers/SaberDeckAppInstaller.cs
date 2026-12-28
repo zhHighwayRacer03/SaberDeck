@@ -30,7 +30,7 @@ namespace SaberDeck.Installers
             Container.BindInstance(_secrets).AsSingle();
             Container.Bind<ILog>().FromInstance(_log).AsSingle();
             Container.Bind<Localizer>().FromInstance(new Localizer(EmbeddedResources.LocalizationTable, _log)).AsSingle();
-            Container.Bind<LanguageService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<LanguageService>().AsSingle();
 
             var connection = new ObsConnectionManager(ConnectionSettingsFactory.Create(_config, _secrets), _log);
             Container.BindInterfacesAndSelfTo<ObsConnectionManager>().FromInstance(connection).AsSingle();

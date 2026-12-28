@@ -9,7 +9,7 @@ using Zenject;
 namespace SaberDeck
 {
     /// <summary>Decides the UI language: follow Beat Saber (default) or the manual choice; English fallback.</summary>
-    internal sealed class LanguageService
+    internal sealed class LanguageService : IDisposable
     {
         private readonly ConfigStore _config;
         private readonly Localizer _localizer;
@@ -21,6 +21,26 @@ namespace SaberDeck
             _config = config;
             _localizer = localizer;
             _log = log;
+            GameLanguageWatcher.Changed += OnGameLanguageChanged;
+        }
+
+        /// <summary>Raised on the main thread when the SaberDeck UI language changed (game language switched while
+        /// following the game, or a manual choice). Panels and the HUD re-read their texts.</summary>
+        public event Action? LanguageChanged;
+
+        public void Dispose() => GameLanguageWatcher.Changed -= OnGameLanguageChanged;
+
+        private void OnGameLanguageChanged()
+        {
+            if (Refresh()) LanguageChanged?.Invoke();
+        }
+
+        /// <summary>Like <see cref="Refresh"/>, and tells every listener when the language changed.</summary>
+        public bool RefreshAndNotify()
+        {
+            var changed = Refresh();
+            if (changed) LanguageChanged?.Invoke();
+            return changed;
         }
 
         /// <summary>Raw name of the game's language (for display), if known.</summary>
@@ -30,6 +50,7 @@ namespace SaberDeck
         /// <summary>Re-evaluates the language. Returns true if the UI language changed.</summary>
         public bool Refresh()
         {
+            GameLanguageWatcher.EnsureRegistered(_log);
             var (code, raw) = GameLanguage.Detect(_log);
             GameLanguageCode = code;
             GameLanguageRaw = raw;

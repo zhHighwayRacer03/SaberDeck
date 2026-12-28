@@ -33,7 +33,6 @@ namespace SaberDeck.UI
             NotifyPropertyChanged(nameof(ChapterState));
             NotifyPropertyChanged(nameof(LblChaptersButton));
             NotifyPropertyChanged(nameof(HudMicInputName));
-            SetRowShown(_rowHudMicInput, HudCfg.ShowMicLevel);
         }
 
         private void ApplyLanguageMonitor()
@@ -53,7 +52,6 @@ namespace SaberDeck.UI
         [UIObject("tglHudHaptics")] private GameObject? _tglHudHaptics = null;
         [UIObject("btnHapticsTest")] private GameObject? _btnHapticsTest = null;
         [UIObject("btnChapters")] private GameObject? _btnChapters = null;
-        [UIObject("rowHudMicInput")] private GameObject? _rowHudMicInput = null;
         [UIObject("tglFollowRotation")] private GameObject? _tglFollowRotation = null;
 
         [UIValue("FollowRotation")]
@@ -71,24 +69,24 @@ namespace SaberDeck.UI
             {
                 HudCfg.ShowMicLevel = value;
                 SaveDisplayNow();
-                SetRowShown(_rowHudMicInput, value);
             }
         }
 
-        /// <summary>Index 0 = automatic (first microphone), then the audio inputs OBS reports.</summary>
+        /// <summary>Main microphone (Settings tab). Index 0 = automatic (first microphone), then the audio inputs OBS reports.</summary>
         private void StepMicInput(int delta)
         {
             var inputs = _obs.Snapshot.AudioInputs;
             if (inputs.Count == 0)
             {
-                SetDisplayMessage(Warn(_loc.Get("hud.mic_no_inputs")));
+                SetSettingsMessage(Warn(_loc.Get("hud.mic_no_inputs")));
                 return;
             }
-            var current = HudCfg.MicInput;
+            var current = _config.Current.MainMic;
             var index = current == null ? 0 : inputs.ToList().FindIndex(i => i.Matches(current.Name, current.Uuid)) + 1;
             index = Mod(index + delta, inputs.Count + 1);
-            HudCfg.MicInput = index == 0 ? null : new InputRef { Name = inputs[index - 1].Name, Uuid = inputs[index - 1].Uuid };
-            SaveDisplayNow();
+            _config.Current.MainMic = index == 0 ? null : new InputRef { Name = inputs[index - 1].Name, Uuid = inputs[index - 1].Uuid };
+            _config.Save();
+            SetSettingsMessage(string.Empty);
             NotifyPropertyChanged(nameof(HudMicInputName));
         }
 
@@ -96,9 +94,15 @@ namespace SaberDeck.UI
         [UIAction("MicInputNext")] private void MicInputNext() => StepMicInput(1);
 
         [UIValue("HudMicInputName")]
-        private string HudMicInputName => HudCfg.MicInput == null
-            ? Color(Grey, _loc.Get("hud.mic_auto"))
-            : Escape(HudCfg.MicInput.Name);
+        private string HudMicInputName
+        {
+            get
+            {
+                if (_config.Current.MainMic != null) return Escape(_config.Current.MainMic.Name);
+                var auto = MainMic.Resolve(_config.Current, _obs.Snapshot);
+                return Color(Grey, _loc.Get("hud.mic_auto") + (auto != null ? ": " + Escape(auto.Name) : string.Empty));
+            }
+        }
 
         // ---------- stream warnings ----------
 
@@ -199,7 +203,8 @@ namespace SaberDeck.UI
 
         [UIValue("LblHudMic")] private string LblHudMic => _loc.Get("hud.mic");
         [UIValue("HintHudMic")] private string HintHudMic => _loc.Get("hud.mic_hint");
-        [UIValue("LblHudMicInput")] private string LblHudMicInput => _loc.Get("hud.mic_input");
+        [UIValue("LblHudMicInput")] private string LblHudMicInput => _loc.Get("settings.main_mic");
+        [UIValue("HintMainMic")] private string HintMainMic => _loc.Get("settings.main_mic_hint");
         [UIValue("LblHudWarnings")] private string LblHudWarnings => _loc.Get("hud.warnings");
         [UIValue("HintHudWarnings")] private string HintHudWarnings => _loc.Get("hud.warnings_hint");
         [UIValue("LblHudHaptics")] private string LblHudHaptics => _loc.Get("hud.haptics");

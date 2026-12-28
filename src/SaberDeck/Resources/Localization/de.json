@@ -410,9 +410,8 @@
   "warn.frames": "FRAMES",
   "hud.mic": "Mikro-Pegel anzeigen",
   "hud.mic_hint": "Ein Pegelbalken deines Mikros im HUD (grün = gut, gelb = laut, rot = zu laut).",
-  "hud.mic_input": "Pegel von",
-  "hud.mic_auto": "automatisch (erstes Mikro)",
-  "hud.mic_choose": "unter Panel & HUD wählen",
+  "hud.mic_auto": "automatisch",
+  "hud.mic_choose": "in Einstellungen wählen",
   "hud.mic_no_inputs": "OBS meldet noch keine Audio-Eingänge.",
   "hud.warnings": "Stream-Warnungen",
   "hud.warnings_hint": "Beim Streamen: rote Warnung im HUD, wenn OBS Frames auslässt, das Netzwerk überlastet ist oder der Stream neu verbindet.",
@@ -439,5 +438,7 @@
   "chapters.not_recording": "Es läuft keine Aufnahme.",
   "chapters.unsupported": "Das Aufnahmeformat unterstützt keine Kapitel.",
   "display.follow_rotation": "360°/90°-Drehung folgen",
-  "display.follow_rotation_hint": "In 360°- und 90°-Maps drehen sich Pause-Panel und HUD mit der Spielrichtung mit, wie das HUD von Beat Saber. Gilt ab dem nächsten Song."
+  "display.follow_rotation_hint": "In 360°- und 90°-Maps drehen sich Pause-Panel und HUD mit der Spielrichtung mit, wie das HUD von Beat Saber. Gilt ab dem nächsten Song.",
+  "settings.main_mic": "Haupt-Mikrofon",
+  "settings.main_mic_hint": "Dein Mikrofon in OBS. Das HUD zeigt seinen Pegel, HUD und Pause-Panel zeigen, wenn es stumm ist."
 }

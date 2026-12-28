@@ -410,9 +410,8 @@
   "warn.frames": "프레임",
   "hud.mic": "마이크 레벨 표시",
   "hud.mic_hint": "HUD에 마이크 레벨 막대를 표시합니다(초록 = 좋음, 노랑 = 큼, 빨강 = 너무 큼).",
-  "hud.mic_input": "레벨 대상",
-  "hud.mic_auto": "자동(첫 번째 마이크)",
-  "hud.mic_choose": "패널 & HUD에서 선택",
+  "hud.mic_auto": "자동",
+  "hud.mic_choose": "설정에서 선택",
   "hud.mic_no_inputs": "OBS가 아직 오디오 입력을 보고하지 않았습니다.",
   "hud.warnings": "방송 경고",
   "hud.warnings_hint": "방송 중 OBS가 프레임을 놓치거나 네트워크가 혼잡하거나 방송이 재연결될 때 HUD에 빨간 경고를 표시합니다.",
@@ -439,5 +438,7 @@
   "chapters.not_recording": "진행 중인 녹화가 없습니다.",
   "chapters.unsupported": "이 녹화 형식은 챕터를 지원하지 않습니다.",
   "display.follow_rotation": "360°/90° 회전 따라가기",
-  "display.follow_rotation_hint": "360°와 90° 맵에서 일시정지 패널과 HUD가 플레이 방향을 따라 회전합니다(Beat Saber HUD와 같음). 다음 곡부터 적용됩니다."
+  "display.follow_rotation_hint": "360°와 90° 맵에서 일시정지 패널과 HUD가 플레이 방향을 따라 회전합니다(Beat Saber HUD와 같음). 다음 곡부터 적용됩니다.",
+  "settings.main_mic": "메인 마이크",
+  "settings.main_mic_hint": "OBS의 내 마이크입니다. HUD에 레벨을 표시하고, 음소거되면 HUD와 일시정지 패널에 표시합니다."
 }

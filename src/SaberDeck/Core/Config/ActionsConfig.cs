@@ -208,7 +208,7 @@ namespace SaberDeck.Core.Config
         [JsonProperty("rotation", NullValueHandling = NullValueHandling.Ignore)] public float[]? Rotation { get; set; }
         /// <summary>Level bar of one audio input (e.g. the microphone) in the HUD. Off by default.</summary>
         [JsonProperty("showMicLevel")] public bool ShowMicLevel { get; set; }
-        /// <summary>Input for the level bar; null = the first microphone/aux input OBS reports.</summary>
+        /// <summary>Only read from configs before version 7; moved to <see cref="SaberDeckConfig.MainMic"/>.</summary>
         [JsonProperty("micInput", NullValueHandling = NullValueHandling.Ignore)] public InputRef? MicInput { get; set; }
         /// <summary>Warn in the HUD about skipped frames, congestion and reconnects while streaming.</summary>
         [JsonProperty("streamWarnings")] public bool StreamWarnings { get; set; } = true;

@@ -136,6 +136,17 @@ namespace SaberDeck.Core.Config
                 json["configVersion"] = 6;
                 notes.Add("Migrated config to version 6 (mic level, stream warnings, chapters, filter/media steps).");
             }
+            if (version < 7)
+            {
+                // v7 (1.2.0): one main microphone in the settings instead of a HUD-only choice.
+                if (json["hud"] is JObject hud && hud["micInput"] is JObject mic && json["mainMic"] == null)
+                {
+                    json["mainMic"] = mic.DeepClone();
+                    hud.Remove("micInput");
+                }
+                json["configVersion"] = 7;
+                notes.Add("Migrated config to version 7 (main microphone).");
+            }
         }
 
         public static void Validate(SaberDeckConfig config, List<string> notes)
@@ -169,6 +180,13 @@ namespace SaberDeck.Core.Config
                 notes.Add("Unsupported manual language '" + config.Language.Manual + "'; using en.");
                 config.Language.Manual = SupportedLanguages.Fallback;
             }
+            if (config.Hud != null && config.Hud.MicInput != null)
+            {
+                if (config.MainMic == null) config.MainMic = config.Hud.MicInput;
+                config.Hud.MicInput = null;
+            }
+            if (config.MainMic != null && string.IsNullOrWhiteSpace(config.MainMic.Name) && string.IsNullOrWhiteSpace(config.MainMic.Uuid))
+                config.MainMic = null;
             ValidateActions(config, notes);
             config.ConfigVersion = SaberDeckConfig.CurrentVersion;
         }

@@ -30,9 +30,13 @@ namespace SaberDeck.UI
         private string StatsOwner => "hud-" + GetInstanceID();
         private string _shown = string.Empty;
 
+        private LanguageService? _language;
+
         [Inject]
-        public void Construct(ObsController obs, ObsConnectionManager connection, ActionsService actions, Localizer loc, ConfigStore config, ObsMonitor monitor)
+        public void Construct(ObsController obs, ObsConnectionManager connection, ActionsService actions, Localizer loc, ConfigStore config, ObsMonitor monitor,
+            [InjectOptional] LanguageService? language)
         {
+            _language = language;
             _monitor = monitor;
             _config = config;
             _obs = obs;
@@ -45,6 +49,7 @@ namespace SaberDeck.UI
         {
             base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
             _active = true;
+            _language?.Refresh(); // the game language may have changed since the HUD was built
             if (_config.Current.Hud.Content.AnyStats) _obs.SetStatisticsWanted(StatsOwner, true);
             if (_config.Current.Hud.ShowMicLevel) _monitor.SetMetersWanted(MeterOwner, true);
             StartCoroutine(Tick());
@@ -147,14 +152,7 @@ namespace SaberDeck.UI
             return sb.ToString();
         }
 
-        /// <summary>The chosen input, or the first microphone OBS reports.</summary>
-        private InputRef? ResolveMic()
-        {
-            var chosen = _config.Current.Hud.MicInput;
-            if (chosen != null && !string.IsNullOrEmpty(chosen.Name)) return chosen;
-            var mic = _obs.Snapshot.AudioInputs.FirstOrDefault(a => a.Kind != null && a.Kind.Contains("input_capture"));
-            return mic == null ? null : new InputRef { Name = mic.Name, Uuid = mic.Uuid };
-        }
+        private InputRef? ResolveMic() => MainMic.Resolve(_config.Current, _obs.Snapshot);
 
         private string StatsLine(HudContentConfig show)
         {

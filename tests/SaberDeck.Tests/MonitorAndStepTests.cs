@@ -148,6 +148,35 @@ namespace SaberDeck.Tests
                 Assert.True(cfg.Recording != null && !cfg.Recording.ChapterPerSong, "recording section");
             });
 
+            Program.Add("1.2: the HUD microphone moves to the main microphone setting (config v7)", () =>
+            {
+                var dir = Path.Combine(Path.GetTempPath(), "saberdeck-v7-" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(dir);
+                File.WriteAllText(Path.Combine(dir, ConfigStore.FileName),
+                    "{\"configVersion\":6,\"hud\":{\"showMicLevel\":true,\"micInput\":{\"name\":\"Mikrofon\",\"uuid\":\"mic-1\"}}}");
+                var cfg = new ConfigStore(dir, NullLog.Instance).Load();
+                Assert.Equal(7, cfg.ConfigVersion, "migrated to 7");
+                Assert.True(cfg.MainMic != null && cfg.MainMic.Name == "Mikrofon" && cfg.MainMic.Uuid == "mic-1", "main mic taken over");
+                Assert.True(cfg.Hud.MicInput == null, "old HUD field cleared");
+                Assert.Equal(true, cfg.Hud.ShowMicLevel, "level bar setting kept");
+                Assert.True(new SaberDeckConfig().MainMic == null, "new config: automatic");
+            });
+
+            Program.Add("1.2: main microphone resolves the chosen input, else the first microphone", () =>
+            {
+                var snap = ObsSnapshot.Empty.WithAudio(new[]
+                {
+                    new ObsAudioInput("Desktop", "d", "wasapi_output_capture", false, 0),
+                    new ObsAudioInput("Steam mic", "s", "wasapi_input_capture", false, 0),
+                    new ObsAudioInput("Mikrofon", "m", "wasapi_input_capture", true, 0),
+                });
+                var cfg = new SaberDeckConfig();
+                Assert.Equal("Steam mic", MainMic.Resolve(cfg, snap)!.Name, "automatic = first microphone");
+                cfg.MainMic = new InputRef { Name = "Mikrofon (old name)", Uuid = "m" };
+                Assert.Equal(true, MainMic.Find(cfg, snap)!.Muted, "chosen mic found by uuid, muted state");
+                Assert.True(MainMic.Resolve(cfg, ObsSnapshot.Empty.WithAudio(new ObsAudioInput[0])) != null, "chosen mic stays chosen while OBS is empty");
+            });
+
             Program.Add("1.1: filter and media are step types with their modes; neither asks for confirmation", () =>
             {
                 Assert.True(QuickStepTypes.All.Contains(QuickStepTypes.Filter) && QuickStepTypes.All.Contains(QuickStepTypes.Media), "listed");

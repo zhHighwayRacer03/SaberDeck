@@ -410,9 +410,8 @@
   "warn.frames": "FRAMES",
   "hud.mic": "Show mic level",
   "hud.mic_hint": "A level bar of your microphone in the HUD (green = good, yellow = loud, red = too loud).",
-  "hud.mic_input": "Level of",
-  "hud.mic_auto": "automatic (first microphone)",
-  "hud.mic_choose": "choose in Panel & HUD",
+  "hud.mic_auto": "automatic",
+  "hud.mic_choose": "choose in Settings",
   "hud.mic_no_inputs": "OBS reports no audio inputs yet.",
   "hud.warnings": "Stream warnings",
   "hud.warnings_hint": "While streaming: a red warning in the HUD when OBS skips frames, the network is congested or the stream reconnects.",
@@ -439,5 +438,7 @@
   "chapters.not_recording": "No recording is running.",
   "chapters.unsupported": "The recording format does not support chapters.",
   "display.follow_rotation": "Follow 360°/90° rotation",
-  "display.follow_rotation_hint": "In 360° and 90° maps the pause panel and HUD turn with the play direction, like Beat Saber's own HUD. Applies from the next song."
+  "display.follow_rotation_hint": "In 360° and 90° maps the pause panel and HUD turn with the play direction, like Beat Saber's own HUD. Applies from the next song.",
+  "settings.main_mic": "Main microphone",
+  "settings.main_mic_hint": "Your microphone in OBS. The HUD shows its level and the HUD and pause panel show when it is muted."
 }

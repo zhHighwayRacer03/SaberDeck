@@ -108,6 +108,7 @@ namespace SaberDeck.UI
             _obs.SnapshotChanged += OnBackgroundChange;
             _obs.ReplaySaved += OnReplaySaved;
             _connection.StateChanged += OnBackgroundChange;
+            _language.LanguageChanged += OnLanguageChanged;
             OnActivateActions();
             OnActivateStreamerBot();
             OnActivateMonitor();
@@ -123,6 +124,7 @@ namespace SaberDeck.UI
             _obs.ReplaySaved -= OnReplaySaved;
             _obs.SetStatisticsWanted(false);
             _connection.StateChanged -= OnBackgroundChange;
+            _language.LanguageChanged -= OnLanguageChanged;
             OnDeactivateActions();
             OnDeactivateStreamerBot();
             OnDeactivateMonitor();
@@ -131,6 +133,11 @@ namespace SaberDeck.UI
         }
 
         private void OnBackgroundChange() => _refresh.Request();
+
+        private void OnLanguageChanged()
+        {
+            if (_active && _parsedLanguage != _loc.CurrentLanguage) ApplyLanguageInPlace();
+        }
 
         /// <summary>Switches every label to the current language without re-parsing the view,
         /// so the user stays on the tab they are on.</summary>
@@ -615,7 +622,8 @@ namespace SaberDeck.UI
                     _config.Current.Language.Manual = SupportedLanguages.IsSupported(code) ? code : SupportedLanguages.Fallback;
                 }
                 _config.Save();
-                if (_language.Refresh()) ApplyLanguageInPlace();
+                _language.RefreshAndNotify(); // panels and HUD follow; this view below
+                if (_parsedLanguage != _loc.CurrentLanguage) ApplyLanguageInPlace();
             }
         }
 

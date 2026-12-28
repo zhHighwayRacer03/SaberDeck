@@ -410,9 +410,8 @@
   "warn.frames": "フレーム",
   "hud.mic": "マイクレベルを表示",
   "hud.mic_hint": "HUD にマイクのレベルバーを表示します（緑 = 良好、黄 = 大きい、赤 = 大きすぎ）。",
-  "hud.mic_input": "レベル対象",
-  "hud.mic_auto": "自動（最初のマイク）",
-  "hud.mic_choose": "パネルと HUD で選択",
+  "hud.mic_auto": "自動",
+  "hud.mic_choose": "設定で選択",
   "hud.mic_no_inputs": "OBS がまだ音声入力を報告していません。",
   "hud.warnings": "配信の警告",
   "hud.warnings_hint": "配信中、OBS がフレームを落としたとき、ネットワークが混雑したとき、配信が再接続したときに HUD に赤い警告を表示します。",
@@ -439,5 +438,7 @@
   "chapters.not_recording": "録画が実行されていません。",
   "chapters.unsupported": "この録画形式はチャプターに対応していません。",
   "display.follow_rotation": "360°/90° の回転に追従",
-  "display.follow_rotation_hint": "360° と 90° のマップで、ポーズパネルと HUD がプレイ方向に合わせて回転します（Beat Saber の HUD と同じ）。次の曲から適用されます。"
+  "display.follow_rotation_hint": "360° と 90° のマップで、ポーズパネルと HUD がプレイ方向に合わせて回転します（Beat Saber の HUD と同じ）。次の曲から適用されます。",
+  "settings.main_mic": "メインマイク",
+  "settings.main_mic_hint": "OBS のあなたのマイク。HUD にレベルを表示し、ミュート中は HUD とポーズパネルに表示します。"
 }

@@ -7,7 +7,7 @@ namespace SaberDeck.Core.Config
     /// Passwords are NEVER stored here (see SecretStore).</summary>
     public sealed class SaberDeckConfig
     {
-        public const int CurrentVersion = 6;
+        public const int CurrentVersion = 7;
 
         [JsonProperty("configVersion")] public int ConfigVersion { get; set; } = CurrentVersion;
         /// <summary>Master switch. false = no OBS connection, no auto connect, no pause panel; only the menu stays
@@ -22,6 +22,9 @@ namespace SaberDeck.Core.Config
         [JsonProperty("ui")] public UiConfig Ui { get; set; } = new UiConfig();
         [JsonProperty("streamerBot")] public StreamerBotConfig StreamerBot { get; set; } = new StreamerBotConfig();
         [JsonProperty("recording")] public RecordingConfig Recording { get; set; } = new RecordingConfig();
+        /// <summary>The streamer's main microphone in OBS (HUD level bar, mute state in HUD and pause panel).
+        /// null = automatic: the first microphone OBS reports.</summary>
+        [JsonProperty("mainMic", NullValueHandling = NullValueHandling.Ignore)] public InputRef? MainMic { get; set; }
         [JsonProperty("hud")] public HudConfig Hud { get; set; } = new HudConfig();
         [JsonProperty("pauseMenu")] public PauseMenuConfig PauseMenu { get; set; } = new PauseMenuConfig();
 
