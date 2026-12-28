@@ -11,7 +11,7 @@
 **Contrôlez OBS Studio depuis Beat Saber avec vos manettes VR** – scènes, audio, sources, stream et enregistrement,
 actions rapides et mode confidentialité, sans retirer le casque.
 
-> ⚠️ **1.1.0** – testé dans Beat Saber 1.40.8 (aussi 1.40.0 et 1.42.3) avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
+> ⚠️ **1.2.0** – testé dans Beat Saber 1.40.8 (aussi 1.42.3) avec OBS 33.0.3 (un PC, et OBS sur un second PC du réseau local) et
 > Streamer.bot, voir [résultats des tests](docs/TESTING.md). Pas encore testé pendant un vrai live public.
 > Utilisation à vos risques.
 
@@ -19,7 +19,7 @@ actions rapides et mode confidentialité, sans retirer le casque.
 
 | | |
 |---|---|
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Jeu | Beat Saber **1.40.0 – 1.40.8** et **1.42.0 – 1.42.3** (PC VR, Steam/BSManager) – testé dans 1.40.0, 1.40.8 et 1.42.3, autres versions non testées |
 | OBS | OBS Studio 28+ avec le serveur intégré **obs-websocket 5.x** |
 | Dépendances | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -52,6 +52,11 @@ actions rapides et mode confidentialité, sans retirer le casque.
   chansons (LIVE/REC/confidentialité/OBS, en option FPS/CPU/images ignorées/débit). Déplaçables (icône cadenas),
   optionnellement aussi dans le menu principal ; affichés seulement en pause ou pendant toute la chanson ; visibles dans
   le **casque uniquement** (pas dans la fenêtre bureau, Camera2 ou le stream), dans le stream uniquement, ou les deux.
+- **Nouveau en 1.2 :**
+  - **Micro principal** dans les paramètres : le HUD affiche son niveau, le HUD et le panneau de pause indiquent « MIC muet » quand il est coupé.
+  - **Boutons d'actualisation** dans Audio et Sources (Scènes en avait déjà un) – recharge tout depuis OBS.
+  - Le HUD, le panneau et le menu changent de langue immédiatement (aussi après une chanson), la liste des paramètres garde sa position.
+  - Correctif : une étape stream en mode **basculer** démarre maintenant le stream quand tu es hors ligne.
 - **Nouveau en 1.1 :**
   - **Niveau du micro** dans le HUD (optionnel) : barre en direct avec crête en dB, entrée au choix, « muet » si coupé.
   - **Alertes de stream** dans le HUD pendant le direct : images sautées, réseau saturé, reconnexion. Vibration des
@@ -82,11 +87,14 @@ votre stream ou votre enregistrement de lui-même.
 la langue du jeu. Les traductions fr/es/ja/ko ont été créées avec une IA et n'ont pas encore été relues par des
 locuteurs natifs ([détails](docs/LANGUAGES.md)).
 
+Juste pour rire : **UwU English** et **Pirate English** – uniquement au choix dans Paramètres → Langue, jamais
+automatiquement.
+
 ## Installation
 
 1. Installez les dépendances avec votre gestionnaire de mods (BSManager / ModAssistant) : **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Fermez Beat Saber.
-3. Téléchargez le ZIP de votre version du jeu – `SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` ou `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip` – depuis les [versions](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) et extrayez-le dans votre dossier
+3. Téléchargez le ZIP de votre version du jeu – `SaberDeck-1.2.0-bs1.40.0-to-1.40.8.zip` ou `SaberDeck-1.2.0-bs1.42.0-to-1.42.3.zip` – depuis les [versions](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) et extrayez-le dans votre dossier
    Beat Saber (`SaberDeck.dll` va dans `Plugins`).
 4. Lancez le jeu → menu principal → **Mods** (à gauche) → **SaberDeck**.
 
@@ -226,7 +234,8 @@ tests/SaberDeck.Tests/      lanceur de tests + serveurs obs-websocket et Streame
 | Version | Contenu |
 |---|---|
 | 1.0.0 | Première version – tout ce qui est listé dans Fonctionnalités |
-| 1.1.0 | Niveau du micro et alertes de stream dans le HUD, chapitre par chanson, étapes filtre et média, correctif 360°/90° *(actuelle)* |
+| 1.1.0 | Niveau du micro et alertes de stream dans le HUD, chapitre par chanson, étapes filtre et média, correctif 360°/90° |
+| 1.2.0 | Micro principal, langues pour rire, boutons d'actualisation, correctifs de langue et de défilement, correctif du basculement du stream *(actuelle)* |
 | plus tard | Améliorations et idées via les issues |
 
 ## Soutenir
