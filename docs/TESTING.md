@@ -1,5 +1,7 @@
 # Testing SaberDeck
 
+Status of **1.2.0**: all automated tests pass; the 1.2 changes (N) were tested in game in 1.40.8 and 1.42.3.
+
 Status of **1.1.0**: all automated tests pass. The 1.0.0 checklist (A–I) was passed in game; the 1.1 additions (K)
 were tested in game on one PC with OBS 33.0.3, offline with test recordings. Not yet tested: a real public live
 stream (J) and the stream warnings during a real stream.
@@ -16,7 +18,7 @@ PC in the LAN, Streamer.bot with WebSocket server (with and without password).
 .\Build-SaberDeck.ps1 -BeatSaberDir "C:\...\Beat Saber"
 ```
 
-builds SaberDeck and runs all **123** automated tests (no game needed). The integration tests run against a
+builds SaberDeck and runs all **126** automated tests (no game needed). The integration tests run against a
 **simulated** obs-websocket 5 server (`MockObsServer.cs`) and a **simulated** Streamer.bot server – not real OBS or
 Streamer.bot.
 
@@ -91,6 +93,19 @@ automated tests.
 |---|---|---|---|
 | L37 | 1.40.0 | Menu and tabs, connect, scene switch, quick action, song with 360° map (panel/HUD), chapters, Mod Settings | ✅ |
 | L38 | 1.42.3 | Same as L37, with attention to lists, pickers and popups (BSML 1.14) | ✅ |
+
+### 1.2 changes
+
+| # | Area | Test | Result |
+|---|---|---|---|
+| N39 | Main microphone | Choose the microphone in Settings; HUD level and "MIC muted" in HUD and pause panel (1.40.8, 1.42.3) | ✅ |
+| N40 | Languages | Switch language in SaberDeck and in the game, also after a song: HUD, panel and menu follow | ✅ |
+| N41 | Joke languages | UwU English and Pirate English through all tabs, HUD and panel | ✅ |
+| N42 | Settings list | Stays where it is when switching language or microphone, also as the first change after a game start | ✅ |
+| N43 | Refresh | Refresh buttons in Audio and Sources reload from OBS | ✅ |
+| N44 | Stream step | Stream step in toggle mode starts and stops the stream | ✅ |
+
+1.40.0 was tested with 1.1.0 (L37); 1.2.0 uses the same build for 1.40.x but was not tested in 1.40.0 again.
 
 ## Known limitations
 

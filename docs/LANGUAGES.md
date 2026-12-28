@@ -16,6 +16,11 @@ From the local game files of Beat Saber `1.40.8_7379` (BSManager instance):
 For Beat Saber 1.42.3 the language list in `BGLib.Polyglot.dll` is the same (the enum is renamed to
 `LocalizationLanguage`); the game asset `LocalizationMain` was not exported again for that version.
 
+**Joke languages:** `en-uwu` UwU English and `en-pirate` Pirate English (GitHub issue #1). They can only be chosen by
+hand in Settings → Language and are never picked by "follow game". They are built from `en.json` by
+`tools/fun_languages.py` (run it again after changing English texts); OBS names, placeholders, tags and product names
+stay unchanged, missing texts fall back to English.
+
 **Supported:** `en` English · `fr` Français · `es` Español · `de` Deutsch · `ja` 日本語 · `ko` 한국어
 
 Languages added by other mods (for example SiraLocalizer's community languages) are **not** supported;

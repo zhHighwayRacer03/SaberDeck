@@ -2,6 +2,30 @@
 
 All notable changes to SaberDeck are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] – 2026-12-28
+
+### Features
+- **Main microphone** in Settings (below Language): choose your microphone in OBS, or automatic (the first microphone).
+  The HUD level bar uses it, and HUD and pause panel show "MIC muted" when it is muted. The microphone chosen for the
+  HUD in 1.1 is taken over.
+- **Joke languages** UwU English and Pirate English (GitHub issue #1, like ChroMapper) – only selectable by hand in
+  Settings → Language, never chosen by following the game. Built from the English texts by `tools/fun_languages.py`.
+- **Refresh buttons** in the Audio and Sources tabs (Scenes already had one): reload scenes, audio and sources from OBS,
+  with a short message in the tab.
+
+### Fixes
+- A stream step set to **toggle** did nothing when offline (it was treated like "stop") – it now starts the stream when
+  offline and stops it when live.
+- HUD and pause panel follow a language change right away – in the game settings or in SaberDeck – instead of keeping
+  the old language until the SaberDeck menu was opened.
+- The menu HUD and panel no longer freeze after a song (their refresh did not restart after being hidden).
+- The settings list keeps its scroll position when something changes (language, microphone, rows shown or hidden)
+  instead of jumping to the top.
+
+### Notes
+- Config version 7 (the HUD microphone moves to the main microphone; migrated automatically).
+- Tested in Beat Saber 1.40.8 and 1.42.3 – see [docs/TESTING.md](docs/TESTING.md).
+
 ## [1.1.0] – 2026-12-21
 
 ### Features
