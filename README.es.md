@@ -11,7 +11,7 @@
 **Controla OBS Studio desde Beat Saber con tus mandos de VR**: escenas, audio, fuentes, stream y grabación, acciones
 rápidas y modo privacidad, sin quitarte el visor.
 
-> ⚠️ **1.1.0** – probado en Beat Saber 1.40.8 (también 1.40.0 y 1.42.3) con OBS 33.0.3 (un PC, y OBS en un segundo PC de la red local) y
+> ⚠️ **1.2.0** – probado en Beat Saber 1.40.8 (también 1.42.3) con OBS 33.0.3 (un PC, y OBS en un segundo PC de la red local) y
 > Streamer.bot, ver [resultados de pruebas](docs/TESTING.md). Aún no probado durante un directo público real.
 > Úsalo bajo tu responsabilidad.
 
@@ -19,7 +19,7 @@ rápidas y modo privacidad, sin quitarte el visor.
 
 | | |
 |---|---|
-| Versión | 1.1.0 |
+| Versión | 1.2.0 |
 | Juego | Beat Saber **1.40.0 – 1.40.8** y **1.42.0 – 1.42.3** (PC VR, Steam/BSManager) – probado en 1.40.0, 1.40.8 y 1.42.3, otras versiones sin probar |
 | OBS | OBS Studio 28+ con el servidor integrado **obs-websocket 5.x** |
 | Requiere | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -52,6 +52,11 @@ rápidas y modo privacidad, sin quitarte el visor.
   (LIVE/REC/privacidad/OBS, opcional FPS/CPU/fotogramas omitidos/bitrate). Se pueden mover (icono de candado),
   opcionalmente también en el menú principal; se muestran solo en pausa o durante toda la canción; visibles **solo en el
   visor** (no en la ventana de escritorio, Camera2 ni el stream), solo en el stream, o en ambos.
+- **Novedades en 1.2:**
+  - **Micrófono principal** en los ajustes: el HUD muestra su nivel; el HUD y el panel de pausa muestran «MIC silenciado» cuando está silenciado.
+  - **Botones de actualizar** en Audio y Fuentes (Escenas ya tenía uno) – recarga todo desde OBS.
+  - El HUD, el panel y el menú cambian de idioma al instante (también tras una canción); la lista de ajustes mantiene su posición.
+  - Corrección: un paso de stream en modo **alternar** ahora inicia el stream si estás desconectado.
 - **Novedades en 1.1:**
   - **Nivel del micrófono** en el HUD (opcional): barra en directo con pico en dB, entrada seleccionable, «silenciado»
     si está silenciado.
@@ -83,11 +88,14 @@ grabación por su cuenta.
 del juego. Las traducciones fr/es/ja/ko se crearon con IA y aún no las han revisado hablantes nativos
 ([detalles](docs/LANGUAGES.md)).
 
+Solo por diversión: **UwU English** y **Pirate English** – solo se eligen a mano en Ajustes → Idioma, nunca
+automáticamente.
+
 ## Instalación
 
 1. Instala las dependencias con tu gestor de mods (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Cierra Beat Saber.
-3. Descarga el ZIP de tu versión del juego – `SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` o `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip` – desde las [versiones](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) y extráelo en tu carpeta de
+3. Descarga el ZIP de tu versión del juego – `SaberDeck-1.2.0-bs1.40.0-to-1.40.8.zip` o `SaberDeck-1.2.0-bs1.42.0-to-1.42.3.zip` – desde las [versiones](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) y extráelo en tu carpeta de
    Beat Saber (`SaberDeck.dll` va en `Plugins`).
 4. Inicia el juego → menú principal → **Mods** (izquierda) → **SaberDeck**.
 
@@ -225,7 +233,8 @@ tests/SaberDeck.Tests/      ejecutor de pruebas + servidores obs-websocket y Str
 | Versión | Contenido |
 |---|---|
 | 1.0.0 | Primera versión – todo lo listado en Funciones |
-| 1.1.0 | Nivel del micrófono y avisos del stream en el HUD, capítulo por canción, pasos de filtro y multimedia, corrección 360°/90° *(actual)* |
+| 1.1.0 | Nivel del micrófono y avisos del stream en el HUD, capítulo por canción, pasos de filtro y multimedia, corrección 360°/90° |
+| 1.2.0 | Micrófono principal, idiomas de broma, botones de actualizar, correcciones de idioma y desplazamiento, corrección del alternar stream *(actual)* |
 | más adelante | Mejoras e ideas mediante issues |
 
 ## Apoyar
