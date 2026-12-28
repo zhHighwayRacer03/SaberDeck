@@ -11,14 +11,14 @@
 **VR コントローラーで Beat Saber の中から OBS Studio を操作** – シーン、音声、ソース、配信と録画、クイックアクション、
 プライバシーモードを、ヘッドセットを外さずに。
 
-> ⚠️ **1.1.0** – Beat Saber 1.40.8（1.40.0 と 1.42.3 でも）と OBS 33.0.3（1 台の PC、および LAN 上の別 PC の OBS）、Streamer.bot でテスト済み
+> ⚠️ **1.2.0** – Beat Saber 1.40.8（1.42.3 でも）と OBS 33.0.3（1 台の PC、および LAN 上の別 PC の OBS）、Streamer.bot でテスト済み
 > （[テスト結果](docs/TESTING.md)）。実際の公開配信中のテストはまだです。自己責任でご利用ください。
 
 **ダウンロード:** [最新リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest)
 
 | | |
 |---|---|
-| バージョン | 1.1.0 |
+| バージョン | 1.2.0 |
 | ゲーム | Beat Saber **1.40.0 – 1.40.8** と **1.42.0 – 1.42.3**（PC VR、Steam/BSManager）– 1.40.0、1.40.8、1.42.3 でテスト済み、他バージョンは未テスト |
 | OBS | 内蔵 **obs-websocket 5.x** サーバー付きの OBS Studio 28+ |
 | 必要な Mod | BSIPA 4.3+、BeatSaberMarkupLanguage 1.12+、SiraUtil 3.2+ |
@@ -47,6 +47,11 @@
   （LIVE/REC/プライバシー/OBS、任意で FPS/CPU/スキップされたフレーム/ビットレート）。移動可能（ロックアイコン）、
   メインメニューにも表示可能。ポーズ中のみ/曲の間ずっと表示を選択可能。表示先は **ヘッドセットのみ**（デスクトップ画面、
   Camera2、配信には映らない）、配信のみ、または両方。
+- **1.2 の新機能:**
+  - 設定に **メインマイク**: HUD にレベルを表示し、ミュート中は HUD とポーズパネルに「MIC ミュート」と表示。
+  - オーディオとソースに **更新ボタン**（シーンには既にあり）– OBS からすべて再読み込み。
+  - HUD、パネル、メニューがすぐに言語を切り替え（曲の後も）、設定リストはスクロール位置を保持。
+  - 修正: **切り替え** モードの配信ステップがオフライン時に配信を開始するようになりました。
 - **1.1 の新機能:**
   - HUD に**マイクレベル**（任意）: ピーク値（dB）付きのライブバー、入力を選択可能、ミュート時は「ミュート」と表示。
   - 配信中の HUD に**配信警告**: フレームのスキップ、ネットワークの混雑、再接続。コントローラーの振動は任意
@@ -73,11 +78,13 @@ Beat Saber の **設定 → Mod Settings → SaberDeck** には同じ情報ペ�
 **言語:** Beat Saber と同じ – English、Deutsch、Français、Español、日本語、한국어 – で、ゲームの言語に従います。
 fr/es/ja/ko の翻訳は AI で作成されており、まだネイティブスピーカーによる確認を受けていません（[詳細](docs/LANGUAGES.md)）。
 
+お遊び: **UwU English** と **Pirate English** – 設定 → 言語 で手動でのみ選択でき、自動では選ばれません。
+
 ## インストール
 
 1. Mod マネージャー（BSManager / ModAssistant）で依存 Mod をインストール: **BSIPA、BeatSaberMarkupLanguage、SiraUtil**。
 2. Beat Saber を閉じます。
-3. [リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) からゲームのバージョンに合った ZIP（`SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` または `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip`）をダウンロードし、Beat Saber のフォルダーに
+3. [リリース](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) からゲームのバージョンに合った ZIP（`SaberDeck-1.2.0-bs1.40.0-to-1.40.8.zip` または `SaberDeck-1.2.0-bs1.42.0-to-1.42.3.zip`）をダウンロードし、Beat Saber のフォルダーに
    展開します（`SaberDeck.dll` は `Plugins` に入ります）。
 4. ゲームを起動 → メインメニュー → **Mods**（左側）→ **SaberDeck**。
 
@@ -211,7 +218,8 @@ tests/SaberDeck.Tests/      テストランナー＋模擬 obs-websocket / Strea
 | バージョン | 内容 |
 |---|---|
 | 1.0.0 | 最初のリリース – 機能に記載のすべて |
-| 1.1.0 | HUD のマイクレベルと配信警告、曲ごとのチャプター、フィルター／メディアのステップ、360°/90° の修正 *（現行）* |
+| 1.1.0 | HUD のマイクレベルと配信警告、曲ごとのチャプター、フィルター／メディアのステップ、360°/90° の修正 |
+| 1.2.0 | メインマイク設定、ジョーク言語、更新ボタン、言語とスクロールの修正、配信切り替えの修正 *（現行）* |
 | 今後 | Issue による改善とアイデア |
 
 ## サポート
