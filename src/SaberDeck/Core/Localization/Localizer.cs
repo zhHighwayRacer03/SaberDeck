@@ -22,7 +22,7 @@ namespace SaberDeck.Core.Localization
         public Localizer(Func<string, string?> loadTableJson, ILog log)
         {
             _log = log;
-            foreach (var code in SupportedLanguages.Codes)
+            foreach (var code in SupportedLanguages.AllCodes)
             {
                 var json = loadTableJson(code);
                 _tables[code] = json == null ? new Dictionary<string, string>() : ParseTable(json, code, log);
@@ -55,7 +55,7 @@ namespace SaberDeck.Core.Localization
             var resolved = SupportedLanguages.IsSupported(code) ? code! : SupportedLanguages.Fallback;
             if (resolved == CurrentLanguage) return false;
             CurrentLanguage = resolved;
-            try { Culture = new CultureInfo(resolved); } catch (CultureNotFoundException) { Culture = CultureInfo.InvariantCulture; }
+            try { Culture = new CultureInfo(SupportedLanguages.CultureFor(resolved)); } catch (CultureNotFoundException) { Culture = CultureInfo.InvariantCulture; }
             return true;
         }
 

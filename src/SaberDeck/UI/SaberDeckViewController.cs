@@ -606,7 +606,7 @@ namespace SaberDeck.UI
         private const string FollowGameOption = "auto";
 
         [UIValue("LanguageOptions")]
-        private List<object> LanguageOptions => new List<object> { FollowGameOption }.Concat(SupportedLanguages.Codes).ToList();
+        private List<object> LanguageOptions => new List<object> { FollowGameOption }.Concat(SupportedLanguages.AllCodes).ToList();
 
         [UIValue("LanguageChoice")]
         private object LanguageChoice

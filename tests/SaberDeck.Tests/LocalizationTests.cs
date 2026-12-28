@@ -25,12 +25,14 @@ namespace SaberDeck.Tests
 
         public static void Register()
         {
-            Program.Add("Localization: exactly the six Beat Saber 1.40.8 languages", () =>
+            Program.Add("Localization: exactly the six Beat Saber languages plus the two joke languages", () =>
             {
                 Assert.Equal("en,fr,es,de,ja,ko", string.Join(",", SupportedLanguages.Codes), "codes");
                 foreach (var code in SupportedLanguages.Codes)
                     Assert.True(File.Exists(Path.Combine(LocDir, code + ".json")), "table for " + code);
-                Assert.Equal(6, Directory.GetFiles(LocDir, "*.json").Length, "no extra tables");
+                foreach (var code in SupportedLanguages.FunCodes)
+                    Assert.True(File.Exists(Path.Combine(LocDir, code + ".json")), "table for " + code);
+                Assert.Equal(8, Directory.GetFiles(LocDir, "*.json").Length, "no extra tables");
                 Assert.Equal(null, SupportedLanguages.FromPolyglotName("Italian"), "mod-added languages unsupported");
             });
 
@@ -91,10 +93,10 @@ namespace SaberDeck.Tests
                 }
             });
 
-            Program.Add("Localization: all six languages are complete and placeholders match", () =>
+            Program.Add("Localization: all six languages and the joke languages are complete and placeholders match", () =>
             {
                 var en = JObject.Parse(Table("en")!);
-                foreach (var code in SupportedLanguages.Codes)
+                foreach (var code in SupportedLanguages.AllCodes)
                 {
                     var t = JObject.Parse(Table(code)!);
                     foreach (var p in en.Properties().Where(p => !p.Name.StartsWith("_")))
@@ -105,10 +107,35 @@ namespace SaberDeck.Tests
                 }
             });
 
+            Program.Add("Localization: joke languages keep tags, OBS names and are never chosen by following the game", () =>
+            {
+                var en = JObject.Parse(Table("en")!);
+                Assert.Equal("en-uwu,en-pirate", string.Join(",", SupportedLanguages.FunCodes), "joke codes");
+                foreach (var code in SupportedLanguages.FunCodes)
+                {
+                    Assert.True(SupportedLanguages.IsSupported(code), code + " selectable");
+                    Assert.True(SupportedLanguages.NativeNames.ContainsKey(code), code + " has a name");
+                    Assert.Equal("en", SupportedLanguages.CultureFor(code), code + " uses English numbers");
+                    var t = JObject.Parse(Table(code)!);
+                    foreach (var p in en.Properties().Where(p => !p.Name.StartsWith("_")))
+                    {
+                        var a = (string)p.Value!; var b = (string)t[p.Name]!;
+                        Assert.Equal(Regex.Matches(a, "<[^>]*>").Count, Regex.Matches(b, "<[^>]*>").Count, code + " tags of " + p.Name);
+                        Assert.Equal(Regex.Matches(a, @"\bOBS\b").Count, Regex.Matches(b, @"\bOBS\b").Count, code + " OBS in " + p.Name);
+                    }
+                }
+                foreach (var name in new[] { "English", "French", "Spanish", "German", "Japanese", "Korean", "Polish", "" })
+                    Assert.True(!SupportedLanguages.IsFun(SupportedLanguages.FromPolyglotName(name)), "game never maps to a joke language: " + name);
+                var loc = new Localizer(Table, NullLog.Instance);
+                Assert.True(loc.SetLanguage("en-pirate"), "switch to pirate");
+                Assert.Equal("Ship's orders", loc.Get("tab.settings"), "pirate text");
+                Assert.Equal("en", loc.Culture.Name, "pirate culture");
+            });
+
             Program.Add("Localization: placeholders consistent in all partial tables", () =>
             {
                 var en = JObject.Parse(Table("en")!);
-                foreach (var code in SupportedLanguages.Codes)
+                foreach (var code in SupportedLanguages.AllCodes)
                 {
                     var t = JObject.Parse(Table(code)!);
                     foreach (var p in t.Properties().Where(p => !p.Name.StartsWith("_")))
