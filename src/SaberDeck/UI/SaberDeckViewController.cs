@@ -143,6 +143,10 @@ namespace SaberDeck.UI
         /// so the user stays on the tab they are on.</summary>
         private void ApplyLanguageInPlace()
         {
+            // Longer/shorter texts re-layout the scrollable settings, which jumps back to the top. Remember where each
+            // scroll view was and put it back after the layout has settled.
+            var scrolls = new List<(HMUI.ScrollView View, float Position)>();
+            foreach (var view in GetComponentsInChildren<HMUI.ScrollView>(true)) scrolls.Add((view, view.position));
             try
             {
                 RefreshTabTexts();
@@ -189,6 +193,21 @@ namespace SaberDeck.UI
             catch (Exception ex)
             {
                 _log.Error("Switching the UI language failed.", ex);
+            }
+            if (isActiveAndEnabled) StartCoroutine(RestoreScroll(scrolls));
+        }
+
+        private static IEnumerator RestoreScroll(List<(HMUI.ScrollView View, float Position)> scrolls)
+        {
+            for (var frame = 0; frame < 3; frame++)
+            {
+                yield return null; // layout groups rebuild during the next frames
+                foreach (var (view, position) in scrolls)
+                {
+                    if (view == null) continue;
+                    view.UpdateContentSize();
+                    view.ScrollTo(position, false);
+                }
             }
         }
 
