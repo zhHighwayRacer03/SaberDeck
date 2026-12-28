@@ -96,7 +96,7 @@ namespace SaberDeck.UI
             if (firstActivation)
             {
                 _keyboard = BuildKeyboard();
-                ScrollKeeper.AttachAll(gameObject); // settings lists keep their scroll position when rows change
+                ScrollKeeper.AttachAll(gameObject, _log); // settings lists keep their scroll position when rows change
                 _parsedLanguage = _loc.CurrentLanguage;
                 _currentTab = 0;
             }

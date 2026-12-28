@@ -1,4 +1,6 @@
+using System.Collections;
 using BeatSaberMarkupLanguage.Components;
+using SaberDeck.Core.Logging;
 using UnityEngine;
 
 namespace SaberDeck.UI
@@ -8,22 +10,25 @@ namespace SaberDeck.UI
     /// message line appearing. This keeps the place the user scrolled to.</summary>
     internal sealed class ScrollKeeper : MonoBehaviour
     {
+        private static ILog _log = NullLog.Instance;
         private HMUI.ScrollView? _view;
+        private bool _settled;
         private float _size = -1f;
         private float _position;
         private int _holdFrames;
         private float _holdPosition;
 
-        public static void AttachAll(GameObject root)
+        public static void AttachAll(GameObject root, ILog log)
         {
+            _log = log;
             var count = 0;
             foreach (var view in root.GetComponentsInChildren<HMUI.ScrollView>(true))
             {
                 // Only BSML's own scroll lists; the table lists (scenes, audio, ...) handle their position themselves.
                 if (!(view is BSMLScrollView) && !(view is BSMLScrollableContainer)) continue;
-                if (view.GetComponent<ScrollKeeper>() == null) { view.gameObject.AddComponent<ScrollKeeper>()._view = view; count++; }
+                if (view.GetComponent<ScrollKeeper>() == null) { view.gameObject.AddComponent<ScrollKeeper>().Init(view); count++; }
             }
-            Debug.Log("[SaberDeck] scroll keeper on " + count + " list(s)");
+            _log.Debug("Scroll keeper on " + count + " list(s).");
         }
 
         /// <summary>Keeps every scroll list under <paramref name="root"/> where it is for the next frames, whatever
@@ -48,7 +53,7 @@ namespace SaberDeck.UI
         private void Restore(float position, string reason)
         {
             _view!.ScrollTo(position, false);
-            Debug.Log("[SaberDeck] scroll list kept at " + position.ToString("0.0") + " (" + reason + "), now " + Pos().ToString("0.0"));
+            _log.Debug("Scroll list kept at " + position.ToString("0.0") + " (" + reason + "), now " + Pos().ToString("0.0") + ".");
         }
 
         private float Size()
@@ -56,6 +61,30 @@ namespace SaberDeck.UI
             var content = _view!.contentTransform;
             var viewport = _view.viewportTransform;
             return (content != null ? content.rect.height : 0f) * 10000f + (viewport != null ? viewport.rect.height : 0f);
+        }
+
+        // The first content update after the list appears toggles BSML's page buttons, which resizes the list once and
+        // sends it to the top. Let that happen right away, while the list is still at the top anyway.
+        private void Init(HMUI.ScrollView view)
+        {
+            _view = view;
+            if (isActiveAndEnabled) StartCoroutine(Settle());
+        }
+
+        private void OnEnable()
+        {
+            if (!_settled && _view != null) StartCoroutine(Settle());
+        }
+
+        private IEnumerator Settle()
+        {
+            yield return null;
+            yield return null;
+            if (_view == null) yield break;
+            _settled = true;
+            if (Pos() < 0.01f) _view.UpdateContentSize();
+            _size = Size();
+            _position = Pos();
         }
 
         private void LateUpdate()
