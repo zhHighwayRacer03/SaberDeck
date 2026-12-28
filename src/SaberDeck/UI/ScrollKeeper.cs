@@ -11,6 +11,8 @@ namespace SaberDeck.UI
         private BSMLScrollableContainer? _container;
         private float _height = -1f;
         private float _position;
+        private int _holdFrames;
+        private float _holdPosition;
 
         public static void AttachAll(GameObject root)
         {
@@ -18,9 +20,29 @@ namespace SaberDeck.UI
                 if (c.GetComponent<ScrollKeeper>() == null) c.gameObject.AddComponent<ScrollKeeper>()._container = c;
         }
 
+        /// <summary>Keeps every scroll list under <paramref name="root"/> where it is for the next frames, whatever
+        /// re-layouts happen meanwhile (used for the language switch, which changes many texts at once).</summary>
+        public static void HoldAll(GameObject root, int frames = 45)
+        {
+            foreach (var k in root.GetComponentsInChildren<ScrollKeeper>(true))
+            {
+                if (k._container == null) continue;
+                k._holdPosition = k._container.position;
+                k._holdFrames = frames;
+            }
+        }
+
         private void LateUpdate()
         {
             if (_container == null || _container.ContentRect == null) return;
+            if (_holdFrames > 0)
+            {
+                _holdFrames--;
+                if (Mathf.Abs(_container.position - _holdPosition) > 0.01f) _container.ScrollTo(_holdPosition, false);
+                _height = _container.ContentRect.rect.height;
+                _position = _container.position;
+                return;
+            }
             var height = _container.ContentRect.rect.height;
             if (_height >= 0f && !Mathf.Approximately(height, _height) && _position > 0.01f)
                 _container.ScrollTo(_position, false);

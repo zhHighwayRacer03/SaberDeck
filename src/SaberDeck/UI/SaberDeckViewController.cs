@@ -144,6 +144,7 @@ namespace SaberDeck.UI
         /// so the user stays on the tab they are on.</summary>
         private void ApplyLanguageInPlace()
         {
+            ScrollKeeper.HoldAll(gameObject); // many texts change length at once: keep the settings list where it is
             try
             {
                 RefreshTabTexts();
