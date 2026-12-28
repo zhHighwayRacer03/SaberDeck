@@ -39,12 +39,16 @@ namespace SaberDeck.UI
             {
                 _holdFrames--;
                 if (Mathf.Abs(_container.position - _holdPosition) > 0.01f) _container.ScrollTo(_holdPosition, false);
-                _height = _container.ContentRect.rect.height;
+                _height = _container.ContentRect.rect.height * 10000f + (_container.Viewport != null ? _container.Viewport.rect.height : 0f);
                 _position = _container.position;
                 return;
             }
-            var height = _container.ContentRect.rect.height;
-            if (_height >= 0f && !Mathf.Approximately(height, _height) && _position > 0.01f)
+            // Content and visible area: either changing makes BSML re-layout the list.
+            var height = _container.ContentRect.rect.height * 10000f + (_container.Viewport != null ? _container.Viewport.rect.height : 0f);
+            var changed = _height >= 0f && !Mathf.Approximately(height, _height);
+            // A jump straight to the top within one frame is never the user (their scrolling is animated).
+            var jumpedToTop = _position > 2f && _container.position < 0.01f;
+            if ((changed || jumpedToTop) && _position > 0.01f)
                 _container.ScrollTo(_position, false);
             _height = height;
             _position = _container.position;
