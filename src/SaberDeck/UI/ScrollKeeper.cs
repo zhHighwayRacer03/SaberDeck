@@ -16,12 +16,14 @@ namespace SaberDeck.UI
 
         public static void AttachAll(GameObject root)
         {
+            var count = 0;
             foreach (var view in root.GetComponentsInChildren<HMUI.ScrollView>(true))
             {
                 // Only BSML's own scroll lists; the table lists (scenes, audio, ...) handle their position themselves.
                 if (!(view is BSMLScrollView) && !(view is BSMLScrollableContainer)) continue;
-                if (view.GetComponent<ScrollKeeper>() == null) view.gameObject.AddComponent<ScrollKeeper>()._view = view;
+                if (view.GetComponent<ScrollKeeper>() == null) { view.gameObject.AddComponent<ScrollKeeper>()._view = view; count++; }
             }
+            Debug.Log("[SaberDeck] scroll keeper on " + count + " list(s)");
         }
 
         /// <summary>Keeps every scroll list under <paramref name="root"/> where it is for the next frames, whatever
@@ -31,9 +33,22 @@ namespace SaberDeck.UI
             foreach (var k in root.GetComponentsInChildren<ScrollKeeper>(true))
             {
                 if (k._view == null) continue;
-                k._holdPosition = k._position > 0.01f ? k._position : k._view.position;
+                k._holdPosition = k._position > 0.01f ? k._position : k.Pos();
                 k._holdFrames = frames;
             }
+        }
+
+        /// <summary>Scroll position read straight from the content (BSML patches ScrollView.position).</summary>
+        private float Pos()
+        {
+            var content = _view!.contentTransform;
+            return content != null ? content.anchoredPosition.y : 0f;
+        }
+
+        private void Restore(float position, string reason)
+        {
+            _view!.ScrollTo(position, false);
+            Debug.Log("[SaberDeck] scroll list kept at " + position.ToString("0.0") + " (" + reason + "), now " + Pos().ToString("0.0"));
         }
 
         private float Size()
@@ -49,18 +64,20 @@ namespace SaberDeck.UI
             if (_holdFrames > 0)
             {
                 _holdFrames--;
-                if (Mathf.Abs(_view.position - _holdPosition) > 0.01f) _view.ScrollTo(_holdPosition, false);
+                if (Mathf.Abs(Pos() - _holdPosition) > 0.01f) Restore(_holdPosition, "language");
                 _size = Size();
-                _position = _view.position;
+                _position = Pos();
                 return;
             }
             var size = Size();
             var changed = _size >= 0f && !Mathf.Approximately(size, _size);
             // A jump straight to the top within one frame is never the user (their scrolling is animated).
-            var jumpedToTop = _position > 2f && _view.position < 0.01f;
-            if ((changed || jumpedToTop) && _position > 0.01f) _view.ScrollTo(_position, false);
+            var now = Pos();
+            var jumpedToTop = _position > 2f && Mathf.Abs(now) < 0.01f;
+            if ((changed || jumpedToTop) && _position > 0.01f && Mathf.Abs(now - _position) > 0.01f)
+                Restore(_position, changed ? "size changed" : "jump to top");
             _size = size;
-            _position = _view.position;
+            _position = Pos();
         }
     }
 }
