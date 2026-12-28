@@ -88,8 +88,29 @@ namespace SaberDeck.UI
             _confirmActionId = null;
             _ = _actions.RefreshItemStatesAsync();
             Refresh();
-            StartCoroutine(Tick());
+            StartTick();
         }
+
+        private Coroutine? _tick;
+
+        private void StartTick()
+        {
+            if (_tick != null) StopCoroutine(_tick);
+            _tick = StartCoroutine(Tick());
+        }
+
+        // The menu panel is hidden (SetActive false) during songs. Unity stops coroutines then, but the view stays
+        // "activated" – restart the refresh so the panel does not show frozen texts afterwards.
+        private void OnEnable()
+        {
+            if (!_active) return;
+            _language?.Refresh();
+            ApplyStaticTexts();
+            Refresh();
+            StartTick();
+        }
+
+        private void OnDisable() => _tick = null;
 
         protected override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
         {

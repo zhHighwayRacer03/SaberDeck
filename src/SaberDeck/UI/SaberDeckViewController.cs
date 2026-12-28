@@ -96,6 +96,7 @@ namespace SaberDeck.UI
             if (firstActivation)
             {
                 _keyboard = BuildKeyboard();
+                ScrollKeeper.AttachAll(gameObject); // settings lists keep their scroll position when rows change
                 _parsedLanguage = _loc.CurrentLanguage;
                 _currentTab = 0;
             }
@@ -143,10 +144,6 @@ namespace SaberDeck.UI
         /// so the user stays on the tab they are on.</summary>
         private void ApplyLanguageInPlace()
         {
-            // Longer/shorter texts re-layout the scrollable settings, which jumps back to the top. Remember where each
-            // scroll view was and put it back after the layout has settled.
-            var scrolls = new List<(HMUI.ScrollView View, float Position)>();
-            foreach (var view in GetComponentsInChildren<HMUI.ScrollView>(true)) scrolls.Add((view, view.position));
             try
             {
                 RefreshTabTexts();
@@ -158,6 +155,8 @@ namespace SaberDeck.UI
                 SetButtonLabel(_btnTest1, LblTest);
                 SetButtonLabel(_btnTest2, LblTest);
                 SetButtonLabel(_btnRefresh, LblRefresh);
+                SetButtonLabel(_btnRefreshAudio, LblRefresh);
+                SetButtonLabel(_btnRefreshSources, LblRefresh);
                 SetButtonLabel(_btnEditHost, LblEdit);
                 SetButtonLabel(_btnEditPort, LblEdit);
                 SetButtonLabel(_btnEditPassword, LblEdit);
@@ -193,21 +192,6 @@ namespace SaberDeck.UI
             catch (Exception ex)
             {
                 _log.Error("Switching the UI language failed.", ex);
-            }
-            if (isActiveAndEnabled) StartCoroutine(RestoreScroll(scrolls));
-        }
-
-        private static IEnumerator RestoreScroll(List<(HMUI.ScrollView View, float Position)> scrolls)
-        {
-            for (var frame = 0; frame < 3; frame++)
-            {
-                yield return null; // layout groups rebuild during the next frames
-                foreach (var (view, position) in scrolls)
-                {
-                    if (view == null) continue;
-                    view.UpdateContentSize();
-                    view.ScrollTo(position, false);
-                }
             }
         }
 
@@ -487,22 +471,33 @@ namespace SaberDeck.UI
         }
 
         [UIAction("RefreshClicked")]
-        private void RefreshClicked()
+        private void RefreshClicked() => RefreshTab(SetScenesMessage);
+
+        [UIObject("btnRefreshAudio")] private GameObject? _btnRefreshAudio = null;
+        [UIObject("btnRefreshSources")] private GameObject? _btnRefreshSources = null;
+
+        [UIAction("RefreshAudioClicked")]
+        private void RefreshAudioClicked() => RefreshTab(m => { _audioMessage = m; NotifyPropertyChanged(nameof(AudioMessage)); });
+
+        [UIAction("RefreshSourcesClicked")]
+        private void RefreshSourcesClicked() => RefreshTab(m => { _sourcesMessage = m; NotifyPropertyChanged(nameof(SourcesMessage)); });
+
+        /// <summary>Reloads everything from OBS (scenes, audio, sources) and reports in the tab's own message line.</summary>
+        private void RefreshTab(Action<string> report)
         {
             if (_connection.State != ObsConnectionState.Connected)
             {
-                SetScenesMessage(Error(_loc.Get("error.not_connected")));
+                report(Error(_loc.Get("error.not_connected")));
                 return;
             }
-            SetScenesMessage(string.Empty);
-            _ = RefreshFromObsAsync();
-        }
-
-        private async Task RefreshFromObsAsync()
-        {
-            var result = await _obs.RefreshAsync().ConfigureAwait(false);
-            if (!result.Success)
-                await MainThread.Run(() => SetScenesMessage(Error(_loc.Get(result.ErrorKey ?? "error.request_failed")))).ConfigureAwait(false);
+            report(Color(Yellow, _loc.Get("obs.refreshing")));
+            _ = Task.Run(async () =>
+            {
+                var result = await _obs.RefreshAsync().ConfigureAwait(false);
+                await MainThread.Run(() => report(result.Success
+                    ? Color(Green, _loc.Get("obs.refreshed"))
+                    : Error(_loc.Get(result.ErrorKey ?? "error.request_failed")))).ConfigureAwait(false);
+            });
         }
 
         private void SetScenesMessage(string text)

@@ -440,5 +440,7 @@
   "display.follow_rotation": "Fowwow 360°/90° wotation",
   "display.follow_rotation_hint": "I-In 360° and 90° maps da pause panyew and HUD tuwn with da pway diwection, wike Beat Saber's own HUD. Appwies fwom da nyext song uwu",
   "settings.main_mic": "Main micwophonye",
-  "settings.main_mic_hint": "Youw micwophonye in OBS. Da HUD shows its wevew and da HUD and pause panyew show when it is muted ^w^"
+  "settings.main_mic_hint": "Youw micwophonye in OBS. Da HUD shows its wevew and da HUD and pause panyew show when it is muted ^w^",
+  "obs.refreshing": "Woading fwom OBS...",
+  "obs.refreshed": "Updated fwom OBS."
 }

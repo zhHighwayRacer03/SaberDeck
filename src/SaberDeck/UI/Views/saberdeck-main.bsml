@@ -93,8 +93,9 @@
                 child-control-width='true' child-expand-width='false' spacing='2' pad='2' bg='round-rect-panel'>
       <vertical pref-width='62' child-control-height='true' child-expand-height='false' spacing='1' child-align='UpperCenter'>
         <horizontal pref-height='6' spacing='1' child-control-width='true' child-expand-width='false' child-align='MiddleLeft'>
-          <text text='~AudioHeader' font-size='3.2' rich-text='true' align='Left' pref-width='36' overflow-mode='Ellipsis' />
-          <button id='btnFilterAudio' text='~LblFilter' on-click='FilterClicked' pref-width='24' pref-height='6' hover-hint='~HintFilter' />
+          <text text='~AudioHeader' font-size='3.2' rich-text='true' align='Left' pref-width='19' overflow-mode='Ellipsis' />
+          <button id='btnRefreshAudio' text='~LblRefresh' on-click='RefreshAudioClicked' pref-width='19' pref-height='6' />
+          <button id='btnFilterAudio' text='~LblFilter' on-click='FilterClicked' pref-width='22' pref-height='6' hover-hint='~HintFilter' />
         </horizontal>
         <list id='audioList' select-cell='AudioSelected' visible-cells='6' list-width='60' cell-size='7' list-style='Simple' show-scrollbar='true' />
       </vertical>
@@ -118,8 +119,9 @@
               child-control-height='true' child-expand-height='false' child-align='UpperCenter' spacing='1' pad='2' bg='round-rect-panel'>
       <horizontal pref-height='7' spacing='2' child-control-width='true' child-expand-width='false' child-align='MiddleCenter'>
         <button id='btnScenePrev' text='&lt;' on-click='SourcesScenePrev' pref-width='10' pref-height='7' />
-        <text text='~SourcesSceneLabel' font-size='3.4' rich-text='true' align='Center' pref-width='66' overflow-mode='Ellipsis' />
+        <text text='~SourcesSceneLabel' font-size='3.4' rich-text='true' align='Center' pref-width='48' overflow-mode='Ellipsis' />
         <button id='btnSceneNext' text='&gt;' on-click='SourcesSceneNext' pref-width='10' pref-height='7' />
+        <button id='btnRefreshSources' text='~LblRefresh' on-click='RefreshSourcesClicked' pref-width='20' pref-height='7' />
         <button id='btnFilterSources' text='~LblFilter' on-click='FilterClicked' pref-width='24' pref-height='7' hover-hint='~HintFilter' />
       </horizontal>
       <horizontal pref-height='40' spacing='2' child-control-width='true' child-expand-width='false' child-control-height='true'>

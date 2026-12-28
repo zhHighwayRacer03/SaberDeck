@@ -440,5 +440,7 @@
   "display.follow_rotation": "Follow 360°/90° rotation",
   "display.follow_rotation_hint": "In 360° an' 90° maps th' pause panel an' HUD turn wit' th' play direction, like Beat Saber's own HUD. Applies from th' next shanty, arr!",
   "settings.main_mic": "Main microphone",
-  "settings.main_mic_hint": "Yer microphone in OBS. Th' HUD shows its level an' th' HUD an' pause panel show when it be muted, arr!"
+  "settings.main_mic_hint": "Yer microphone in OBS. Th' HUD shows its level an' th' HUD an' pause panel show when it be muted, arr!",
+  "obs.refreshing": "Loadin' from OBS...",
+  "obs.refreshed": "Updated from OBS."
 }

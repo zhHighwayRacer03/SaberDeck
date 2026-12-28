@@ -440,5 +440,7 @@
   "display.follow_rotation": "360°/90°-Drehung folgen",
   "display.follow_rotation_hint": "In 360°- und 90°-Maps drehen sich Pause-Panel und HUD mit der Spielrichtung mit, wie das HUD von Beat Saber. Gilt ab dem nächsten Song.",
   "settings.main_mic": "Haupt-Mikrofon",
-  "settings.main_mic_hint": "Dein Mikrofon in OBS. Das HUD zeigt seinen Pegel, HUD und Pause-Panel zeigen, wenn es stumm ist."
+  "settings.main_mic_hint": "Dein Mikrofon in OBS. Das HUD zeigt seinen Pegel, HUD und Pause-Panel zeigen, wenn es stumm ist.",
+  "obs.refreshing": "Lade aus OBS...",
+  "obs.refreshed": "Aus OBS aktualisiert."
 }

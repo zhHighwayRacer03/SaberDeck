@@ -52,8 +52,28 @@ namespace SaberDeck.UI
             _language?.Refresh(); // the game language may have changed since the HUD was built
             if (_config.Current.Hud.Content.AnyStats) _obs.SetStatisticsWanted(StatsOwner, true);
             if (_config.Current.Hud.ShowMicLevel) _monitor.SetMetersWanted(MeterOwner, true);
-            StartCoroutine(Tick());
+            StartTick();
         }
+
+        private Coroutine? _tick;
+
+        private void StartTick()
+        {
+            if (_tick != null) StopCoroutine(_tick);
+            _tick = StartCoroutine(Tick());
+        }
+
+        // The menu HUD is hidden (SetActive false) during songs. Unity stops coroutines then, but the view stays
+        // "activated" – without this the HUD would show frozen text (old language, old timers) afterwards.
+        private void OnEnable()
+        {
+            if (!_active) return;
+            _language?.Refresh();
+            _shown = string.Empty;
+            StartTick();
+        }
+
+        private void OnDisable() => _tick = null;
 
         protected override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
         {

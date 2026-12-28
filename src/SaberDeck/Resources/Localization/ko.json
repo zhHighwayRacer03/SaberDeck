@@ -440,5 +440,7 @@
   "display.follow_rotation": "360°/90° 회전 따라가기",
   "display.follow_rotation_hint": "360°와 90° 맵에서 일시정지 패널과 HUD가 플레이 방향을 따라 회전합니다(Beat Saber HUD와 같음). 다음 곡부터 적용됩니다.",
   "settings.main_mic": "메인 마이크",
-  "settings.main_mic_hint": "OBS의 내 마이크입니다. HUD에 레벨을 표시하고, 음소거되면 HUD와 일시정지 패널에 표시합니다."
+  "settings.main_mic_hint": "OBS의 내 마이크입니다. HUD에 레벨을 표시하고, 음소거되면 HUD와 일시정지 패널에 표시합니다.",
+  "obs.refreshing": "OBS에서 불러오는 중...",
+  "obs.refreshed": "OBS에서 새로 고쳤습니다."
 }
