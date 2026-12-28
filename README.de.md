@@ -11,7 +11,7 @@
 **OBS Studio direkt aus Beat Saber mit den VR-Controllern steuern** – Szenen, Audio, Quellen, Stream und Aufnahme,
 Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
 
-> ⚠️ **1.1.0** – getestet in Beat Saber 1.40.8 (auch 1.40.0 und 1.42.3) mit OBS 33.0.3 (ein PC sowie OBS auf einem zweiten PC im Heimnetz) und
+> ⚠️ **1.2.0** – getestet in Beat Saber 1.40.8 (auch 1.42.3) mit OBS 33.0.3 (ein PC sowie OBS auf einem zweiten PC im Heimnetz) und
 > Streamer.bot, siehe [Testergebnisse](docs/TESTING.md). Noch nicht während eines echten öffentlichen Livestreams getestet.
 > Nutzung auf eigene Verantwortung.
 
@@ -19,7 +19,7 @@ Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
 
 | | |
 |---|---|
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Spiel | Beat Saber **1.40.0 – 1.40.8** und **1.42.0 – 1.42.3** (PC-VR, Steam/BSManager) – getestet in 1.40.0, 1.40.8 und 1.42.3, andere Versionen ungetestet |
 | OBS | OBS Studio 28+ mit eingebautem **obs-websocket-5.x**-Server |
 | Benötigt | BSIPA 4.3+, BeatSaberMarkupLanguage 1.12+, SiraUtil 3.2+ |
@@ -50,6 +50,11 @@ Schnellaktionen und ein Privacy Mode, ohne das Headset abzunehmen.
   (LIVE/REC/PRIVACY/OBS, optional FPS/CPU/ausgelassene Frames/Bitrate). Beide verschiebbar (Schloss-Symbol), optional
   auch im Hauptmenü; nur in der Pause oder den ganzen Song sichtbar; sichtbar **nur im VR-Headset** (nicht im
   Desktop-Fenster, in Camera2 oder im Stream), nur im Stream oder in beidem.
+- **Neu in 1.2:**
+  - **Haupt-Mikrofon** in den Einstellungen: Das HUD zeigt seinen Pegel, HUD und Pause-Panel zeigen „MIC stumm“, wenn es stumm ist.
+  - **Aktualisieren-Knöpfe** in Audio und Quellen (Szenen hatte schon einen) – lädt alles neu aus OBS.
+  - HUD, Panel und Menü wechseln die Sprache sofort (auch nach einem Song), die Einstellungsliste behält ihre Scroll-Position.
+  - Fix: Ein Stream-Schritt auf **Umschalten** startet den Stream jetzt, wenn du offline bist.
 - **Neu in 1.1:**
   - **Mikro-Pegel** im HUD (optional): Live-Balken mit Spitzenwert in dB, Eingang wählbar, „stumm“ wenn stummgeschaltet.
   - **Stream-Warnungen** im HUD während du live bist: übersprungene Frames, Netzwerk-Überlastung, Neuverbindung.
@@ -80,11 +85,14 @@ Stream oder deine Aufnahme nie von selbst.
 folgt der Spielsprache. Die Übersetzungen fr/es/ja/ko wurden mit KI erstellt und noch nicht von Muttersprachlern
 geprüft ([Details](docs/LANGUAGES.md)).
 
+Nur zum Spass: **UwU English** und **Pirate English** – nur von Hand unter Einstellungen → Sprache wählbar, nie
+automatisch.
+
 ## Installation
 
 1. Abhängigkeiten mit dem Mod-Manager installieren (BSManager / ModAssistant): **BSIPA, BeatSaberMarkupLanguage, SiraUtil**.
 2. Beat Saber schliessen.
-3. Das ZIP für deine Spielversion – `SaberDeck-1.1.0-bs1.40.0-to-1.40.8.zip` oder `SaberDeck-1.1.0-bs1.42.0-to-1.42.3.zip` – bei den [Releases](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) herunterladen und in deinen Beat-Saber-Ordner
+3. Das ZIP für deine Spielversion – `SaberDeck-1.2.0-bs1.40.0-to-1.40.8.zip` oder `SaberDeck-1.2.0-bs1.42.0-to-1.42.3.zip` – bei den [Releases](https://github.com/zhHighwayRacer03/SaberDeck/releases/latest) herunterladen und in deinen Beat-Saber-Ordner
    entpacken (`SaberDeck.dll` landet in `Plugins`).
 4. Spiel starten → Hauptmenü → **Mods** (links) → **SaberDeck**.
 
@@ -213,7 +221,8 @@ Statt `-BeatSaberDir` geht auch die Umgebungsvariable `BEAT_SABER_DIR`. `-Instal
 | Version | Inhalt |
 |---|---|
 | 1.0.0 | Erstes Release – alles unter Funktionen |
-| 1.1.0 | Mikro-Pegel und Stream-Warnungen im HUD, Kapitel pro Song, Filter- und Medien-Schritte, 360°/90°-Fix *(aktuell)* |
+| 1.1.0 | Mikro-Pegel und Stream-Warnungen im HUD, Kapitel pro Song, Filter- und Medien-Schritte, 360°/90°-Fix |
+| 1.2.0 | Haupt-Mikrofon, Spasssprachen, Aktualisieren-Knöpfe, Sprach- und Scroll-Korrekturen, Stream-Umschalten-Fix *(aktuell)* |
 | später | Verbesserungen und Ideen über Issues |
 
 ## Unterstützen
